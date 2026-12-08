@@ -152,3 +152,23 @@ Expand the route set only when navigation tasks demonstrate a missing connection
 Compare correctness and source files required for a known task before and after
 using the map. Promote successful conventions to reproducibleai only after repeated
 evidence; this pilot changes no upstream templates or shared package runtime.
+
+
+## Specification book
+
+The optional specification book exposes the current dev artifacts for detailed
+SME review; it complements the package reference and developer articles.
+Setup/build/check use the installed reproducibleai functions use_spec_book(),
+build_spec_book(), and check_spec_book(). The presentation files are owned here.
+
+Build the main site with pkgdown first when needed, then rebuild the owned
+docs/spec subtree with reproducibleai::build_spec_book("."). Check freshness
+with reproducibleai::check_spec_book(".", strict = TRUE) after source edits.
+The Specification book navbar entry points to spec/index.html. Local builds do
+not publish, upgrade existing agent instructions, or change scientific behavior.
+
+This repository and its book function independently of sibling checkouts/books.
+Cross-repository relationships remain labeled unbundled/unassessed reference
+records; no sibling build or publication order is required. Preserve drafts,
+accepted scope, source authority, and known implementation gaps. Condensation
+or deduplication is separate expert-reviewed maintenance.

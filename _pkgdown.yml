@@ -7,9 +7,12 @@ development:
   mode: unreleased
 navbar:
   structure:
-    left: [intro, analyst, articles, reference]
+    left: [intro, analyst, articles, reference, spec]
     right: [search, github]
   components:
+    spec:
+      text: Specification book
+      href: spec/index.html
     intro:
       text: Project overview
       href: articles/fgstudio.html
