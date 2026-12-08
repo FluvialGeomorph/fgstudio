@@ -6,8 +6,14 @@ A requested repository change is ready to implement.
 
 ## Procedure
 
-1. Read the workflow named by the applicable `AGENTS.md` route before choosing the implementation or tools.
-2. Confirm the requested scope and current Git evidence. If the change creates
+1. Read the governing purpose and accepted requirements through `AGENTS.md` and
+   `dev/goals/README.md`, then the matching workflow before choosing implementation
+   or tools. Resolve conflicts with governing requirements before proceeding.
+2. Confirm the requested scope, current Git evidence, and governing accepted
+   requirements. If material intent is missing, use `conversational-onboarding.md`
+   to draft/review the missing documentation before implementation; ask focused
+   questions and preserve progress. Reuse established requirements for routine
+   work. If the change creates
    or modifies a vector dataset historically produced by
    `FluvialGeomorph-toolbox`, complete the legacy-derived-feature compatibility
    workflow before choosing the implementation.
@@ -17,7 +23,16 @@ A requested repository change is ready to implement.
 6. Review the final status and diff. Verify that the task route reaches current instructions without a historical report, and remove duplicate or superseded machinery.
 7. Create a checkpoint only if useful unfinished state remains.
 
+Use [specification consistency](maintain-specification-consistency.md) after
+accepted decisions, discovered contradictions, and before handoff. Reconcile
+affected owners and retire resolved questions during the loop, not only at the end.
+
 ## Completion evidence
+
+An accepted specification change requires affected design, implementation,
+tests, and derived documentation to catch up within the authorized scope.
+Verify against the changed requirements and keep remaining mismatches explicit;
+passing structural checks alone do not establish conformance or scientific validity.
 
 Report changed behavior, verification performed, remaining risks, and any durable artifacts updated.
 

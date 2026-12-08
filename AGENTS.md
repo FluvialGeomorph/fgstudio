@@ -4,6 +4,16 @@
 
 `fgstudio` is the current repository. Treat its code, tests, configuration, and maintained documentation as evidence for repository-local behavior; their existence does not establish scientific correctness or author approval.
 
+Project experts own the intent. Help them write and review the specification;
+derive design, implementation, tests, and verification from accepted written
+requirements. Review material amendments before implementation and keep remaining
+specification/implementation mismatches explicit. Reuse accepted contracts for
+routine work; a scaffold or plausible legacy result does not establish intent.
+
+Before choosing a workflow or changing behavior, read `dev/goals/README.md` and
+the governing purpose/requirements it identifies, then the owning feature or
+contract. A feature workflow must not weaken the project's accepted goals.
+
 ## Always-applicable rules
 
 - Inspect repository and Git evidence before making consequential changes.
@@ -24,8 +34,16 @@
 - Before implementation, read the workflow named by the matching route and use it to choose the change; finding or linking it is not sufficient.
 - For every development task, read `dev/workflows/complete-development-task.md`. Deliver a usable outcome within the authorized scope; routine implementation, integration and verification steps are not separate owner handoffs.
 
+- Treat requirements, routes, and workflows as functional engineering inputs. Review authority, permitted actions, and failure cases; structural checks alone do not demonstrate instruction effectiveness or scientific validity.
+- Before feature implementation, establish missing governing documentation and present substantive requirements for human acceptance; use the conversational workflow for material gaps.
+- After accepted decisions or discovered inconsistencies, and before handoff/completion, use `dev/workflows/maintain-specification-consistency.md` to consolidate owners, retire resolved questions, and reconcile references.
+- Use ordinary practitioner language; do not require scaffold terminology to express a task or supply expertise.
+
 ## Conditional context routes
 
+- Requirements development or missing intent: `dev/workflows/conversational-onboarding.md`.
+- Scaffold generation updates: `dev/workflows/update-agentic-context.md`.
+- Specification consistency and resolved decisions: `dev/workflows/maintain-specification-consistency.md`.
 - Goals, scope, or success criteria: `dev/goals/`
 - Project role/audiences and analyst guidance: `vignettes/fgstudio.Rmd`, `vignettes/guide-study-workflow.Rmd`
 - Current owner-approved slice and next review: `dev/goals/project-plan.md`
@@ -52,7 +70,7 @@ Full session transcripts are not normal context sources. Use maintained durable 
 
 ## Completion governance
 
-Before declaring meaningful work complete, update the existing artifact that owns the changed goal, design, contract, workflow or behavior. Keep current instructions there; remove conflicting or superseded guidance. Dated records may retain necessary evidence, but must not be required reading for standing instructions. Check that the task route leads directly to the current procedure. Create a checkpoint only when useful unfinished state remains; do not add a completion report by default.
+Establish accepted governing requirements before implementation. Before declaring meaningful work complete, update the existing artifact that owns the changed goal, design, contract, workflow or behavior. Keep current instructions there; remove conflicting or superseded guidance. Dated records may retain necessary evidence, but must not be required reading for standing instructions. Check that the task route leads directly to the current procedure. Create a checkpoint only when useful unfinished state remains; do not add a completion report by default.
 
 Maintain human developer articles and agent routes together when call paths or
 capabilities change. Include the affected function-to-data mappings when entities,

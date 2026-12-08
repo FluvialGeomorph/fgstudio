@@ -7,6 +7,14 @@ documentation, build/check tooling or development automation. Inspect the releva
 `DESCRIPTION`, `NAMESPACE`, `R/`, `tests/testthat/`, roxygen/`man/`,
 `README.md` or `README.Rmd`, vignettes and pkgdown configuration.
 
+## Establish what governs the change
+
+Read the project purpose and owning, accepted requirements before selecting R
+tools. If the spec is missing or incomplete, use `conversational-onboarding.md`
+to help the expert write and review it first. Derive code, data, documentation,
+and tests from the accepted spec; do not infer intended scientific behavior from
+legacy code alone. A spec change requires affected implementation to catch up.
+
 ## Choose the standard facility first
 
 | Task | Usual entry point |
@@ -38,7 +46,19 @@ Keep installation and workstation setup explicit and independently usable.
   tests first, then broader checks proportionate to the change; do not rebuild
   every artifact for dev-only prose edits.
 
+Use [specification consistency](maintain-specification-consistency.md) when an
+accepted decision or source/code finding affects requirements, contracts, help,
+or examples. Search affected references, consolidate current authority, and
+regenerate derived documentation within the authorized scope before continuing.
+
 ## Completion
+
+Natural-language requirements and agent instructions are behavior-defining
+engineering artifacts. For their changes, review the full authority/route/action
+chain and representative failure scenarios. R tests and documentation builds
+check only part of that chain; report separately whether agent behavior was
+actually exercised. Do not claim effective instruction behavior from structural
+or prose checks alone.
 
 Review the diff for duplicate responsibilities, implicit side effects and
 superseded wrappers. Update the existing workflow to describe the current
