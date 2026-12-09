@@ -1,23 +1,23 @@
 project:
-  type: book
+  type: website
   output-dir: _site
   resources:
     - sources/**
     - preview-inputs.json
 
-book:
+website:
   title: "{{PROJECT}} specification"
-  subtitle: "Intent, requirements, design, decisions, and evidence"
+  description: "Intent, requirements, design, decisions, and evidence"
   search: false
   sidebar:
     collapse-level: 1
-  chapters:
-    - index.qmd
-  page-footer: "Local specification draft · source documents govern · not published"
+  page-navigation: true
+  page-footer: "Local specification draft Ã‚Â· source documents govern Ã‚Â· not published"
 
 format:
   html:
     theme: cosmo
+    css: presentation.css
     toc: true
     number-sections: false
     code-copy: true

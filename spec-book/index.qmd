@@ -7,6 +7,11 @@ contracts, working procedures, and evidence available for detailed SME and
 technical review. It is useful from early intent formation, while requirements
 are still drafts and before an implementation exists.
 
+Review is iterative: specify/review the next useful increment, build or prototype,
+verify and learn, then reconcile. A complete book or up-front project design is
+not required before coding. Prototypes and practical feedback inform the evolving
+specification within the existing development workflow.
+
 ## A working specification
 
 Drafts, open choices, accepted requirements, historical alternatives, known

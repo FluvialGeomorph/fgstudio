@@ -29,3 +29,14 @@ Freshness checks compare inventory, inputs, reference snapshots, renderer
 version, and output bytes. Fresh does not mean scientifically correct, complete,
 accepted, or implemented. Rebuild after relevant changes and inspect failures;
 never refresh baselines merely to hide drift.
+
+Presentation version 3 adds grouped native website navigation for the HTML
+specification product. Curate `navigation.path_groups` in book.json using
+`project`, `framework`, `mixed` or `other`; an unlisted path remains `other`.
+These are reading purposes, not origin or acceptance declarations. The two part
+arrays partition the configured engineering parts. Source pages stay expanded.
+Whole framework documents and validated framework regions are visibly framed;
+local changes, unknown origin and mixed documents remain explicit. Website mode
+provides the nested navigation and previous/next links without custom JavaScript.
+All source remains project-owned; labels do not establish acceptance or authorize
+replacement. Existing presentation assets require reviewed adoption.
