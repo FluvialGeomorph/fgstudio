@@ -1,0 +1,4 @@
+# Generated documentation is hashed by the specification-book integrity checks.
+# Preserve its exact bytes across commits and checkouts.
+docs/** -text
+docs/** linguist-documentation

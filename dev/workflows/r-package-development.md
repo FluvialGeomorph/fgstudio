@@ -92,8 +92,10 @@ do not create a routine completion narrative. Review generated changes separatel
 - JavaScript contracts run through `test-javascript.R`; use Node.js 18+ on PATH
   and `FGSTUDIO_REQUIRE_NODE=true` for complete maintainer checks. Without Node,
   ordinary package tests explicitly skip those contracts. The app needs no Node.
-- The current scripts inventory is `dev/scripts/README.md`. Existing wrappers are
-  legacy execution aids under review, not a requirement to create more wrappers.
+- The current scripts inventory is `dev/scripts/README.md`. The scoped
+  documentation helper and its snapshot/link handling are described in
+  `developer-documentation.md`. Other wrappers remain legacy execution aids
+  under review, not a requirement to create more wrappers.
   A Windows processx pipe issue motivated direct R CMD invocation; recheck that
   limitation before retaining its workaround. Rechecked 2026-09-20:
   `devtools::check(document=FALSE, manual=FALSE, cran=FALSE)` still fails creating

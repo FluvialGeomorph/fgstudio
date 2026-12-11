@@ -86,7 +86,14 @@ code maps point to the same source and contracts. Human developers must be able
 to maintain the application without an agent or conversation history, and no AI
 service is required to run FG Studio.
 
-Build the local pkgdown site with `./dev/scripts/build-docs.ps1`, then open
-`docs/index.html`. This builds documentation without publishing it or changing
-saved studies. Repository contributors should also read `AGENTS.md` and
-`dev/goals/project-plan.md` before changing a workflow.
+Build both documentation sites locally with `./dev/scripts/build-docs.ps1`, then
+open `docs/index.html` for pkgdown or `docs/spec/index.html` for the specification.
+The helper checks links and book freshness; code-map regeneration is opt-in with
+`-CodeMap`. For specification-only edits, use `reproducibleai::build_spec_book(".")`
+and `reproducibleai::check_spec_book(".", strict = TRUE)` directly.
+
+Review, commit and push the generated `docs/` tree with the approved sources to
+publish through GitHub Pages from `main:/docs`. Local builds do not publish or
+change saved studies. Keep unfinished working-tree previews local until their
+publication scope is accepted. Repository contributors should read `AGENTS.md`
+and `dev/goals/project-plan.md` before changing a workflow.

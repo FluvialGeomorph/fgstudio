@@ -6,5 +6,4 @@ dev/check-output/
 .Rhistory
 .RData
 .Renviron
-docs/
 pkgdown/index.md

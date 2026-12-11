@@ -1,0 +1,1644 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Project plan – fgstudio specification</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<link href="./artifact-dev-features-cross-section-layout-md-e03af515f133.html" rel="next">
+<link href="./part-intent.html" rel="prev">
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-f37043fca5f9b6498928b04d5d352ac5.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="presentation.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item">Specification</li><li class="breadcrumb-item"><a href="./part-intent.html">Purpose &amp; requirements</a></li><li class="breadcrumb-item"><a href="./artifact-dev-goals-project-plan-md-56f9d4e9d7c1.html">Project documents</a></li><li class="breadcrumb-item"><a href="./artifact-dev-goals-project-plan-md-56f9d4e9d7c1.html">Project plan</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site"><div class="quarto-sidebar-header"><div class="sidebar-header-item">
+<p><a class="spec-package-site" href="../index.html">Package site</a></p>
+</div></div>
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">fgstudio specification</a> 
+    </div>
+      </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Start here</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">fgstudio — specification and engineering record</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./review.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Reviewing intent, contracts, and evidence</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-readme-md-e14025c0fa40.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">The artifact framework</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Specification</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Purpose &amp; requirements</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth2 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./part-intent.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Project documents</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth3 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-goals-project-plan-md-56f9d4e9d7c1.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Project plan</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-features-cross-section-layout-md-e03af515f133.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Cross-section layout MVP</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-features-crs-discovery-design-md-8e6b35e4fcfa.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Guided CRS discovery</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-features-dem-download-proposal-md-f4f2eb0cfb9e.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Source DEM acquisition contract</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-features-dem-inspection-md-bd27f918e879.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Source DEM inspection</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-features-dem-mosaic-design-md-b3e1f960bbef.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Stream DEM mosaic design</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-features-developer-documentation-md-65be2afc671e.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Developer documentation and navigation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-features-documentation-audiences-md-7917ed54b0f1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Documentation audiences</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-features-drainage-exploration-md-213df30072ac.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Drainage exploration and Stream construction</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-features-flowline-points-md-b74984b6307a.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Flowline Points capability qualification and FG Studio integration</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-features-hierarchy-editing-md-8f199fcbb58d.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Hierarchy names and downstream-to-upstream candidate order</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-features-reach-selection-md-afdf83780a51.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Reaches from saved Stream segments</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-features-reach-splitting-md-c3798c828ef1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Split an existing Reach</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-features-stream-dem-files-md-79d7b7dafefa.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Source DEM files</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-features-study-analysis-crs-md-a7b589d71e18.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Study Area analysis CRS</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-features-study-area-draft-md-a6fde2a4312b.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Study Area definition</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-features-study-streams-md-eb4edf75cea7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Stream inventory</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-features-survey-collections-md-cf181115ada8.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Survey Collections</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-features-terrain-gis-remediation-md-f0612dd7234f.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Terrain execution qualification</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-features-vertical-reference-design-md-7a1c10b1da16.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vertical reference and epoch specification</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-goals-cross-section-implementation-plan-md-2a71b41ec5c2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Implement the two cross-section methods</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-goals-xs-268-reference-analysis-md-18fc4ef2db8e.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">XS 268: Study Area linear-reference stay-or-go analysis</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Mixed documents</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-goals-readme-md-5c92c8f0c939.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">goals artifact conventions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-features-readme-md-45d4670c379d.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">features artifact conventions</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Architecture &amp; contracts</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./part-architecture.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Project documents</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-architecture-design-md-fb707c67aa50.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Application architecture</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-agentic-context-yml-d4d514f37240.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Installed scaffold manifest</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-architecture-agent-routes-md-4628e23f662a.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Agent entry routes (FG Studio scope)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-architecture-call-network-json-e50e1cc6eb11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">call-network</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-architecture-reviewed-call-bridges-json-855a371158c3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">reviewed-call-bridges</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-architecture-storage-md-0ee55bf3548d.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Storage documentation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-schemas-boundary-selection-md-df10dbc88b82.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Boundary selection evidence (app-local version 1)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-schemas-cross-section-drafts-md-a01d0d92e095.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Local cross-section drafts</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-schemas-stream-selection-md-de4ca956ef0e.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Stream selection evidence</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-schemas-survey-event-dem-md-706609779cfc.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Local Survey Event DEM editions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-schemas-synthetic-stream-network-md-6e655c408177.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Synthetic stream candidate schema</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-schemas-terrain-source-review-md-c0a9180e48c3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Analyst terrain source reviews (FGSTUDIO_TERRAIN_REVIEW_1)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-schemas-terrain-transform-plan-md-21ed572370b7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Local terrain transformation plans</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">Mixed documents</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-architecture-readme-md-231d927c71d3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">architecture artifact conventions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-schemas-readme-md-443593e1f6cc.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">schemas artifact conventions</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" aria-controls="quarto-sidebar-section-9" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-9-label">Framework</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-9" aria-labelledby="quarto-sidebar-section-9-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-schemas-checkpoint-md-121f6ecbca53.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Checkpoint schema</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" aria-controls="quarto-sidebar-section-10" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-10-label">Decisions &amp; rationale</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-10" aria-labelledby="quarto-sidebar-section-10-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./part-decisions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" aria-controls="quarto-sidebar-section-11" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-11-label">Project documents</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-11" aria-labelledby="quarto-sidebar-section-11-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-decisions-adr-0001-independent-local-first-studio-md-cec200930fa9.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">ADR-0001: Independent, local-first FG Studio</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-decisions-adr-0002-geospatial-tools-and-boundary-inputs-md-e6f7bbbf8c76.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">ADR-0002: Geospatial tool selection and boundary entry</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-decisions-adr-0003-reach-segments-and-inherited-buffers-md-36d74c36842c.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">ADR 0003: Reach segments and inherited Stream buffers</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-decisions-adr-0004-multi-segment-reach-selection-md-245bb4e4fe7e.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">ADR 0004: Multi-segment Reach creation and saved-Reach combinations</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-decisions-adr-0005-custom-segment-editing-md-da591e267fa3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">ADR 0005: One segment model, editing before or after assembly</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-decisions-adr-0006-dual-mode-developer-documentation-md-f73e1ea3a04e.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">ADR 0006: Human and agent development must remain interchangeable</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-decisions-adr-0007-iterative-terrain-acquisition-md-39bcf5ba0e87.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">ADR 0007: Iterative terrain acquisition and Survey Event assembly</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-decisions-adr-0008-study-analysis-crs-and-terrain-masks-md-823612eddc1d.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">ADR 0008: Study Area analysis CRS and terrain masks</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-decisions-adr-0009-nsrs-modernization-and-explicit-vertical-operations-md-47b8ddc17917.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">ADR 0009: NSRS modernization and explicit elevation operations</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" aria-controls="quarto-sidebar-section-12" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-12-label">Mixed documents</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-12" aria-labelledby="quarto-sidebar-section-12-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-decisions-readme-md-7b9b778edd39.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">decisions artifact conventions</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-13" aria-controls="quarto-sidebar-section-13" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-13-label">Governance &amp; workflows</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-13" aria-labelledby="quarto-sidebar-section-13-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./part-governance.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-14" aria-controls="quarto-sidebar-section-14" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-14-label">Project documents</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-14" aria-labelledby="quarto-sidebar-section-14-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-governance-documentation-review-2026-09-18-md-266667b33513.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Local hierarchy verification evidence</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-governance-documentation-review-2026-09-20-md-27da3d676496.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Reference persistence verification evidence</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-governance-legacy-derived-feature-audit-md-dc27558336c6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Legacy-derived feature compatibility audit</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-governance-navigation-pilot-2026-09-19-md-f2958be7ad99.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Agent navigation pilot <u+2014> 2026-09-19</u+2014></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-governance-verification-cleanup-2026-09-20-md-1e76e0cddd08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Verification evidence: 2026-09-20</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-workflows-developer-documentation-md-6f779d43cf8d.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Developer documentation: paired human and agent maintenance</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-workflows-legacy-derived-feature-compatibility-md-7458588a9cc4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Legacy-derived feature compatibility</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-workflows-r-spatial-md-a0a05fe1b353.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">R spatial processing</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-15" aria-controls="quarto-sidebar-section-15" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-15-label">Mixed documents</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-15" aria-labelledby="quarto-sidebar-section-15-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-agents-md-a54ff182c7e8.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Agent instructions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-governance-readme-md-9459f8a4e75b.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">governance artifact conventions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-governance-artifact-lifecycle-md-edba5d2742e2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Agentic-context artifact authority and lifecycle</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-workflows-readme-md-2d675b8734f3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">workflows artifact conventions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-workflows-complete-development-task-md-7ca505f3f194.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Complete a development task</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-workflows-r-package-development-md-335aaa6bd4bb.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">R package development</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-16" aria-controls="quarto-sidebar-section-16" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-16-label">Framework</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-16" aria-labelledby="quarto-sidebar-section-16-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-workflows-conversational-onboarding-md-f30e3fe77e05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Document requirements through conversation before implementation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-workflows-maintain-specification-consistency-md-b27daf0db3e7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Consolidate decisions and keep the specification consistent</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-workflows-update-agentic-context-md-3f01b13bf438.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Update an existing reproducibleai scaffold</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-17" aria-controls="quarto-sidebar-section-17" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-17-label">Reference</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-17" aria-labelledby="quarto-sidebar-section-17-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-18" aria-controls="quarto-sidebar-section-18" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-18-label">Work in progress</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-18" aria-labelledby="quarto-sidebar-section-18-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./part-continuity.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-19" aria-controls="quarto-sidebar-section-19" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-19-label">Project documents</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-19" aria-labelledby="quarto-sidebar-section-19-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-checkpoints-archive-terrain-acquisition-before-downloads-2026-09-19-md-a7773789d5d3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Closed terrain checkpoint</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-checkpoints-archive-terrain-inspection-before-mosaic-design-2026-09-19-md-13c7f8f958c5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Closed terrain checkpoint</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-20" aria-controls="quarto-sidebar-section-20" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-20-label">Mixed documents</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-20" aria-labelledby="quarto-sidebar-section-20-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-checkpoints-current-readme-md-0ba8fcb98135.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">current artifact conventions</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-21" aria-controls="quarto-sidebar-section-21" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-21-label">Framework</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-21" aria-labelledby="quarto-sidebar-section-21-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-checkpoints-readme-md-15edbe0b5757.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">checkpoints artifact conventions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-checkpoints-archive-readme-md-e71897fa1783.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">archive artifact conventions</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-22" aria-controls="quarto-sidebar-section-22" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-22-label">Templates &amp; tools</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-22" aria-labelledby="quarto-sidebar-section-22-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./part-reference.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-23" aria-controls="quarto-sidebar-section-23" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-23-label">Project documents</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-23" aria-labelledby="quarto-sidebar-section-23-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-performance-cross-sections-md-aa13d1d287e5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Cross-section qualification, performance and retained evidence</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-scripts-audit-cross-sections-r-a37cd6afb27d.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Developer source: audit-cross-sections.R</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-scripts-build-code-map-r-e731cec6011f.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Developer source: build-code-map.R</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-scripts-build-docs-r-159a198f3a05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Developer source: build-docs.R</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-scripts-build-docs-ps1-ebffdc864b5f.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Local build only. Does not publish GitHub Pages or change the analyst runtime.</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-scripts-capture-doc-screenshots-r-203915552a42.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Developer source: capture-doc-screenshots.R</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-scripts-check-code-map-r-680b8b5f6e9c.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Developer source: check-code-map.R</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-scripts-check-dem-download-live-r-10c98511dc67.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Developer source: check-dem-download-live.R</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-scripts-check-dem-inspection-local-r-a8294666b090.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Developer source: check-dem-inspection-local.R</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-scripts-check-docs-r-95deef4582e5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Developer source: check-docs.R</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-scripts-check-drainage-services-live-r-a5dc67414175.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Developer source: check-drainage-services-live.R</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-scripts-check-package-ps1-37379fa12360.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Run from fgstudio. Direct R invocation avoids this workstation’s processx pipe issue.</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-scripts-check-polygon-selection-live-r-61c41fe51659.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Developer source: check-polygon-selection-live.R</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-scripts-check-reach-local-r-2a4d82be9212.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Developer source: check-reach-local.R</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-scripts-check-reach-split-local-r-f82b3f8be698.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Developer source: check-reach-split-local.R</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-scripts-check-saved-boundary-corridor-r-696a96e00115.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Developer source: check-saved-boundary-corridor.R</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-scripts-check-stream-dem-files-live-r-afda2d70fc77.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Developer source: check-stream-dem-files-live.R</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-scripts-check-stream-services-live-r-aa89c59281ca.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Developer source: check-stream-services-live.R</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-scripts-check-survey-collections-live-r-508f29cf12b1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Developer source: check-survey-collections-live.R</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-scripts-check-tests-r-0c1fbb26b5b5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Developer source: check-tests.R</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-scripts-code-map-utils-r-f395af79a89c.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Developer source: code-map-utils.R</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-scripts-prepare-dev-r-f2406b0951cb.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Developer source: prepare-dev.R</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-scripts-query-code-map-r-64b4b49ea7c8.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Developer source: query-code-map.R</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-scripts-run-dev-r-83dc6d8d4a6f.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Developer source: run-dev.R</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-scripts-run-dev-ps1-dc8d04d0684f.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Always launch the analyst preview in a fresh R process, never a test session.</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-24" aria-controls="quarto-sidebar-section-24" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-24-label">Mixed documents</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-24" aria-labelledby="quarto-sidebar-section-24-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-scripts-readme-md-8a962f64929a.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">scripts artifact conventions</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-25" aria-controls="quarto-sidebar-section-25" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-25-label">Framework</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-25" aria-labelledby="quarto-sidebar-section-25-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-checkpoints-template-md-ce7760ab80c5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Checkpoint: Short task name</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-decisions-template-md-6fa85850446a.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">ADR-NNNN: Title</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./catalogue.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Find</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+        
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item">Specification</li><li class="breadcrumb-item"><a href="./part-intent.html">Purpose &amp; requirements</a></li><li class="breadcrumb-item"><a href="./artifact-dev-goals-project-plan-md-56f9d4e9d7c1.html">Project documents</a></li><li class="breadcrumb-item"><a href="./artifact-dev-goals-project-plan-md-56f9d4e9d7c1.html">Project plan</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Project plan</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="spec-book-guidance callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Book guidance
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Reading group (declared):</strong> Project documents. This organizes reading; it does not establish origin or acceptance. <strong>Declared reading role:</strong> Consult the source’s explicit status; inclusion implies no acceptance or conformance</p>
+<p>This document is read within the purpose &amp; requirements part. The source below is reproduced in full; its explicit status and authority remain decisive.</p>
+<p><strong>Source:</strong> <a href="sources/dev/goals/project-plan.md">dev/goals/project-plan.md</a></p>
+<p>Source provenance unclassified; not recorded as seeded. All source remains project-owned. Provenance does not establish acceptance, implementation, or overwrite permission.</p>
+<details class="spec-book-details">
+<summary>
+Source details
+</summary>
+<p>Base commit: 78ddb2010758dbbbb5bc87d2f1ce25d544a19c8b. Working-tree change: no.</p>
+<p>Source SHA-256: <code>7532e9bf537ebc2b6ec31bd2430f272f51234540854c978299858ec5a6b4a6f4</code>.</p>
+<p>Current baseline comparison: unassessed. Recorded disposition: unclassified.</p>
+</details>
+</div>
+</div>
+<div class="spec-source">
+<div class="spec-source-label spec-source-boundary">
+<p>Source content</p>
+</div>
+<section id="project-plan" class="level2">
+<h2 class="anchored" data-anchor-id="project-plan">Project plan</h2>
+<p>Current position (2026-11-19): method-v11 cross-section tooling is an accepted, sufficiently performant “80% solution” and good for now. Further geometric optimization is parked. The owner/team resolved the <a href="#near-term-decision-gate-the-xs-268-issue">XS 268 stay-or-go gate</a>, before further feature expansion: RAS-style sections use bankfull centerline referencing for all new work/rework; simple sections retain Flowline referencing for legacy compatibility. FGDB must distinguish the two methods. The remaining roadmap is context, not authorization to resume completed cross-section experiments.</p>
+<p>The <a href="artifact-dev-goals-cross-section-implementation-plan-md-2a71b41ec5c2.html#western-junction-hydro-source-qualification">western-junction Hydro qualification</a> is closed as a dedicated reproducibleai drift-review experiment (2026-12-11). Compact measurements are preserved; the source-authority decision remains a separate FG Studio question requiring review before production changes. The exercise investigated a known input question and did not demonstrate more efficient discovery of specification drift. No follow-on pilot or additional report is planned. Do not resume this investigation automatically. Ordinary work retains the existing specification-consistency obligations.</p>
+<p>Next-session entry point: read this plan, then the <a href="artifact-dev-goals-cross-section-implementation-plan-md-2a71b41ec5c2.html">two-method implementation plan</a> and <a href="external-references.html#external-artifact-dev-goals-project-plan-md-56f9d4e9d7c1-1" title="External relationship; source is unassessed and not required to build this book">FGDB ADR-0027</a>. The owner authorizes moving forward. Complete the minimum shared method/reference contract and deliver centerline-referenced RAS-style generation/save/reopen, then the open-source simple legacy layout and multi-event/delivery qualification in the documented dependency order. The recommended storage is one <code>cross_section</code> class with controlled method type plus edition/reference records; the exact binding remains to be finalized. Flowline remains required for REM creation. No optional geometry optimization or wholesale historical reprocessing is implied.</p>
+<section id="goal-and-design-authority" class="level3">
+<h3 class="anchored" data-anchor-id="goal-and-design-authority">Goal and design authority</h3>
+<p>Let a browser user define a study and progress to desktop-equivalent L1 analysis with less installation and conceptual overhead. Work backward from L1 Report inputs, reuse fluvgeo, and design QGIS views alongside the Shiny workflow. FG Studio is also the grounded implementation loop for replacing legacy ArcPy geospatial tools with open-source <code>fluvgeo</code> functions. It builds on the successful <code>ohwm2</code> refactoring strategy that already moved reusable spatial work into <code>fluvgeo</code> for Shiny use. <code>ohwm2</code> used a manually digitized Flowline as an expedient entry point and already drove <code>flowline_points</code> and downstream integration. FG Studio does not originate or replace that precedent: it closes the missing upstream derivation gap and qualifies the existing functions against the complete workflow. Replacement outputs retain the legacy derived feature-class contracts so historical projects and downstream tools remain usable. Accepted FGDB invariants constrain development, while verified GeoPackage/interoperability requirements discovered here flow back into the still-developing FGDB specification. Apply the <a href="artifact-dev-workflows-legacy-derived-feature-compatibility-md-7458588a9cc4.html">legacy-derived-feature workflow</a> before changing a historically produced vector dataset. FG Studio is independent of <code>ohwm2</code> and does not deploy changes into the production ArcGIS toolbox. Nevertheless, existing R-client behavior and the ArcPy tools’ derived feature-class contracts are mandatory compatibility evidence for replacement functions. Inspect those repositories without assuming authorization to modify or migrate their production workflows. The owner reviews working increments and chooses the next functional step. Do not infer authorization for new terrain or scientific operations from this roadmap.</p>
+<p>Advance through the L1, L2, and L3 sequence documented by the User Manual, one cohesive analyst outcome at a time. This is a workflow-order strategy, not a one-for-one script port. For each increment, identify which historical inputs express real scientific intent, automate the rest with deterministic defaults, add fail-closed integrity checks, and keep reusable logic in <code>fluvgeo</code>. The long-term desktop target is thin <code>FluvialGeomorph-toolbox</code> orchestration of the same functions with no ArcPy derivation dependency. Update FGDB contracts with the portable representation and interoperability evidence learned here.</p>
+<p>Owner clarification: deliver cohesive, usable functionality per implementation turn, including the necessary backend integration and focused verification; do not hand back routine intermediate steps for repeated “proceed” messages. Follow <a href="artifact-dev-workflows-complete-development-task-md-7ca505f3f194.html">task completion and delivery cadence</a>. For app behavior changes, refresh the whole-app preview and identify the changed controls. Documentation-only tasks need no app restart. Use established FluvialGeomorph terminology (Survey Event, Survey Collection, Stream, Reach). Ask before introducing an unfamiliar domain concept; do not expose internal “acquisition group” implementation names as a new analyst concept. Review the UI backlog for constraints relevant to the selected feature; optional UI polish does not take priority over it.</p>
+</section>
+<section id="implemented-local-hierarchy" class="level3">
+<h3 class="anchored" data-anchor-id="implemented-local-hierarchy">Implemented local hierarchy</h3>
+<p>The application supports:</p>
+<ul>
+<li>A review-first saved-study Overview that maps and summarizes Purpose, hierarchy, analysis CRS and local Survey Event definitions without opening editors; new Study creation still routes directly to Study Structure for definition.</li>
+<li>Durable Study Area creation/reopening, editable name and Purpose; drawn or selected watershed boundaries with explicit save and child-area checks.</li>
+<li>Cancellable drainage discovery, lightweight NHDPlusV2 reference display, named candidate lists, service-outcome feedback and compact responsive mapping.</li>
+<li>Streams assembled from selected flowlines: clip lines to Study Area, buffer retained lines, clip area to Study Area, preserve source evidence, repeat.</li>
+<li>Reaches assembled from one or more retained segments/pieces, inheriting Stream buffer settings; combine saved same-Stream Reaches or split a supported saved Reach at a snapped map point, with explicit identity and provenance handling.</li>
+<li>Stream/Reach renaming; downstream-to-upstream candidate ordering; View-mode labels/popups, selection zoom and a nested saved inventory. Reach rename lists display Stream / Reach and sort by Stream first, then Reach.</li>
+</ul>
+</section>
+<section id="terrain-workflow-and-remaining-scope" class="level3">
+<h3 class="anchored" data-anchor-id="terrain-workflow-and-remaining-scope">Terrain workflow and remaining scope</h3>
+<p>The same-horizontal-CRS DEM workflow includes: source acquisition/viewing, saved Study analysis references, Survey Event settings, automatic masks, serial Stream assembly, NAVD88 international-foot conversion, immutable local GeoTIFF publication and reuse, bilinear resampling to the selected Event cell size, and per-Stream map review. Source tiles may differ in spacing or alignment while sharing their full CRS and elevation units. Consecutive compatible tiles are assembled before resampling, preserving saved source priority.</p>
+<p>Survey Events follows saved inputs. One DEMs card contains Stream tabs and optional technical details; messages appear for processing, failure or pause. No backend approval screens, extra source/Stream pickers or output-download/save controls. Masks remain hidden except optional development troubleshooting.</p>
+<p>Transformation candidate review and saved analyst selection are implemented as a planning step before cross-CRS execution. Destination CRS selection alone does not choose a datum transformation. Present feasible horizontal/vertical operations with their applicability, accuracy and resource requirements; no automatic selection, including a sole candidate. Preserve the selected and executed pipeline in each DEM’s provenance. This scientific choice is required under <a href="artifact-dev-decisions-adr-0009-nsrs-modernization-and-explicit-vertical-operations-md-47b8ddc17917.html">ADR 0009</a>, and is distinct from a backend approval screen. Selected-pipeline DEM execution remains to be integrated; existing same-CRS processing remains unchanged.</p>
+<p>The <a href="artifact-dev-features-dem-mosaic-design-md-b3e1f960bbef.html">mosaic design</a> owns the current processing contract, measured real-data evidence and unresolved choices. The <a href="artifact-dev-schemas-survey-event-dem-md-706609779cfc.html">edition schema</a> owns local persistence. The <a href="references/vignettes/guide-study-workflow.Rmd" title="Exact repository source snapshot (outside specification chapters); locator: ">analyst guide</a> owns UI procedure; article 13 and <a href="artifact-dev-architecture-agent-routes-md-4628e23f662a.html">agent routes</a> trace implementation.</p>
+<p>Remaining terrain work includes cross-CRS integration, other vertical operations, and FGDB portable folder binding. Grid placement is an internal implementation detail; no analyst anchor decision or clean-coordinate requirement is needed. The standalone horizontal-warp primitive has no app caller. Preserve saved grids and retain actionable unsupported-case failures until methods are resolved. Do not infer authorization for a new scientific operation from this list.</p>
+<p>Follow <a href="artifact-dev-workflows-r-spatial-md-a0a05fe1b353.html">R spatial processing</a>: native terra/GDAL, file-backed large rasters, no arbitrary processing caps, and small actual DEM windows for development. Full Stream runs require a specific integration question. FGDB ADR-0025 requires filesystem GeoTIFF DEMs with GeoPackage vectors/tables and linked metadata; the internal RDS index does not complete portable delivery.</p>
+<p>Preserve acquisition ADR 0007 and reference/vertical-operation ADR 0009. FGDB Survey Events remain Reach-owned; app settings retain explicit links. Do not expose internal acquisition-group identifiers as analyst terminology.</p>
+<p>Other pending work includes boundary import, Stream geometry editing, pre-assembly cuts, child/Event reconciliation, downstream L1/report integration and Enterprise authentication/edit transport. These are not an ordered implementation commitment.</p>
+<p>Developer documentation follows ADR 0006 and the paired maintenance workflow. Human and agent development must remain interchangeable; generated navigation is not scientific authority. Keep local diagnostics opt-in.</p>
+</section>
+<section id="hydro-modification-implemented-locally" class="level3">
+<h3 class="anchored" data-anchor-id="hydro-modification-implemented-locally">Hydro modification: implemented locally</h3>
+<p>The Hydro Modify workflow includes map inspection, edition-bound cutline drawing, background application, and saved-result review as documented in article 15. The owner authorized comparable terra cell assignment: touched cells, first-drawn shared-cell priority, and no widening in this version. Preserve legacy minimum-elevation conditioning and source NoData. Each terrain workflow tab exposes the shared Survey Event selector; the first saved Event remains the initial default and an explicit valid selection is preserved across tabs. Synthetic stream extraction is also complete locally. Do not resume optional hydro polish or unrelated transform probes by default.</p>
+</section>
+<section id="synthetic-stream-extraction-implemented-locally" class="level3">
+<h3 class="anchored" data-anchor-id="synthetic-stream-extraction-implemented-locally">Synthetic stream extraction: implemented locally</h3>
+<p>The owner selected synthetic stream extraction from prepared Stream terrain, using saved Hydro DEMs. The first local analyst workflow is implemented in Hydro Modify. The legacy reference tools remain:</p>
+<ul>
+<li><code>_03_ContributingArea.py</code>: pit removal, D-infinity flow and contributing area.</li>
+<li><code>_03a_ContributingAreaD8.py</code>: the alternate D8 route.</li>
+<li><code>_04_StreamNetwork.py</code>: thresholding and vector network construction.</li>
+</ul>
+<p>The implemented backend uses compact Priority-Flood conditioning, steepest- downslope D8 with Barnes flat resolution, upstream-cell accumulation and an analyst threshold in hectares. One hectare is the default accepted starting threshold. The saved Hydro DEM is never overwritten. The owner accepted the functional local <code>stream_network</code> derivation workflow on 2026-10-02 after review of all three Spencer Creek Stream candidates. Broader validation on other terrain forms remains future qualification, not a blocker to this feature. Keep horizontal raster units distinct from elevation units.</p>
+<p>The whole-app workflow selects the prepared Stream/Event DEM, calculates contributing area, exposes an analyst-controlled channel threshold with explicit units, previews the resulting network, and saves/reopens vector output linked to the exact input DEM edition, parameters, method and software evidence. Show processing, failure and empty-result states. Preserve existing source DEMs, hydro results and drawings. Keep local outputs distinct from governed FGDB network objects until their delivery binding is defined.</p>
+<p>Backend and app integration, persistence, focused scientific and lifecycle checks, paired developer documentation, and whole-app owner review are complete locally. Threshold changes reuse saved direction and accumulation outputs and rebuild only the vector candidate. Fill depth remains diagnostic evidence and is not displayed on the analyst review map. Saved-Study restoration and long-running extraction show explicit working feedback, and the terminal NLDI fallback permits extraction when the service returns no next downstream segment but local reference and terrain evidence remain sufficient.</p>
+<p>The related loss of the shared Mapbox account is closed independently for legacy <code>fluvgeo</code> static reach maps with credential-free USDA FPAC NAIP imagery. It does not change FG Studio terrain analysis or its interactive basemap contract. A multi-year or multi-provider catalog of sub-metre imagery is deferred as a nice-to-have feature rather than extending this completed increment.</p>
+</section>
+<section id="automatic-flowline-derivation-implemented-locally" class="level3">
+<h3 class="anchored" data-anchor-id="automatic-flowline-derivation-implemented-locally">Automatic Flowline derivation: implemented locally</h3>
+<p>Flowline is the selected feature after the accepted synthetic Stream Network. The legacy tool assumed the analyst had already removed tributaries and assigned Reach names. FG Studio performs that work automatically: its Flowline tab selects and displays one smoothed Stream-level path without segment controls. It defaults to the historical conservative 2-map-unit result and prepares other 2–5-map-unit candidates only when the analyst selects them, without rerunning mainstem selection or terrain processing. Prepared candidates remain cached for the session. It divides the chosen candidate at ordered retained Reach transitions and persists immutable local Reach/event-setting Flowline candidates. Follow the canonical backend design in <a href="external-references.html#external-artifact-dev-goals-project-plan-md-56f9d4e9d7c1-3" title="External relationship; source is unassessed and not required to build this book">the fluvgeo feature design</a> and the draft <a href="external-references.html#external-artifact-dev-goals-project-plan-md-56f9d4e9d7c1-4" title="External relationship; source is unassessed and not required to build this book">FGDB Flowline contract</a>.</p>
+<p>The implemented Flowline step opens an exact saved Stream Network revision, automatically selects one terrain-derived Stream-level path using retained NHDPlusV2 evidence, and displays a bounded candidate from the historical 2–5-map-unit smoothing range over the Hydro DEM, divides that path, and can save/reopen one candidate for every applicable Reach under that event setting. Stream definition already expresses the analyst’s choice of Stream, so this step must not ask the analyst to select network heads or segments. If the available topology and retained evidence cannot support one defensible result, fail with an actionable route back to Stream definition rather than offering a one-off branch override. The Spencer 2019-12 setting has no governed Reach-owned Survey Event IDs; preserve that fact and do not fabricate them. Smoothing and Reach division reuse the saved vector network; they do not rerun filling, direction, accumulation, or thresholding.</p>
+<p>Synthetic path selection remains separate from the existing <code>fluvgeo::flowline()</code> preparation function. <code>derive_reach_flowlines()</code> splits the chosen Stream-scale candidate first, then passes each Reach-owned line and Reach name through that contract with <code>direction="preserve"</code>. The historical DEM-oriented default and arbitrary user-drawn Flowline workflow used by <code>{ohwm2}</code> remain unchanged.</p>
+<p>The app review and Reach division are available for all three Spencer Streams: gold selected route, colored Reach Flowlines, muted cyan network, dashed magenta reference and locally stretched Hydro DEM. The current real-data integration produces five mainstem, three east-tributary and three west-tributary Flowlines, with exact shared endpoints. Immutable local candidates reopen only while their Study, Survey Event, Hydro DEM, Stream Network, reference and Reach mappings still match. This completes the analyst-facing local Flowline selection and save/reopen workflow. Its portable replacement output must additionally retain the legacy <code>flowline</code> layer and <code>ReachName</code>, <code>from_measure</code>, and <code>to_measure</code> fields under the FGDB compatibility profile. That compatibility gate is implemented for the current local workflow. Governed stationing calibration, field thalweg import, governed FGDB publication, and desktop/QGIS migration remain outside this increment.</p>
+<p>Exact saved Flowlines now reopen as the primary review artifact instead of recomputing every smoothing alternative. On the Spencer mainstem this reduced the measured saved-review preparation from about 42 seconds to 0.59 seconds; returning to an unchanged tab uses the in-session review without disk reopening.</p>
+</section>
+<section id="flowline-points-implemented-currentbase-event-workflow" class="level3">
+<h3 class="anchored" data-anchor-id="flowline-points-implemented-currentbase-event-workflow">Flowline Points: implemented current/base-event workflow</h3>
+<p>The User Manual’s <strong>Create Flowline Points</strong> step is implemented for the current/base-event case. This was a gap-closing increment around the existing <code>fluvgeo::flowline_points()</code> capability, not a new implementation from scratch. The durable feature record is <a href="artifact-dev-features-flowline-points-md-b74984b6307a.html">Flowline Points from saved Reach Flowlines</a>. The completed audit and implementation automatically consume the exact saved Flowlines and Hydro DEMs for every included Stream, identify the one Study outlet and tributary confluences from prior Stream Definition, create continuous upstream-increasing kilometer stationing across the connected Study Area automatically at the default one-meter spacing, sample elevation, review the combined profile, and save/reopen a compatible <code>flowline_points</code> layer plus connection evidence. They preserve <code>ReachName</code>, <code>POINT_X</code>, <code>POINT_Y</code>, <code>POINT_M</code>, <code>POINT_M_uncalibrated</code>, <code>calibration_diff</code>, <code>Z</code>, and <code>km_to_mouth</code> exactly; additive identities and provenance are included. Spencer Creek verification places the mainstem at zero, the east tributary at 1.523 km, and the west tributary at 7.726 km in the same reference frame.</p>
+<p>Comparison-event calibration follows within the same feature family when multiple eligible governed Survey Events exist. Do not simulate that state in the single-event Spencer study. Automate file, field, and tolerance selection from saved context while preserving the analyst’s explicit base-event and comparison-event decision required by the FGDB longitudinal-reference contract. Hydro Modify, Flowline and Flowline Points nevertheless support any number of locally defined Survey Events through one synchronized selector and keep each Event’s saved candidates separate. That navigation does not itself designate a base/comparison pair or perform calibration.</p>
+</section>
+<section id="cross-sections-accepted-baseline-and-next-planning-gate" class="level3">
+<h3 class="anchored" data-anchor-id="cross-sections-accepted-baseline-and-next-planning-gate">Cross sections: accepted baseline and next planning gate</h3>
+<section id="near-term-decision-gate-the-xs-268-issue" class="level4">
+<h4 class="anchored" data-anchor-id="near-term-decision-gate-the-xs-268-issue">Near-term decision gate: the XS 268 issue</h4>
+<p>Owner/team decision (2026-11-19): <strong>RAS-style</strong> sections use bankfull centerline linear referencing for all new work/rework. <strong>Simple</strong> (straight-ish) sections use Flowline referencing and remain the legacy backward-compatible method. Both geometries remain; Flowline still supports REM creation. FGDB stores method and exact reference-frame/geometry/calibration metadata, as specified in the <a href="external-references.html#external-artifact-dev-goals-project-plan-md-56f9d4e9d7c1-5" title="External relationship; source is unassessed and not required to build this book">two-method contract</a>. The adoption gate is resolved. Physical schema and producer integration are unfinished; existing v11 drafts remain Flowline-stationed preparation evidence, not completed implementations of the new RAS-style reference contract. The <a href="artifact-dev-goals-cross-section-implementation-plan-md-2a71b41ec5c2.html">implementation plan</a> owns work order, source findings, dependencies, acceptance and the next cohesive delivery. Its phase 0 decision is recorded; code and physical schema phases remain unfinished.</p>
+<p>The <a href="artifact-dev-goals-xs-268-reference-analysis-md-18fc4ef2db8e.html">evidence assessment</a> contains the scientific benefits, FGDB coexistence proposal, read-only Copperas archive sample, migration/crosswalk options and remaining qualification work. FGDB reconstruction and scientific reprocessing are separate work packages; neither wholesale reprocessing nor migration is presumed necessary.</p>
+<p>The resolved question was whether Study Area stream linear referencing should continue to use saved Flowlines or adopt bankfull channel centerlines. FGDB must accommodate historical Flowline-referenced and new centerline-referenced observations without compulsory historical reprocessing. XS 268 exposes the difference between Flowline station spacing and channel-centerline geometry. This question affects the entire referencing system, not just cross-section labels or directions.</p>
+<p>The analysis must compare scientific rationale, reproducibility and reference stability across Survey Events, channel thresholds/pruning and route versions; network/confluence continuity; historical calibration, reports, identities and downstream consumers; and the effort and validation needed to reprocess prior projects. Assess whether FGDB reconstruction already entails that reprocessing; it is not an established commitment. Evaluate explicit versioned migration/crosswalk options when common-frame comparisons need them. The team’s decision supplies the direction; remaining qualification does not reopen the adoption gate by default. FGDB’s longitudinal-reference model owns the governing contract. Current routing work preserves Flowline stationing and all established distance meanings. No migration or reprocessing is authorized by this reminder.</p>
+</section>
+<section id="closed-cross-section-increment" class="level4">
+<h4 class="anchored" data-anchor-id="closed-cross-section-increment">Closed cross-section increment</h4>
+<p>On 2026-11-19 the owner accepts method v11 as an “80% solution,” sufficiently performant and good for now. Cross-section geometry iteration is closed for this increment. Remaining shape limitations, including LOB 109-114, are parked rather than scheduled refinements. The <a href="artifact-dev-features-cross-section-layout-md-e03af515f133.html">feature baseline</a> owns the final requirements, intelligent defaults and scope; the draft schema owns exact storage. Keep those artifacts current rather than repeating requirements here.</p>
+<p>The accepted workflow includes visible loading feedback, reusable preparation assets and immutable drafts, and supports testing on other saved Reaches. The <a href="artifact-dev-performance-cross-sections-md-aa13d1d287e5.html">performance audit</a> owns measurements and verification limits. Preserve the current accepted R1/R2 drafts and upstream assets. There is no R1-only product restriction. Further browser editing, cross-Reach handling, hydraulic calculations, governed publication and legacy export are separate increments.</p>
+<p>The owner accepts method-v10 channel polygon pruning as the preparation baseline: it removes large, hooked, stubby and narrow arms while retaining the mainstem and reviewable raw/removal evidence. Preserve that recipe in later work. Method v11 extends bank-order repair to mapped-overbank sections and jointly plans endpoints and routes in bounded bend families. This implementation does not change the accepted pruning recipe or confer governed hydraulic acceptance. The feature and performance audit own exact requirements, measurements and limits.</p>
+<p>Resolve routine implementation, integration and verification without separate owner handoffs. Record genuine unresolved scientific choices explicitly.</p>
+</section>
+</section>
+<section id="standing-safeguards" class="level3">
+<h3 class="anchored" data-anchor-id="standing-safeguards">Standing safeguards</h3>
+<ul>
+<li>Shared fluvgeo methods own CRS-aware geometry, scientific validation and evidence. Leaflet display coordinates are not the terrain analysis CRS.</li>
+<li>Preserve prior contexts and evidence; explicit reopening discards transient work, not saved records. Unsupported/missing evidence must not be guessed.</li>
+<li>Start the analyst preview in a fresh R process, never a test process. This prevents test bindings from entering the analyst runtime.</li>
+<li>Keep user-facing methods deterministic; development AI assistance does not authorize a deployed agentic service.</li>
+<li>The app remains a trusted, single-analyst local preview. No production client, shared package library or Enterprise deployment is implied.</li>
+<li>Existing active studies are retained. The earlier authorized retirement of four trial studies is not standing permission to clear current studies.</li>
+</ul>
+<p>Measured terrain evidence is consolidated in the mosaic feature record; do not restore superseded development steps or completed checkpoints as standing instructions.</p>
+</section>
+</section>
+</div>
+
+
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="./part-intent.html" class="pagination-link" aria-label="Overview">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Overview</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./artifact-dev-features-cross-section-layout-md-e03af515f133.html" class="pagination-link" aria-label="Cross-section layout MVP">
+        <span class="nav-page-text">Cross-section layout MVP</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Working specification; source documents govern; consult each artifact status</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

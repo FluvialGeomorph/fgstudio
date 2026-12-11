@@ -14,8 +14,8 @@ explicitly invokes them. JavaScript contracts now run through
 | `prepare-dev.R` | Install the sibling backend into the isolated development library, regenerate app documentation, run package tests and validate repository context; deliberately changes the development snapshot |
 | `check-package.ps1` | Windows R/Pandoc/locale orchestration around standard package build and check |
 | `check-tests.R` | Run the ordinary package suite and then check two backend functions for leaked mocks; adds a suite-level process check, not a replacement regression suite |
-| `build-docs.ps1`, `build-docs.R`, `build-code-map.R` | Build isolated documentation, site navigation and source map; no study changes or publication |
-| `code-map-utils.R`, `query-code-map.R`, `check-code-map.R` | Developer-only graph helpers, lookup/freshness and bridge checks; checked by the documentation build |
+| `build-docs.ps1`, `build-docs.R` | Build pkgdown then the specification book in isolation and check links/freshness; optional `-CodeMap` / `--code-map`; no study changes or publication |
+| `build-code-map.R`, `code-map-utils.R`, `query-code-map.R`, `check-code-map.R` | Explicit developer graph generation, lookup/freshness and bridge checks; run during a documentation build only when code-map regeneration is selected |
 | `check-docs.R` | Local HTML link/anchor and article-export validation; called after the site build, no network |
 | `capture-doc-screenshots.R` | Regenerate the eight stable top-level workflow screenshots from one complete saved study and running preview; optional documentation maintenance, no study mutation |
 

@@ -1,0 +1,2724 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Artifact finder and coverage – fgstudio specification</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<link href="./artifact-dev-decisions-template-md-6fa85850446a.html" rel="prev">
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-f37043fca5f9b6498928b04d5d352ac5.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="presentation.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./catalogue.html">Find</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site"><div class="quarto-sidebar-header"><div class="sidebar-header-item">
+<p><a class="spec-package-site" href="../index.html">Package site</a></p>
+</div></div>
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">fgstudio specification</a> 
+    </div>
+      </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Start here</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">fgstudio — specification and engineering record</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./review.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Reviewing intent, contracts, and evidence</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-readme-md-e14025c0fa40.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">The artifact framework</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Specification</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Purpose &amp; requirements</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./part-intent.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Project documents</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-goals-project-plan-md-56f9d4e9d7c1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Project plan</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-features-cross-section-layout-md-e03af515f133.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Cross-section layout MVP</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-features-crs-discovery-design-md-8e6b35e4fcfa.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Guided CRS discovery</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-features-dem-download-proposal-md-f4f2eb0cfb9e.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Source DEM acquisition contract</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-features-dem-inspection-md-bd27f918e879.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Source DEM inspection</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-features-dem-mosaic-design-md-b3e1f960bbef.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Stream DEM mosaic design</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-features-developer-documentation-md-65be2afc671e.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Developer documentation and navigation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-features-documentation-audiences-md-7917ed54b0f1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Documentation audiences</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-features-drainage-exploration-md-213df30072ac.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Drainage exploration and Stream construction</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-features-flowline-points-md-b74984b6307a.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Flowline Points capability qualification and FG Studio integration</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-features-hierarchy-editing-md-8f199fcbb58d.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Hierarchy names and downstream-to-upstream candidate order</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-features-reach-selection-md-afdf83780a51.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Reaches from saved Stream segments</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-features-reach-splitting-md-c3798c828ef1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Split an existing Reach</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-features-stream-dem-files-md-79d7b7dafefa.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Source DEM files</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-features-study-analysis-crs-md-a7b589d71e18.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Study Area analysis CRS</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-features-study-area-draft-md-a6fde2a4312b.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Study Area definition</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-features-study-streams-md-eb4edf75cea7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Stream inventory</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-features-survey-collections-md-cf181115ada8.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Survey Collections</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-features-terrain-gis-remediation-md-f0612dd7234f.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Terrain execution qualification</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-features-vertical-reference-design-md-7a1c10b1da16.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vertical reference and epoch specification</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-goals-cross-section-implementation-plan-md-2a71b41ec5c2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Implement the two cross-section methods</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-goals-xs-268-reference-analysis-md-18fc4ef2db8e.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">XS 268: Study Area linear-reference stay-or-go analysis</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Mixed documents</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-goals-readme-md-5c92c8f0c939.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">goals artifact conventions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-features-readme-md-45d4670c379d.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">features artifact conventions</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Architecture &amp; contracts</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./part-architecture.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Project documents</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-architecture-design-md-fb707c67aa50.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Application architecture</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-agentic-context-yml-d4d514f37240.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Installed scaffold manifest</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-architecture-agent-routes-md-4628e23f662a.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Agent entry routes (FG Studio scope)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-architecture-call-network-json-e50e1cc6eb11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">call-network</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-architecture-reviewed-call-bridges-json-855a371158c3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">reviewed-call-bridges</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-architecture-storage-md-0ee55bf3548d.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Storage documentation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-schemas-boundary-selection-md-df10dbc88b82.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Boundary selection evidence (app-local version 1)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-schemas-cross-section-drafts-md-a01d0d92e095.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Local cross-section drafts</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-schemas-stream-selection-md-de4ca956ef0e.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Stream selection evidence</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-schemas-survey-event-dem-md-706609779cfc.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Local Survey Event DEM editions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-schemas-synthetic-stream-network-md-6e655c408177.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Synthetic stream candidate schema</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-schemas-terrain-source-review-md-c0a9180e48c3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Analyst terrain source reviews (FGSTUDIO_TERRAIN_REVIEW_1)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-schemas-terrain-transform-plan-md-21ed572370b7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Local terrain transformation plans</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">Mixed documents</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-architecture-readme-md-231d927c71d3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">architecture artifact conventions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-schemas-readme-md-443593e1f6cc.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">schemas artifact conventions</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" aria-controls="quarto-sidebar-section-9" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-9-label">Framework</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-9" aria-labelledby="quarto-sidebar-section-9-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-schemas-checkpoint-md-121f6ecbca53.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Checkpoint schema</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" aria-controls="quarto-sidebar-section-10" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-10-label">Decisions &amp; rationale</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-10" aria-labelledby="quarto-sidebar-section-10-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./part-decisions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" aria-controls="quarto-sidebar-section-11" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-11-label">Project documents</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-11" aria-labelledby="quarto-sidebar-section-11-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-decisions-adr-0001-independent-local-first-studio-md-cec200930fa9.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">ADR-0001: Independent, local-first FG Studio</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-decisions-adr-0002-geospatial-tools-and-boundary-inputs-md-e6f7bbbf8c76.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">ADR-0002: Geospatial tool selection and boundary entry</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-decisions-adr-0003-reach-segments-and-inherited-buffers-md-36d74c36842c.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">ADR 0003: Reach segments and inherited Stream buffers</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-decisions-adr-0004-multi-segment-reach-selection-md-245bb4e4fe7e.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">ADR 0004: Multi-segment Reach creation and saved-Reach combinations</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-decisions-adr-0005-custom-segment-editing-md-da591e267fa3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">ADR 0005: One segment model, editing before or after assembly</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-decisions-adr-0006-dual-mode-developer-documentation-md-f73e1ea3a04e.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">ADR 0006: Human and agent development must remain interchangeable</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-decisions-adr-0007-iterative-terrain-acquisition-md-39bcf5ba0e87.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">ADR 0007: Iterative terrain acquisition and Survey Event assembly</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-decisions-adr-0008-study-analysis-crs-and-terrain-masks-md-823612eddc1d.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">ADR 0008: Study Area analysis CRS and terrain masks</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-decisions-adr-0009-nsrs-modernization-and-explicit-vertical-operations-md-47b8ddc17917.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">ADR 0009: NSRS modernization and explicit elevation operations</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" aria-controls="quarto-sidebar-section-12" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-12-label">Mixed documents</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-12" aria-labelledby="quarto-sidebar-section-12-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-decisions-readme-md-7b9b778edd39.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">decisions artifact conventions</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-13" aria-controls="quarto-sidebar-section-13" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-13-label">Governance &amp; workflows</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-13" aria-labelledby="quarto-sidebar-section-13-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./part-governance.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-14" aria-controls="quarto-sidebar-section-14" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-14-label">Project documents</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-14" aria-labelledby="quarto-sidebar-section-14-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-governance-documentation-review-2026-09-18-md-266667b33513.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Local hierarchy verification evidence</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-governance-documentation-review-2026-09-20-md-27da3d676496.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Reference persistence verification evidence</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-governance-legacy-derived-feature-audit-md-dc27558336c6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Legacy-derived feature compatibility audit</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-governance-navigation-pilot-2026-09-19-md-f2958be7ad99.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Agent navigation pilot <u+2014> 2026-09-19</u+2014></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-governance-verification-cleanup-2026-09-20-md-1e76e0cddd08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Verification evidence: 2026-09-20</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-workflows-developer-documentation-md-6f779d43cf8d.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Developer documentation: paired human and agent maintenance</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-workflows-legacy-derived-feature-compatibility-md-7458588a9cc4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Legacy-derived feature compatibility</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-workflows-r-spatial-md-a0a05fe1b353.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">R spatial processing</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-15" aria-controls="quarto-sidebar-section-15" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-15-label">Mixed documents</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-15" aria-labelledby="quarto-sidebar-section-15-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-agents-md-a54ff182c7e8.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Agent instructions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-governance-readme-md-9459f8a4e75b.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">governance artifact conventions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-governance-artifact-lifecycle-md-edba5d2742e2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Agentic-context artifact authority and lifecycle</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-workflows-readme-md-2d675b8734f3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">workflows artifact conventions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-workflows-complete-development-task-md-7ca505f3f194.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Complete a development task</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-workflows-r-package-development-md-335aaa6bd4bb.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">R package development</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-16" aria-controls="quarto-sidebar-section-16" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-16-label">Framework</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-16" aria-labelledby="quarto-sidebar-section-16-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-workflows-conversational-onboarding-md-f30e3fe77e05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Document requirements through conversation before implementation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-workflows-maintain-specification-consistency-md-b27daf0db3e7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Consolidate decisions and keep the specification consistent</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-workflows-update-agentic-context-md-3f01b13bf438.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Update an existing reproducibleai scaffold</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-17" aria-controls="quarto-sidebar-section-17" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-17-label">Reference</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-17" aria-labelledby="quarto-sidebar-section-17-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-18" aria-controls="quarto-sidebar-section-18" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-18-label">Work in progress</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-18" aria-labelledby="quarto-sidebar-section-18-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./part-continuity.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-19" aria-controls="quarto-sidebar-section-19" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-19-label">Project documents</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-19" aria-labelledby="quarto-sidebar-section-19-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-checkpoints-archive-terrain-acquisition-before-downloads-2026-09-19-md-a7773789d5d3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Closed terrain checkpoint</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-checkpoints-archive-terrain-inspection-before-mosaic-design-2026-09-19-md-13c7f8f958c5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Closed terrain checkpoint</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-20" aria-controls="quarto-sidebar-section-20" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-20-label">Mixed documents</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-20" aria-labelledby="quarto-sidebar-section-20-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-checkpoints-current-readme-md-0ba8fcb98135.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">current artifact conventions</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-21" aria-controls="quarto-sidebar-section-21" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-21-label">Framework</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-21" aria-labelledby="quarto-sidebar-section-21-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-checkpoints-readme-md-15edbe0b5757.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">checkpoints artifact conventions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-checkpoints-archive-readme-md-e71897fa1783.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">archive artifact conventions</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-22" aria-controls="quarto-sidebar-section-22" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-22-label">Templates &amp; tools</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-22" aria-labelledby="quarto-sidebar-section-22-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./part-reference.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-23" aria-controls="quarto-sidebar-section-23" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-23-label">Project documents</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-23" aria-labelledby="quarto-sidebar-section-23-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-performance-cross-sections-md-aa13d1d287e5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Cross-section qualification, performance and retained evidence</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-scripts-audit-cross-sections-r-a37cd6afb27d.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Developer source: audit-cross-sections.R</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-scripts-build-code-map-r-e731cec6011f.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Developer source: build-code-map.R</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-scripts-build-docs-r-159a198f3a05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Developer source: build-docs.R</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-scripts-build-docs-ps1-ebffdc864b5f.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Local build only. Does not publish GitHub Pages or change the analyst runtime.</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-scripts-capture-doc-screenshots-r-203915552a42.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Developer source: capture-doc-screenshots.R</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-scripts-check-code-map-r-680b8b5f6e9c.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Developer source: check-code-map.R</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-scripts-check-dem-download-live-r-10c98511dc67.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Developer source: check-dem-download-live.R</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-scripts-check-dem-inspection-local-r-a8294666b090.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Developer source: check-dem-inspection-local.R</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-scripts-check-docs-r-95deef4582e5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Developer source: check-docs.R</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-scripts-check-drainage-services-live-r-a5dc67414175.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Developer source: check-drainage-services-live.R</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-scripts-check-package-ps1-37379fa12360.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Run from fgstudio. Direct R invocation avoids this workstation’s processx pipe issue.</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-scripts-check-polygon-selection-live-r-61c41fe51659.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Developer source: check-polygon-selection-live.R</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-scripts-check-reach-local-r-2a4d82be9212.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Developer source: check-reach-local.R</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-scripts-check-reach-split-local-r-f82b3f8be698.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Developer source: check-reach-split-local.R</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-scripts-check-saved-boundary-corridor-r-696a96e00115.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Developer source: check-saved-boundary-corridor.R</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-scripts-check-stream-dem-files-live-r-afda2d70fc77.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Developer source: check-stream-dem-files-live.R</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-scripts-check-stream-services-live-r-aa89c59281ca.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Developer source: check-stream-services-live.R</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-scripts-check-survey-collections-live-r-508f29cf12b1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Developer source: check-survey-collections-live.R</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-scripts-check-tests-r-0c1fbb26b5b5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Developer source: check-tests.R</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-scripts-code-map-utils-r-f395af79a89c.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Developer source: code-map-utils.R</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-scripts-prepare-dev-r-f2406b0951cb.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Developer source: prepare-dev.R</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-scripts-query-code-map-r-64b4b49ea7c8.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Developer source: query-code-map.R</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-scripts-run-dev-r-83dc6d8d4a6f.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Developer source: run-dev.R</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-scripts-run-dev-ps1-dc8d04d0684f.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Always launch the analyst preview in a fresh R process, never a test session.</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-24" aria-controls="quarto-sidebar-section-24" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-24-label">Mixed documents</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-24" aria-labelledby="quarto-sidebar-section-24-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-scripts-readme-md-8a962f64929a.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">scripts artifact conventions</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-25" aria-controls="quarto-sidebar-section-25" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-25-label">Framework</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-25" aria-labelledby="quarto-sidebar-section-25-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-checkpoints-template-md-ce7760ab80c5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Checkpoint: Short task name</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-decisions-template-md-6fa85850446a.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">ADR-NNNN: Title</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./catalogue.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Find</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#exclusions" id="toc-exclusions" class="nav-link active" data-scroll-target="#exclusions">Exclusions</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Artifact finder and coverage</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="spec-book-guidance callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Book guidance
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Every included development artifact has a rendered destination. Filter by title, file, engineering part, role/status description, or source heading. This finder works locally without fetching an index. It does not interpret requirement meaning.</p>
+<p>100 files under dev and AGENTS.md are included. Exclusions are listed below.</p>
+</div>
+</div>
+<label for="artifact-filter"><strong>Find an artifact</strong></label> <input id="artifact-filter" type="search" class="form-control" placeholder="Try units, drift, proposed, migration, or a filename" aria-describedby="artifact-count">
+<p id="artifact-count" aria-live="polite">
+101 of 101 artifacts shown
+</p>
+<div class="table-responsive">
+<table id="artifact-catalogue" class="table table-striped">
+<thead>
+<tr>
+<th>
+Artifact
+</th>
+<th>
+Engineering part
+</th>
+<th>
+Role / status context
+</th>
+</tr>
+</thead>
+<tbody>
+<tr data-search="agent instructions agents.md governance consult the source's explicit status; inclusion implies no acceptance or conformance mixed documents # agent instructions ## identity and scope ## always-applicable rules ## conditional context routes ## completion governance ## verification and information governance">
+<td>
+<a href="artifact-agents-md-a54ff182c7e8.html">Agent instructions</a><br><small>AGENTS.md</small>
+</td>
+<td>
+Governance &amp; workflows
+</td>
+<td>
+Mixed documents - Consult the source's explicit status; inclusion implies no acceptance or conformance
+</td>
+</tr>
+<tr data-search="the artifact framework dev/readme.md framework artifact convention or directory index mixed documents # development context ## documentation first">
+<td>
+<a href="artifact-dev-readme-md-e14025c0fa40.html">The artifact framework</a><br><small>dev/README.md</small>
+</td>
+<td>
+Artifact framework
+</td>
+<td>
+Mixed documents - Artifact convention or directory index
+</td>
+</tr>
+<tr data-search="installed scaffold manifest dev/agentic-context.yml architecture consult the source's explicit status; inclusion implies no acceptance or conformance project documents">
+<td>
+<a href="artifact-dev-agentic-context-yml-d4d514f37240.html">Installed scaffold manifest</a><br><small>dev/agentic-context.yml</small>
+</td>
+<td>
+Architecture &amp; contracts
+</td>
+<td>
+Project documents - Consult the source's explicit status; inclusion implies no acceptance or conformance
+</td>
+</tr>
+<tr data-search="architecture artifact conventions dev/architecture/readme.md architecture artifact convention or directory index mixed documents # architecture">
+<td>
+<a href="artifact-dev-architecture-readme-md-231d927c71d3.html">architecture artifact conventions</a><br><small>dev/architecture/README.md</small>
+</td>
+<td>
+Architecture &amp; contracts
+</td>
+<td>
+Mixed documents - Artifact convention or directory index
+</td>
+</tr>
+<tr data-search="agent entry routes (fg studio scope) dev/architecture/agent-routes.md architecture consult the source's explicit status; inclusion implies no acceptance or conformance project documents # agent entry routes (fg studio scope) ## indirection that must not disappear from the mental model">
+<td>
+<a href="artifact-dev-architecture-agent-routes-md-4628e23f662a.html">Agent entry routes (FG Studio scope)</a><br><small>dev/architecture/agent-routes.md</small>
+</td>
+<td>
+Architecture &amp; contracts
+</td>
+<td>
+Project documents - Consult the source's explicit status; inclusion implies no acceptance or conformance
+</td>
+</tr>
+<tr data-search="call-network dev/architecture/call-network.json architecture consult the source's explicit status; inclusion implies no acceptance or conformance project documents">
+<td>
+<a href="artifact-dev-architecture-call-network-json-e50e1cc6eb11.html">call-network</a><br><small>dev/architecture/call-network.json</small>
+</td>
+<td>
+Architecture &amp; contracts
+</td>
+<td>
+Project documents - Consult the source's explicit status; inclusion implies no acceptance or conformance
+</td>
+</tr>
+<tr data-search="application architecture dev/architecture/design.md architecture consult the source's explicit status; inclusion implies no acceptance or conformance project documents # application architecture ## session and storage boundaries ## geometry and map interaction ## terrain workflow ## worker and publication lifecycle ## domain objects and storage ## durable data">
+<td>
+<a href="artifact-dev-architecture-design-md-fb707c67aa50.html">Application architecture</a><br><small>dev/architecture/design.md</small>
+</td>
+<td>
+Architecture &amp; contracts
+</td>
+<td>
+Project documents - Consult the source's explicit status; inclusion implies no acceptance or conformance
+</td>
+</tr>
+<tr data-search="reviewed-call-bridges dev/architecture/reviewed-call-bridges.json architecture consult the source's explicit status; inclusion implies no acceptance or conformance project documents">
+<td>
+<a href="artifact-dev-architecture-reviewed-call-bridges-json-855a371158c3.html">reviewed-call-bridges</a><br><small>dev/architecture/reviewed-call-bridges.json</small>
+</td>
+<td>
+Architecture &amp; contracts
+</td>
+<td>
+Project documents - Consult the source's explicit status; inclusion implies no acceptance or conformance
+</td>
+</tr>
+<tr data-search="storage documentation dev/architecture/storage.md architecture consult the source's explicit status; inclusion implies no acceptance or conformance project documents # storage documentation">
+<td>
+<a href="artifact-dev-architecture-storage-md-0ee55bf3548d.html">Storage documentation</a><br><small>dev/architecture/storage.md</small>
+</td>
+<td>
+Architecture &amp; contracts
+</td>
+<td>
+Project documents - Consult the source's explicit status; inclusion implies no acceptance or conformance
+</td>
+</tr>
+<tr data-search="checkpoints artifact conventions dev/checkpoints/readme.md continuity resumable/historical context; follow current owners framework # checkpoints">
+<td>
+<a href="artifact-dev-checkpoints-readme-md-15edbe0b5757.html">checkpoints artifact conventions</a><br><small>dev/checkpoints/README.md</small>
+</td>
+<td>
+Work in progress
+</td>
+<td>
+Framework - Resumable/historical context; follow current owners
+</td>
+</tr>
+<tr data-search="archive artifact conventions dev/checkpoints/archive/readme.md continuity resumable/historical context; follow current owners framework # archived checkpoints">
+<td>
+<a href="artifact-dev-checkpoints-archive-readme-md-e71897fa1783.html">archive artifact conventions</a><br><small>dev/checkpoints/archive/README.md</small>
+</td>
+<td>
+Work in progress
+</td>
+<td>
+Framework - Resumable/historical context; follow current owners
+</td>
+</tr>
+<tr data-search="closed terrain checkpoint dev/checkpoints/archive/terrain-acquisition-before-downloads-2026-09-19.md continuity resumable/historical context; follow current owners project documents # closed terrain checkpoint">
+<td>
+<a href="artifact-dev-checkpoints-archive-terrain-acquisition-before-downloads-2026-09-19-md-a7773789d5d3.html">Closed terrain checkpoint</a><br><small>dev/checkpoints/archive/terrain-acquisition-before-downloads-2026-09-19.md</small>
+</td>
+<td>
+Work in progress
+</td>
+<td>
+Project documents - Resumable/historical context; follow current owners
+</td>
+</tr>
+<tr data-search="closed terrain checkpoint dev/checkpoints/archive/terrain-inspection-before-mosaic-design-2026-09-19.md continuity resumable/historical context; follow current owners project documents # closed terrain checkpoint">
+<td>
+<a href="artifact-dev-checkpoints-archive-terrain-inspection-before-mosaic-design-2026-09-19-md-13c7f8f958c5.html">Closed terrain checkpoint</a><br><small>dev/checkpoints/archive/terrain-inspection-before-mosaic-design-2026-09-19.md</small>
+</td>
+<td>
+Work in progress
+</td>
+<td>
+Project documents - Resumable/historical context; follow current owners
+</td>
+</tr>
+<tr data-search="current artifact conventions dev/checkpoints/current/readme.md continuity resumable/historical context; follow current owners mixed documents # current checkpoints">
+<td>
+<a href="artifact-dev-checkpoints-current-readme-md-0ba8fcb98135.html">current artifact conventions</a><br><small>dev/checkpoints/current/README.md</small>
+</td>
+<td>
+Work in progress
+</td>
+<td>
+Mixed documents - Resumable/historical context; follow current owners
+</td>
+</tr>
+<tr data-search="checkpoint: short task name dev/checkpoints/template.md reference template; not an accepted project decision framework # checkpoint: short task name ## objective ## current state ## completed ## remaining ## evidence and verification ## next safe action ## blockers or decisions">
+<td>
+<a href="artifact-dev-checkpoints-template-md-ce7760ab80c5.html">Checkpoint: Short task name</a><br><small>dev/checkpoints/template.md</small>
+</td>
+<td>
+Templates &amp; tools
+</td>
+<td>
+Framework - Template; not an accepted project decision
+</td>
+</tr>
+<tr data-search="decisions artifact conventions dev/decisions/readme.md decisions artifact convention or directory index mixed documents # decisions ## current decisions">
+<td>
+<a href="artifact-dev-decisions-readme-md-7b9b778edd39.html">decisions artifact conventions</a><br><small>dev/decisions/README.md</small>
+</td>
+<td>
+Decisions &amp; rationale
+</td>
+<td>
+Mixed documents - Artifact convention or directory index
+</td>
+</tr>
+<tr data-search="adr-0001: independent, local-first fg studio dev/decisions/adr-0001-independent-local-first-studio.md decisions consult the source's explicit status; inclusion implies no acceptance or conformance project documents # adr-0001: independent, local-first fg studio">
+<td>
+<a href="artifact-dev-decisions-adr-0001-independent-local-first-studio-md-cec200930fa9.html">ADR-0001: Independent, local-first FG Studio</a><br><small>dev/decisions/adr-0001-independent-local-first-studio.md</small>
+</td>
+<td>
+Decisions &amp; rationale
+</td>
+<td>
+Project documents - Consult the source's explicit status; inclusion implies no acceptance or conformance
+</td>
+</tr>
+<tr data-search="adr-0002: geospatial tool selection and boundary entry dev/decisions/adr-0002-geospatial-tools-and-boundary-inputs.md decisions consult the source's explicit status; inclusion implies no acceptance or conformance project documents # adr-0002: geospatial tool selection and boundary entry">
+<td>
+<a href="artifact-dev-decisions-adr-0002-geospatial-tools-and-boundary-inputs-md-e6f7bbbf8c76.html">ADR-0002: Geospatial tool selection and boundary entry</a><br><small>dev/decisions/adr-0002-geospatial-tools-and-boundary-inputs.md</small>
+</td>
+<td>
+Decisions &amp; rationale
+</td>
+<td>
+Project documents - Consult the source's explicit status; inclusion implies no acceptance or conformance
+</td>
+</tr>
+<tr data-search="adr 0003: reach segments and inherited stream buffers dev/decisions/adr-0003-reach-segments-and-inherited-buffers.md decisions consult the source's explicit status; inclusion implies no acceptance or conformance project documents # adr 0003: reach segments and inherited stream buffers ## context ## decision ## consequences and implementation boundary">
+<td>
+<a href="artifact-dev-decisions-adr-0003-reach-segments-and-inherited-buffers-md-36d74c36842c.html">ADR 0003: Reach segments and inherited Stream buffers</a><br><small>dev/decisions/adr-0003-reach-segments-and-inherited-buffers.md</small>
+</td>
+<td>
+Decisions &amp; rationale
+</td>
+<td>
+Project documents - Consult the source's explicit status; inclusion implies no acceptance or conformance
+</td>
+</tr>
+<tr data-search="adr 0004: multi-segment reach creation and saved-reach combinations dev/decisions/adr-0004-multi-segment-reach-selection.md decisions consult the source's explicit status; inclusion implies no acceptance or conformance project documents # adr 0004: multi-segment reach creation and saved-reach combinations ## context and decision ## consequences">
+<td>
+<a href="artifact-dev-decisions-adr-0004-multi-segment-reach-selection-md-245bb4e4fe7e.html">ADR 0004: Multi-segment Reach creation and saved-Reach combinations</a><br><small>dev/decisions/adr-0004-multi-segment-reach-selection.md</small>
+</td>
+<td>
+Decisions &amp; rationale
+</td>
+<td>
+Project documents - Consult the source's explicit status; inclusion implies no acceptance or conformance
+</td>
+</tr>
+<tr data-search="adr 0005: one segment model, editing before or after assembly dev/decisions/adr-0005-custom-segment-editing.md decisions consult the source's explicit status; inclusion implies no acceptance or conformance project documents # adr 0005: one segment model, editing before or after assembly ## choice and alternatives ## constraints at design entry (before 9021) ## accepted piece contract ## implementation scope">
+<td>
+<a href="artifact-dev-decisions-adr-0005-custom-segment-editing-md-da591e267fa3.html">ADR 0005: One segment model, editing before or after assembly</a><br><small>dev/decisions/adr-0005-custom-segment-editing.md</small>
+</td>
+<td>
+Decisions &amp; rationale
+</td>
+<td>
+Project documents - Consult the source's explicit status; inclusion implies no acceptance or conformance
+</td>
+</tr>
+<tr data-search="adr 0006: human and agent development must remain interchangeable dev/decisions/adr-0006-dual-mode-developer-documentation.md decisions consult the source's explicit status; inclusion implies no acceptance or conformance project documents # adr 0006: human and agent development must remain interchangeable ## decision ## completion boundary ## adoption">
+<td>
+<a href="artifact-dev-decisions-adr-0006-dual-mode-developer-documentation-md-f73e1ea3a04e.html">ADR 0006: Human and agent development must remain interchangeable</a><br><small>dev/decisions/adr-0006-dual-mode-developer-documentation.md</small>
+</td>
+<td>
+Decisions &amp; rationale
+</td>
+<td>
+Project documents - Consult the source's explicit status; inclusion implies no acceptance or conformance
+</td>
+</tr>
+<tr data-search="adr 0007: iterative terrain acquisition and survey event assembly dev/decisions/adr-0007-iterative-terrain-acquisition.md decisions consult the source's explicit status; inclusion implies no acceptance or conformance project documents # adr 0007: iterative terrain acquisition and survey event assembly ## decision ## acquisition extent clarification ## implementation boundary ## required subsequent implementation">
+<td>
+<a href="artifact-dev-decisions-adr-0007-iterative-terrain-acquisition-md-39bcf5ba0e87.html">ADR 0007: Iterative terrain acquisition and Survey Event assembly</a><br><small>dev/decisions/adr-0007-iterative-terrain-acquisition.md</small>
+</td>
+<td>
+Decisions &amp; rationale
+</td>
+<td>
+Project documents - Consult the source's explicit status; inclusion implies no acceptance or conformance
+</td>
+</tr>
+<tr data-search="adr 0008: study area analysis crs and terrain masks dev/decisions/adr-0008-study-analysis-crs-and-terrain-masks.md decisions consult the source's explicit status; inclusion implies no acceptance or conformance project documents # adr 0008: study area analysis crs and terrain masks ## context ## decision ## consequences">
+<td>
+<a href="artifact-dev-decisions-adr-0008-study-analysis-crs-and-terrain-masks-md-823612eddc1d.html">ADR 0008: Study Area analysis CRS and terrain masks</a><br><small>dev/decisions/adr-0008-study-analysis-crs-and-terrain-masks.md</small>
+</td>
+<td>
+Decisions &amp; rationale
+</td>
+<td>
+Project documents - Consult the source's explicit status; inclusion implies no acceptance or conformance
+</td>
+</tr>
+<tr data-search="adr 0009: nsrs modernization and explicit elevation operations dev/decisions/adr-0009-nsrs-modernization-and-explicit-vertical-operations.md decisions consult the source's explicit status; inclusion implies no acceptance or conformance project documents # adr 0009: nsrs modernization and explicit elevation operations ## context and authority ## decision ## transformation selection: owner direction, 2026-09-28 ## consequences and next slice ## primary references (checked 2026-09-20)">
+<td>
+<a href="artifact-dev-decisions-adr-0009-nsrs-modernization-and-explicit-vertical-operations-md-47b8ddc17917.html">ADR 0009: NSRS modernization and explicit elevation operations</a><br><small>dev/decisions/adr-0009-nsrs-modernization-and-explicit-vertical-operations.md</small>
+</td>
+<td>
+Decisions &amp; rationale
+</td>
+<td>
+Project documents - Consult the source's explicit status; inclusion implies no acceptance or conformance
+</td>
+</tr>
+<tr data-search="adr-nnnn: title dev/decisions/template.md reference template; not an accepted project decision framework # adr-nnnn: title ## context ## decision ## consequences">
+<td>
+<a href="artifact-dev-decisions-template-md-6fa85850446a.html">ADR-NNNN: Title</a><br><small>dev/decisions/template.md</small>
+</td>
+<td>
+Templates &amp; tools
+</td>
+<td>
+Framework - Template; not an accepted project decision
+</td>
+</tr>
+<tr data-search="features artifact conventions dev/features/readme.md intent artifact convention or directory index mixed documents # features ## current features">
+<td>
+<a href="artifact-dev-features-readme-md-45d4670c379d.html">features artifact conventions</a><br><small>dev/features/README.md</small>
+</td>
+<td>
+Purpose &amp; requirements
+</td>
+<td>
+Mixed documents - Artifact convention or directory index
+</td>
+</tr>
+<tr data-search="cross-section layout mvp dev/features/cross-section-layout.md intent consult the source's explicit status; inclusion implies no acceptance or conformance project documents # cross-section layout mvp ## design intent and stopping point ## final requirements and intelligent defaults ## current geometric method ## review, persistence and operation ## verification and scope boundaries ## accepted channel polygon pruning ## current centerline and bend routing ## whole-bend endpoint distribution and route quality">
+<td>
+<a href="artifact-dev-features-cross-section-layout-md-e03af515f133.html">Cross-section layout MVP</a><br><small>dev/features/cross-section-layout.md</small>
+</td>
+<td>
+Purpose &amp; requirements
+</td>
+<td>
+Project documents - Consult the source's explicit status; inclusion implies no acceptance or conformance
+</td>
+</tr>
+<tr data-search="guided crs discovery dev/features/crs-discovery-design.md intent consult the source's explicit status; inclusion implies no acceptance or conformance project documents # guided crs discovery ## picker contract ## sources">
+<td>
+<a href="artifact-dev-features-crs-discovery-design-md-8e6b35e4fcfa.html">Guided CRS discovery</a><br><small>dev/features/crs-discovery-design.md</small>
+</td>
+<td>
+Purpose &amp; requirements
+</td>
+<td>
+Project documents - Consult the source's explicit status; inclusion implies no acceptance or conformance
+</td>
+</tr>
+<tr data-search="source dem acquisition contract dev/features/dem-download-proposal.md intent consult the source's explicit status; inclusion implies no acceptance or conformance project documents # source dem acquisition contract ## user workflow ## local destination ## transfer and verification ## evidence and ownership ## implementation acceptance checks">
+<td>
+<a href="artifact-dev-features-dem-download-proposal-md-f4f2eb0cfb9e.html">Source DEM acquisition contract</a><br><small>dev/features/dem-download-proposal.md</small>
+</td>
+<td>
+Purpose &amp; requirements
+</td>
+<td>
+Project documents - Consult the source's explicit status; inclusion implies no acceptance or conformance
+</td>
+</tr>
+<tr data-search="source dem inspection dev/features/dem-inspection.md intent consult the source's explicit status; inclusion implies no acceptance or conformance project documents # source dem inspection">
+<td>
+<a href="artifact-dev-features-dem-inspection-md-bd27f918e879.html">Source DEM inspection</a><br><small>dev/features/dem-inspection.md</small>
+</td>
+<td>
+Purpose &amp; requirements
+</td>
+<td>
+Project documents - Consult the source's explicit status; inclusion implies no acceptance or conformance
+</td>
+</tr>
+<tr data-search="stream dem mosaic design dev/features/dem-mosaic-design.md intent consult the source's explicit status; inclusion implies no acceptance or conformance project documents # stream dem mosaic design ## required workflow ## survey event membership and fgdb semantics ## crs, resolution and shared grid ## masks and nodata ## overlap, transformations and floating point ## execution, evidence and tests ## implemented processing and ownership ## analyst presentation ## verification evidence ## remaining decisions and work ## shared stream terrain direction">
+<td>
+<a href="artifact-dev-features-dem-mosaic-design-md-b3e1f960bbef.html">Stream DEM mosaic design</a><br><small>dev/features/dem-mosaic-design.md</small>
+</td>
+<td>
+Purpose &amp; requirements
+</td>
+<td>
+Project documents - Consult the source's explicit status; inclusion implies no acceptance or conformance
+</td>
+</tr>
+<tr data-search="developer documentation and navigation dev/features/developer-documentation.md intent consult the source's explicit status; inclusion implies no acceptance or conformance project documents # developer documentation and navigation">
+<td>
+<a href="artifact-dev-features-developer-documentation-md-65be2afc671e.html">Developer documentation and navigation</a><br><small>dev/features/developer-documentation.md</small>
+</td>
+<td>
+Purpose &amp; requirements
+</td>
+<td>
+Project documents - Consult the source's explicit status; inclusion implies no acceptance or conformance
+</td>
+</tr>
+<tr data-search="documentation audiences dev/features/documentation-audiences.md intent consult the source's explicit status; inclusion implies no acceptance or conformance project documents # documentation audiences">
+<td>
+<a href="artifact-dev-features-documentation-audiences-md-7917ed54b0f1.html">Documentation audiences</a><br><small>dev/features/documentation-audiences.md</small>
+</td>
+<td>
+Purpose &amp; requirements
+</td>
+<td>
+Project documents - Consult the source's explicit status; inclusion implies no acceptance or conformance
+</td>
+</tr>
+<tr data-search="drainage exploration and stream construction dev/features/drainage-exploration.md intent consult the source's explicit status; inclusion implies no acceptance or conformance project documents # drainage exploration and stream construction ## reference exploration ## study area adoption ## stream construction ## ownership and verification">
+<td>
+<a href="artifact-dev-features-drainage-exploration-md-213df30072ac.html">Drainage exploration and Stream construction</a><br><small>dev/features/drainage-exploration.md</small>
+</td>
+<td>
+Purpose &amp; requirements
+</td>
+<td>
+Project documents - Consult the source's explicit status; inclusion implies no acceptance or conformance
+</td>
+</tr>
+<tr data-search="flowline points capability qualification and fg studio integration dev/features/flowline-points.md intent consult the source's explicit status; inclusion implies no acceptance or conformance project documents # flowline points capability qualification and fg studio integration ## outcome ## workflow role ## capability-gap review result ## legacy procedure and streamlined replacement ## required output contract ## implemented current/base-event integration ## station interval ## deferred comparison-event calibration ## integrity and acceptance checks ## deferred">
+<td>
+<a href="artifact-dev-features-flowline-points-md-b74984b6307a.html">Flowline Points capability qualification and FG Studio integration</a><br><small>dev/features/flowline-points.md</small>
+</td>
+<td>
+Purpose &amp; requirements
+</td>
+<td>
+Project documents - Consult the source's explicit status; inclusion implies no acceptance or conformance
+</td>
+</tr>
+<tr data-search="hierarchy names and downstream-to-upstream candidate order dev/features/hierarchy-editing.md intent consult the source's explicit status; inclusion implies no acceptance or conformance project documents # hierarchy names and downstream-to-upstream candidate order ## saved-feature interaction">
+<td>
+<a href="artifact-dev-features-hierarchy-editing-md-8f199fcbb58d.html">Hierarchy names and downstream-to-upstream candidate order</a><br><small>dev/features/hierarchy-editing.md</small>
+</td>
+<td>
+Purpose &amp; requirements
+</td>
+<td>
+Project documents - Consult the source's explicit status; inclusion implies no acceptance or conformance
+</td>
+</tr>
+<tr data-search="reaches from saved stream segments dev/features/reach-selection.md intent consult the source's explicit status; inclusion implies no acceptance or conformance project documents # reaches from saved stream segments ## storage and safety ## verification and boundaries">
+<td>
+<a href="artifact-dev-features-reach-selection-md-afdf83780a51.html">Reaches from saved Stream segments</a><br><small>dev/features/reach-selection.md</small>
+</td>
+<td>
+Purpose &amp; requirements
+</td>
+<td>
+Project documents - Consult the source's explicit status; inclusion implies no acceptance or conformance
+</td>
+</tr>
+<tr data-search="split an existing reach dev/features/reach-splitting.md intent consult the source's explicit status; inclusion implies no acceptance or conformance project documents # split an existing reach ## analyst workflow ## boundaries ## persistence and compatibility">
+<td>
+<a href="artifact-dev-features-reach-splitting-md-c3798c828ef1.html">Split an existing Reach</a><br><small>dev/features/reach-splitting.md</small>
+</td>
+<td>
+Purpose &amp; requirements
+</td>
+<td>
+Project documents - Consult the source's explicit status; inclusion implies no acceptance or conformance
+</td>
+</tr>
+<tr data-search="source dem files dev/features/stream-dem-files.md intent consult the source's explicit status; inclusion implies no acceptance or conformance project documents # source dem files">
+<td>
+<a href="artifact-dev-features-stream-dem-files-md-79d7b7dafefa.html">Source DEM files</a><br><small>dev/features/stream-dem-files.md</small>
+</td>
+<td>
+Purpose &amp; requirements
+</td>
+<td>
+Project documents - Consult the source's explicit status; inclusion implies no acceptance or conformance
+</td>
+</tr>
+<tr data-search="study area analysis crs dev/features/study-analysis-crs.md intent consult the source's explicit status; inclusion implies no acceptance or conformance project documents # study area analysis crs">
+<td>
+<a href="artifact-dev-features-study-analysis-crs-md-a7b589d71e18.html">Study Area analysis CRS</a><br><small>dev/features/study-analysis-crs.md</small>
+</td>
+<td>
+Purpose &amp; requirements
+</td>
+<td>
+Project documents - Consult the source's explicit status; inclusion implies no acceptance or conformance
+</td>
+</tr>
+<tr data-search="study area definition dev/features/study-area-draft.md intent consult the source's explicit status; inclusion implies no acceptance or conformance project documents # study area definition">
+<td>
+<a href="artifact-dev-features-study-area-draft-md-a6fde2a4312b.html">Study Area definition</a><br><small>dev/features/study-area-draft.md</small>
+</td>
+<td>
+Purpose &amp; requirements
+</td>
+<td>
+Project documents - Consult the source's explicit status; inclusion implies no acceptance or conformance
+</td>
+</tr>
+<tr data-search="stream inventory dev/features/study-streams.md intent consult the source's explicit status; inclusion implies no acceptance or conformance project documents # stream inventory">
+<td>
+<a href="artifact-dev-features-study-streams-md-eb4edf75cea7.html">Stream inventory</a><br><small>dev/features/study-streams.md</small>
+</td>
+<td>
+Purpose &amp; requirements
+</td>
+<td>
+Project documents - Consult the source's explicit status; inclusion implies no acceptance or conformance
+</td>
+</tr>
+<tr data-search="survey collections dev/features/survey-collections.md intent consult the source's explicit status; inclusion implies no acceptance or conformance project documents # survey collections">
+<td>
+<a href="artifact-dev-features-survey-collections-md-cf181115ada8.html">Survey Collections</a><br><small>dev/features/survey-collections.md</small>
+</td>
+<td>
+Purpose &amp; requirements
+</td>
+<td>
+Project documents - Consult the source's explicit status; inclusion implies no acceptance or conformance
+</td>
+</tr>
+<tr data-search="terrain execution qualification dev/features/terrain-gis-remediation.md intent consult the source's explicit status; inclusion implies no acceptance or conformance project documents # terrain execution qualification ## measured mask workload ## verification boundaries">
+<td>
+<a href="artifact-dev-features-terrain-gis-remediation-md-f0612dd7234f.html">Terrain execution qualification</a><br><small>dev/features/terrain-gis-remediation.md</small>
+</td>
+<td>
+Purpose &amp; requirements
+</td>
+<td>
+Project documents - Consult the source's explicit status; inclusion implies no acceptance or conformance
+</td>
+</tr>
+<tr data-search="vertical reference and epoch specification dev/features/vertical-reference-design.md intent consult the source's explicit status; inclusion implies no acceptance or conformance project documents # vertical reference and epoch specification ## reference specification ## storage recommendation ## ui and scientific boundaries ## primary guidance checked 2026-09-20">
+<td>
+<a href="artifact-dev-features-vertical-reference-design-md-7a1c10b1da16.html">Vertical reference and epoch specification</a><br><small>dev/features/vertical-reference-design.md</small>
+</td>
+<td>
+Purpose &amp; requirements
+</td>
+<td>
+Project documents - Consult the source's explicit status; inclusion implies no acceptance or conformance
+</td>
+</tr>
+<tr data-search="goals artifact conventions dev/goals/readme.md intent artifact convention or directory index mixed documents # goals ## governing purpose and current work">
+<td>
+<a href="artifact-dev-goals-readme-md-5c92c8f0c939.html">goals artifact conventions</a><br><small>dev/goals/README.md</small>
+</td>
+<td>
+Purpose &amp; requirements
+</td>
+<td>
+Mixed documents - Artifact convention or directory index
+</td>
+</tr>
+<tr data-search="implement the two cross-section methods dev/goals/cross-section-implementation-plan.md intent consult the source's explicit status; inclusion implies no acceptance or conformance project documents # implement the two cross-section methods ## outcome and boundaries ## source findings that determine the sequence ## storage recommendation ## delivery sequence and acceptance ### 0. record the direction <U+2014> completed in this planning task ### 1. bind the minimum data/reference contract ### 2. deliver centerline-referenced ras-style layout in fg studio ### 3. replace the simple legacy layout producer with open-source r ### 4. qualify multi-event centerline calibration and mixed-method comparisons ### 5. verify delivery contracts and downstream adoption ## immediate next implementation action ## western-junction hydro source qualification">
+<td>
+<a href="artifact-dev-goals-cross-section-implementation-plan-md-2a71b41ec5c2.html">Implement the two cross-section methods</a><br><small>dev/goals/cross-section-implementation-plan.md</small>
+</td>
+<td>
+Purpose &amp; requirements
+</td>
+<td>
+Project documents - Consult the source's explicit status; inclusion implies no acceptance or conformance
+</td>
+</tr>
+<tr data-search="project plan dev/goals/project-plan.md intent consult the source's explicit status; inclusion implies no acceptance or conformance project documents # project plan ## goal and design authority ## implemented local hierarchy ## terrain workflow and remaining scope ## hydro modification: implemented locally ## synthetic stream extraction: implemented locally ## automatic flowline derivation: implemented locally ## flowline points: implemented current/base-event workflow ## cross sections: accepted baseline and next planning gate ### near-term decision gate: the xs 268 issue ### closed cross-section increment ## standing safeguards">
+<td>
+<a href="artifact-dev-goals-project-plan-md-56f9d4e9d7c1.html">Project plan</a><br><small>dev/goals/project-plan.md</small>
+</td>
+<td>
+Purpose &amp; requirements
+</td>
+<td>
+Project documents - Consult the source's explicit status; inclusion implies no acceptance or conformance
+</td>
+</tr>
+<tr data-search="xs 268: study area linear-reference stay-or-go analysis dev/goals/xs-268-reference-analysis.md intent consult the source's explicit status; inclusion implies no acceptance or conformance project documents # xs 268: study area linear-reference stay-or-go analysis ## accepted direction and practical feasibility ## scientific objective and intended benefits ## decision and consequences ## primary finding: coexistence in fgdb ### proposed additive logical design, for review ### worked coexistence example ## evidence and limits ### read-only historical sample ## scientific comparison ## historical effort and what fgdb already requires ## compatibility and migration options ## qualification evidence">
+<td>
+<a href="artifact-dev-goals-xs-268-reference-analysis-md-18fc4ef2db8e.html">XS 268: Study Area linear-reference stay-or-go analysis</a><br><small>dev/goals/xs-268-reference-analysis.md</small>
+</td>
+<td>
+Purpose &amp; requirements
+</td>
+<td>
+Project documents - Consult the source's explicit status; inclusion implies no acceptance or conformance
+</td>
+</tr>
+<tr data-search="governance artifact conventions dev/governance/readme.md governance artifact convention or directory index mixed documents # governance">
+<td>
+<a href="artifact-dev-governance-readme-md-9459f8a4e75b.html">governance artifact conventions</a><br><small>dev/governance/README.md</small>
+</td>
+<td>
+Governance &amp; workflows
+</td>
+<td>
+Mixed documents - Artifact convention or directory index
+</td>
+</tr>
+<tr data-search="agentic-context artifact authority and lifecycle dev/governance/artifact-lifecycle.md governance consult the source's explicit status; inclusion implies no acceptance or conformance mixed documents # agentic-context artifact authority and lifecycle">
+<td>
+<a href="artifact-dev-governance-artifact-lifecycle-md-edba5d2742e2.html">Agentic-context artifact authority and lifecycle</a><br><small>dev/governance/artifact-lifecycle.md</small>
+</td>
+<td>
+Governance &amp; workflows
+</td>
+<td>
+Mixed documents - Consult the source's explicit status; inclusion implies no acceptance or conformance
+</td>
+</tr>
+<tr data-search="local hierarchy verification evidence dev/governance/documentation-review-2026-09-18.md governance consult the source's explicit status; inclusion implies no acceptance or conformance project documents # local hierarchy verification evidence">
+<td>
+<a href="artifact-dev-governance-documentation-review-2026-09-18-md-266667b33513.html">Local hierarchy verification evidence</a><br><small>dev/governance/documentation-review-2026-09-18.md</small>
+</td>
+<td>
+Governance &amp; workflows
+</td>
+<td>
+Project documents - Consult the source's explicit status; inclusion implies no acceptance or conformance
+</td>
+</tr>
+<tr data-search="reference persistence verification evidence dev/governance/documentation-review-2026-09-20.md governance consult the source's explicit status; inclusion implies no acceptance or conformance project documents # reference persistence verification evidence">
+<td>
+<a href="artifact-dev-governance-documentation-review-2026-09-20-md-27da3d676496.html">Reference persistence verification evidence</a><br><small>dev/governance/documentation-review-2026-09-20.md</small>
+</td>
+<td>
+Governance &amp; workflows
+</td>
+<td>
+Project documents - Consult the source's explicit status; inclusion implies no acceptance or conformance
+</td>
+</tr>
+<tr data-search="legacy-derived feature compatibility audit dev/governance/legacy-derived-feature-audit.md governance consult the source's explicit status; inclusion implies no acceptance or conformance project documents # legacy-derived feature compatibility audit ## purpose ## current findings ## interpretation">
+<td>
+<a href="artifact-dev-governance-legacy-derived-feature-audit-md-dc27558336c6.html">Legacy-derived feature compatibility audit</a><br><small>dev/governance/legacy-derived-feature-audit.md</small>
+</td>
+<td>
+Governance &amp; workflows
+</td>
+<td>
+Project documents - Consult the source's explicit status; inclusion implies no acceptance or conformance
+</td>
+</tr>
+<tr data-search="agent navigation pilot <U+2014> 2026-09-19 dev/governance/navigation-pilot-2026-09-19.md governance consult the source's explicit status; inclusion implies no acceptance or conformance project documents # agent navigation pilot <U+2014> 2026-09-19 ## conclusion ## method and limits ## results ## measurements, not efficiency claims ## small corrections applied">
+<td>
+<a href="artifact-dev-governance-navigation-pilot-2026-09-19-md-f2958be7ad99.html">Agent navigation pilot &lt;U+2014&gt; 2026-09-19</a><br><small>dev/governance/navigation-pilot-2026-09-19.md</small>
+</td>
+<td>
+Governance &amp; workflows
+</td>
+<td>
+Project documents - Consult the source's explicit status; inclusion implies no acceptance or conformance
+</td>
+</tr>
+<tr data-search="verification evidence: 2026-09-20 dev/governance/verification-cleanup-2026-09-20.md governance consult the source's explicit status; inclusion implies no acceptance or conformance project documents # verification evidence: 2026-09-20">
+<td>
+<a href="artifact-dev-governance-verification-cleanup-2026-09-20-md-1e76e0cddd08.html">Verification evidence: 2026-09-20</a><br><small>dev/governance/verification-cleanup-2026-09-20.md</small>
+</td>
+<td>
+Governance &amp; workflows
+</td>
+<td>
+Project documents - Consult the source's explicit status; inclusion implies no acceptance or conformance
+</td>
+</tr>
+<tr data-search="cross-section qualification, performance and retained evidence dev/performance/cross-sections.md reference consult the source's explicit status; inclusion implies no acceptance or conformance project documents # cross-section qualification, performance and retained evidence ## repeatable audit ### western-junction hydro conditioning ## accepted current qualification ## r2 sinuosity investigation ## remaining tight bends and endpoint distribution ## verification and compatibility boundary ## retained data and lifecycle policy">
+<td>
+<a href="artifact-dev-performance-cross-sections-md-aa13d1d287e5.html">Cross-section qualification, performance and retained evidence</a><br><small>dev/performance/cross-sections.md</small>
+</td>
+<td>
+Templates &amp; tools
+</td>
+<td>
+Project documents - Consult the source's explicit status; inclusion implies no acceptance or conformance
+</td>
+</tr>
+<tr data-search="schemas artifact conventions dev/schemas/readme.md architecture artifact convention or directory index mixed documents # schemas">
+<td>
+<a href="artifact-dev-schemas-readme-md-443593e1f6cc.html">schemas artifact conventions</a><br><small>dev/schemas/README.md</small>
+</td>
+<td>
+Architecture &amp; contracts
+</td>
+<td>
+Mixed documents - Artifact convention or directory index
+</td>
+</tr>
+<tr data-search="boundary selection evidence (app-local version 1) dev/schemas/boundary-selection.md architecture consult the source's explicit status; inclusion implies no acceptance or conformance project documents # boundary selection evidence (app-local version 1)">
+<td>
+<a href="artifact-dev-schemas-boundary-selection-md-df10dbc88b82.html">Boundary selection evidence (app-local version 1)</a><br><small>dev/schemas/boundary-selection.md</small>
+</td>
+<td>
+Architecture &amp; contracts
+</td>
+<td>
+Project documents - Consult the source's explicit status; inclusion implies no acceptance or conformance
+</td>
+</tr>
+<tr data-search="checkpoint schema dev/schemas/checkpoint.md architecture consult the source's explicit status; inclusion implies no acceptance or conformance framework # checkpoint schema">
+<td>
+<a href="artifact-dev-schemas-checkpoint-md-121f6ecbca53.html">Checkpoint schema</a><br><small>dev/schemas/checkpoint.md</small>
+</td>
+<td>
+Architecture &amp; contracts
+</td>
+<td>
+Framework - Consult the source's explicit status; inclusion implies no acceptance or conformance
+</td>
+</tr>
+<tr data-search="local cross-section drafts dev/schemas/cross-section-drafts.md architecture consult the source's explicit status; inclusion implies no acceptance or conformance project documents # local cross-section drafts ## version and geometry ## ordering evidence ## other evidence and lifecycle">
+<td>
+<a href="artifact-dev-schemas-cross-section-drafts-md-a01d0d92e095.html">Local cross-section drafts</a><br><small>dev/schemas/cross-section-drafts.md</small>
+</td>
+<td>
+Architecture &amp; contracts
+</td>
+<td>
+Project documents - Consult the source's explicit status; inclusion implies no acceptance or conformance
+</td>
+</tr>
+<tr data-search="stream selection evidence dev/schemas/stream-selection.md architecture consult the source's explicit status; inclusion implies no acceptance or conformance project documents # stream selection evidence">
+<td>
+<a href="artifact-dev-schemas-stream-selection-md-de4ca956ef0e.html">Stream selection evidence</a><br><small>dev/schemas/stream-selection.md</small>
+</td>
+<td>
+Architecture &amp; contracts
+</td>
+<td>
+Project documents - Consult the source's explicit status; inclusion implies no acceptance or conformance
+</td>
+</tr>
+<tr data-search="local survey event dem editions dev/schemas/survey-event-dem.md architecture consult the source's explicit status; inclusion implies no acceptance or conformance project documents # local survey event dem editions ## requests, scope and selection identity ## review and qualification">
+<td>
+<a href="artifact-dev-schemas-survey-event-dem-md-706609779cfc.html">Local Survey Event DEM editions</a><br><small>dev/schemas/survey-event-dem.md</small>
+</td>
+<td>
+Architecture &amp; contracts
+</td>
+<td>
+Project documents - Consult the source's explicit status; inclusion implies no acceptance or conformance
+</td>
+</tr>
+<tr data-search="synthetic stream candidate schema dev/schemas/synthetic-stream-network.md architecture consult the source's explicit status; inclusion implies no acceptance or conformance project documents # synthetic stream candidate schema ## purpose ## binding ## files ## lifecycle">
+<td>
+<a href="artifact-dev-schemas-synthetic-stream-network-md-6e655c408177.html">Synthetic stream candidate schema</a><br><small>dev/schemas/synthetic-stream-network.md</small>
+</td>
+<td>
+Architecture &amp; contracts
+</td>
+<td>
+Project documents - Consult the source's explicit status; inclusion implies no acceptance or conformance
+</td>
+</tr>
+<tr data-search="analyst terrain source reviews (fgstudio_terrain_review_1) dev/schemas/terrain-source-review.md architecture consult the source's explicit status; inclusion implies no acceptance or conformance project documents # analyst terrain source reviews (fgstudio_terrain_review_1)">
+<td>
+<a href="artifact-dev-schemas-terrain-source-review-md-c0a9180e48c3.html">Analyst terrain source reviews (FGSTUDIO_TERRAIN_REVIEW_1)</a><br><small>dev/schemas/terrain-source-review.md</small>
+</td>
+<td>
+Architecture &amp; contracts
+</td>
+<td>
+Project documents - Consult the source's explicit status; inclusion implies no acceptance or conformance
+</td>
+</tr>
+<tr data-search="local terrain transformation plans dev/schemas/terrain-transform-plan.md architecture consult the source's explicit status; inclusion implies no acceptance or conformance project documents # local terrain transformation plans">
+<td>
+<a href="artifact-dev-schemas-terrain-transform-plan-md-21ed572370b7.html">Local terrain transformation plans</a><br><small>dev/schemas/terrain-transform-plan.md</small>
+</td>
+<td>
+Architecture &amp; contracts
+</td>
+<td>
+Project documents - Consult the source's explicit status; inclusion implies no acceptance or conformance
+</td>
+</tr>
+<tr data-search="scripts artifact conventions dev/scripts/readme.md reference artifact convention or directory index mixed documents # development scripts and verification boundaries ## maintained tooling ## optional live-service qualification ## local-data diagnostics ## existing execution aids">
+<td>
+<a href="artifact-dev-scripts-readme-md-8a962f64929a.html">scripts artifact conventions</a><br><small>dev/scripts/README.md</small>
+</td>
+<td>
+Templates &amp; tools
+</td>
+<td>
+Mixed documents - Artifact convention or directory index
+</td>
+</tr>
+<tr data-search="developer source: audit-cross-sections.r dev/scripts/audit-cross-sections.r reference consult the source's explicit status; inclusion implies no acceptance or conformance project documents">
+<td>
+<a href="artifact-dev-scripts-audit-cross-sections-r-a37cd6afb27d.html">Developer source: audit-cross-sections.R</a><br><small>dev/scripts/audit-cross-sections.R</small>
+</td>
+<td>
+Templates &amp; tools
+</td>
+<td>
+Project documents - Consult the source's explicit status; inclusion implies no acceptance or conformance
+</td>
+</tr>
+<tr data-search="developer source: build-code-map.r dev/scripts/build-code-map.r reference consult the source's explicit status; inclusion implies no acceptance or conformance project documents">
+<td>
+<a href="artifact-dev-scripts-build-code-map-r-e731cec6011f.html">Developer source: build-code-map.R</a><br><small>dev/scripts/build-code-map.R</small>
+</td>
+<td>
+Templates &amp; tools
+</td>
+<td>
+Project documents - Consult the source's explicit status; inclusion implies no acceptance or conformance
+</td>
+</tr>
+<tr data-search="developer source: build-docs.r dev/scripts/build-docs.r reference consult the source's explicit status; inclusion implies no acceptance or conformance project documents">
+<td>
+<a href="artifact-dev-scripts-build-docs-r-159a198f3a05.html">Developer source: build-docs.R</a><br><small>dev/scripts/build-docs.R</small>
+</td>
+<td>
+Templates &amp; tools
+</td>
+<td>
+Project documents - Consult the source's explicit status; inclusion implies no acceptance or conformance
+</td>
+</tr>
+<tr data-search="local build only. does not publish github pages or change the analyst runtime. dev/scripts/build-docs.ps1 reference consult the source's explicit status; inclusion implies no acceptance or conformance project documents">
+<td>
+<a href="artifact-dev-scripts-build-docs-ps1-ebffdc864b5f.html">Local build only. Does not publish GitHub Pages or change the analyst runtime.</a><br><small>dev/scripts/build-docs.ps1</small>
+</td>
+<td>
+Templates &amp; tools
+</td>
+<td>
+Project documents - Consult the source's explicit status; inclusion implies no acceptance or conformance
+</td>
+</tr>
+<tr data-search="developer source: capture-doc-screenshots.r dev/scripts/capture-doc-screenshots.r reference consult the source's explicit status; inclusion implies no acceptance or conformance project documents">
+<td>
+<a href="artifact-dev-scripts-capture-doc-screenshots-r-203915552a42.html">Developer source: capture-doc-screenshots.R</a><br><small>dev/scripts/capture-doc-screenshots.R</small>
+</td>
+<td>
+Templates &amp; tools
+</td>
+<td>
+Project documents - Consult the source's explicit status; inclusion implies no acceptance or conformance
+</td>
+</tr>
+<tr data-search="developer source: check-code-map.r dev/scripts/check-code-map.r reference consult the source's explicit status; inclusion implies no acceptance or conformance project documents">
+<td>
+<a href="artifact-dev-scripts-check-code-map-r-680b8b5f6e9c.html">Developer source: check-code-map.R</a><br><small>dev/scripts/check-code-map.R</small>
+</td>
+<td>
+Templates &amp; tools
+</td>
+<td>
+Project documents - Consult the source's explicit status; inclusion implies no acceptance or conformance
+</td>
+</tr>
+<tr data-search="developer source: check-dem-download-live.r dev/scripts/check-dem-download-live.r reference consult the source's explicit status; inclusion implies no acceptance or conformance project documents">
+<td>
+<a href="artifact-dev-scripts-check-dem-download-live-r-10c98511dc67.html">Developer source: check-dem-download-live.R</a><br><small>dev/scripts/check-dem-download-live.R</small>
+</td>
+<td>
+Templates &amp; tools
+</td>
+<td>
+Project documents - Consult the source's explicit status; inclusion implies no acceptance or conformance
+</td>
+</tr>
+<tr data-search="developer source: check-dem-inspection-local.r dev/scripts/check-dem-inspection-local.r reference consult the source's explicit status; inclusion implies no acceptance or conformance project documents">
+<td>
+<a href="artifact-dev-scripts-check-dem-inspection-local-r-a8294666b090.html">Developer source: check-dem-inspection-local.R</a><br><small>dev/scripts/check-dem-inspection-local.R</small>
+</td>
+<td>
+Templates &amp; tools
+</td>
+<td>
+Project documents - Consult the source's explicit status; inclusion implies no acceptance or conformance
+</td>
+</tr>
+<tr data-search="developer source: check-docs.r dev/scripts/check-docs.r reference consult the source's explicit status; inclusion implies no acceptance or conformance project documents">
+<td>
+<a href="artifact-dev-scripts-check-docs-r-95deef4582e5.html">Developer source: check-docs.R</a><br><small>dev/scripts/check-docs.R</small>
+</td>
+<td>
+Templates &amp; tools
+</td>
+<td>
+Project documents - Consult the source's explicit status; inclusion implies no acceptance or conformance
+</td>
+</tr>
+<tr data-search="developer source: check-drainage-services-live.r dev/scripts/check-drainage-services-live.r reference consult the source's explicit status; inclusion implies no acceptance or conformance project documents">
+<td>
+<a href="artifact-dev-scripts-check-drainage-services-live-r-a5dc67414175.html">Developer source: check-drainage-services-live.R</a><br><small>dev/scripts/check-drainage-services-live.R</small>
+</td>
+<td>
+Templates &amp; tools
+</td>
+<td>
+Project documents - Consult the source's explicit status; inclusion implies no acceptance or conformance
+</td>
+</tr>
+<tr data-search="run from fgstudio. direct r invocation avoids this workstation's processx pipe issue. dev/scripts/check-package.ps1 reference consult the source's explicit status; inclusion implies no acceptance or conformance project documents">
+<td>
+<a href="artifact-dev-scripts-check-package-ps1-37379fa12360.html">Run from fgstudio. Direct R invocation avoids this workstation's processx pipe issue.</a><br><small>dev/scripts/check-package.ps1</small>
+</td>
+<td>
+Templates &amp; tools
+</td>
+<td>
+Project documents - Consult the source's explicit status; inclusion implies no acceptance or conformance
+</td>
+</tr>
+<tr data-search="developer source: check-polygon-selection-live.r dev/scripts/check-polygon-selection-live.r reference consult the source's explicit status; inclusion implies no acceptance or conformance project documents">
+<td>
+<a href="artifact-dev-scripts-check-polygon-selection-live-r-61c41fe51659.html">Developer source: check-polygon-selection-live.R</a><br><small>dev/scripts/check-polygon-selection-live.R</small>
+</td>
+<td>
+Templates &amp; tools
+</td>
+<td>
+Project documents - Consult the source's explicit status; inclusion implies no acceptance or conformance
+</td>
+</tr>
+<tr data-search="developer source: check-reach-local.r dev/scripts/check-reach-local.r reference consult the source's explicit status; inclusion implies no acceptance or conformance project documents">
+<td>
+<a href="artifact-dev-scripts-check-reach-local-r-2a4d82be9212.html">Developer source: check-reach-local.R</a><br><small>dev/scripts/check-reach-local.R</small>
+</td>
+<td>
+Templates &amp; tools
+</td>
+<td>
+Project documents - Consult the source's explicit status; inclusion implies no acceptance or conformance
+</td>
+</tr>
+<tr data-search="developer source: check-reach-split-local.r dev/scripts/check-reach-split-local.r reference consult the source's explicit status; inclusion implies no acceptance or conformance project documents">
+<td>
+<a href="artifact-dev-scripts-check-reach-split-local-r-f82b3f8be698.html">Developer source: check-reach-split-local.R</a><br><small>dev/scripts/check-reach-split-local.R</small>
+</td>
+<td>
+Templates &amp; tools
+</td>
+<td>
+Project documents - Consult the source's explicit status; inclusion implies no acceptance or conformance
+</td>
+</tr>
+<tr data-search="developer source: check-saved-boundary-corridor.r dev/scripts/check-saved-boundary-corridor.r reference consult the source's explicit status; inclusion implies no acceptance or conformance project documents">
+<td>
+<a href="artifact-dev-scripts-check-saved-boundary-corridor-r-696a96e00115.html">Developer source: check-saved-boundary-corridor.R</a><br><small>dev/scripts/check-saved-boundary-corridor.R</small>
+</td>
+<td>
+Templates &amp; tools
+</td>
+<td>
+Project documents - Consult the source's explicit status; inclusion implies no acceptance or conformance
+</td>
+</tr>
+<tr data-search="developer source: check-stream-dem-files-live.r dev/scripts/check-stream-dem-files-live.r reference consult the source's explicit status; inclusion implies no acceptance or conformance project documents">
+<td>
+<a href="artifact-dev-scripts-check-stream-dem-files-live-r-afda2d70fc77.html">Developer source: check-stream-dem-files-live.R</a><br><small>dev/scripts/check-stream-dem-files-live.R</small>
+</td>
+<td>
+Templates &amp; tools
+</td>
+<td>
+Project documents - Consult the source's explicit status; inclusion implies no acceptance or conformance
+</td>
+</tr>
+<tr data-search="developer source: check-stream-services-live.r dev/scripts/check-stream-services-live.r reference consult the source's explicit status; inclusion implies no acceptance or conformance project documents">
+<td>
+<a href="artifact-dev-scripts-check-stream-services-live-r-aa89c59281ca.html">Developer source: check-stream-services-live.R</a><br><small>dev/scripts/check-stream-services-live.R</small>
+</td>
+<td>
+Templates &amp; tools
+</td>
+<td>
+Project documents - Consult the source's explicit status; inclusion implies no acceptance or conformance
+</td>
+</tr>
+<tr data-search="developer source: check-survey-collections-live.r dev/scripts/check-survey-collections-live.r reference consult the source's explicit status; inclusion implies no acceptance or conformance project documents">
+<td>
+<a href="artifact-dev-scripts-check-survey-collections-live-r-508f29cf12b1.html">Developer source: check-survey-collections-live.R</a><br><small>dev/scripts/check-survey-collections-live.R</small>
+</td>
+<td>
+Templates &amp; tools
+</td>
+<td>
+Project documents - Consult the source's explicit status; inclusion implies no acceptance or conformance
+</td>
+</tr>
+<tr data-search="developer source: check-tests.r dev/scripts/check-tests.r reference consult the source's explicit status; inclusion implies no acceptance or conformance project documents">
+<td>
+<a href="artifact-dev-scripts-check-tests-r-0c1fbb26b5b5.html">Developer source: check-tests.R</a><br><small>dev/scripts/check-tests.R</small>
+</td>
+<td>
+Templates &amp; tools
+</td>
+<td>
+Project documents - Consult the source's explicit status; inclusion implies no acceptance or conformance
+</td>
+</tr>
+<tr data-search="developer source: code-map-utils.r dev/scripts/code-map-utils.r reference consult the source's explicit status; inclusion implies no acceptance or conformance project documents">
+<td>
+<a href="artifact-dev-scripts-code-map-utils-r-f395af79a89c.html">Developer source: code-map-utils.R</a><br><small>dev/scripts/code-map-utils.R</small>
+</td>
+<td>
+Templates &amp; tools
+</td>
+<td>
+Project documents - Consult the source's explicit status; inclusion implies no acceptance or conformance
+</td>
+</tr>
+<tr data-search="developer source: prepare-dev.r dev/scripts/prepare-dev.r reference consult the source's explicit status; inclusion implies no acceptance or conformance project documents">
+<td>
+<a href="artifact-dev-scripts-prepare-dev-r-f2406b0951cb.html">Developer source: prepare-dev.R</a><br><small>dev/scripts/prepare-dev.R</small>
+</td>
+<td>
+Templates &amp; tools
+</td>
+<td>
+Project documents - Consult the source's explicit status; inclusion implies no acceptance or conformance
+</td>
+</tr>
+<tr data-search="developer source: query-code-map.r dev/scripts/query-code-map.r reference consult the source's explicit status; inclusion implies no acceptance or conformance project documents">
+<td>
+<a href="artifact-dev-scripts-query-code-map-r-64b4b49ea7c8.html">Developer source: query-code-map.R</a><br><small>dev/scripts/query-code-map.R</small>
+</td>
+<td>
+Templates &amp; tools
+</td>
+<td>
+Project documents - Consult the source's explicit status; inclusion implies no acceptance or conformance
+</td>
+</tr>
+<tr data-search="developer source: run-dev.r dev/scripts/run-dev.r reference consult the source's explicit status; inclusion implies no acceptance or conformance project documents">
+<td>
+<a href="artifact-dev-scripts-run-dev-r-83dc6d8d4a6f.html">Developer source: run-dev.R</a><br><small>dev/scripts/run-dev.R</small>
+</td>
+<td>
+Templates &amp; tools
+</td>
+<td>
+Project documents - Consult the source's explicit status; inclusion implies no acceptance or conformance
+</td>
+</tr>
+<tr data-search="always launch the analyst preview in a fresh r process, never a test session. dev/scripts/run-dev.ps1 reference consult the source's explicit status; inclusion implies no acceptance or conformance project documents">
+<td>
+<a href="artifact-dev-scripts-run-dev-ps1-dc8d04d0684f.html">Always launch the analyst preview in a fresh R process, never a test session.</a><br><small>dev/scripts/run-dev.ps1</small>
+</td>
+<td>
+Templates &amp; tools
+</td>
+<td>
+Project documents - Consult the source's explicit status; inclusion implies no acceptance or conformance
+</td>
+</tr>
+<tr data-search="workflows artifact conventions dev/workflows/readme.md governance artifact convention or directory index mixed documents # workflows">
+<td>
+<a href="artifact-dev-workflows-readme-md-2d675b8734f3.html">workflows artifact conventions</a><br><small>dev/workflows/README.md</small>
+</td>
+<td>
+Governance &amp; workflows
+</td>
+<td>
+Mixed documents - Artifact convention or directory index
+</td>
+</tr>
+<tr data-search="complete a development task dev/workflows/complete-development-task.md governance consult the source's explicit status; inclusion implies no acceptance or conformance mixed documents # complete a development task ## trigger ## procedure ## completion evidence ## delivery cadence">
+<td>
+<a href="artifact-dev-workflows-complete-development-task-md-7ca505f3f194.html">Complete a development task</a><br><small>dev/workflows/complete-development-task.md</small>
+</td>
+<td>
+Governance &amp; workflows
+</td>
+<td>
+Mixed documents - Consult the source's explicit status; inclusion implies no acceptance or conformance
+</td>
+</tr>
+<tr data-search="document requirements through conversation before implementation dev/workflows/conversational-onboarding.md governance consult the source's explicit status; inclusion implies no acceptance or conformance framework # document requirements through conversation before implementation ## trigger and outcome ## procedure ## conversation examples ## boundaries">
+<td>
+<a href="artifact-dev-workflows-conversational-onboarding-md-f30e3fe77e05.html">Document requirements through conversation before implementation</a><br><small>dev/workflows/conversational-onboarding.md</small>
+</td>
+<td>
+Governance &amp; workflows
+</td>
+<td>
+Framework - Consult the source's explicit status; inclusion implies no acceptance or conformance
+</td>
+</tr>
+<tr data-search="developer documentation: paired human and agent maintenance dev/workflows/developer-documentation.md governance consult the source's explicit status; inclusion implies no acceptance or conformance project documents # developer documentation: paired human and agent maintenance ## maintained inputs ## describe the system, not the development session ## function and data documentation ### completion check ## procedure ## agent queries ## future improvements ## specification book ## manual publication and working previews">
+<td>
+<a href="artifact-dev-workflows-developer-documentation-md-6f779d43cf8d.html">Developer documentation: paired human and agent maintenance</a><br><small>dev/workflows/developer-documentation.md</small>
+</td>
+<td>
+Governance &amp; workflows
+</td>
+<td>
+Project documents - Consult the source's explicit status; inclusion implies no acceptance or conformance
+</td>
+</tr>
+<tr data-search="legacy-derived feature compatibility dev/workflows/legacy-derived-feature-compatibility.md governance consult the source's explicit status; inclusion implies no acceptance or conformance project documents # legacy-derived feature compatibility ## trigger ## ecosystem purpose ## required evidence before implementation ## compatibility invariant ## implementation and verification gate ## current route">
+<td>
+<a href="artifact-dev-workflows-legacy-derived-feature-compatibility-md-7458588a9cc4.html">Legacy-derived feature compatibility</a><br><small>dev/workflows/legacy-derived-feature-compatibility.md</small>
+</td>
+<td>
+Governance &amp; workflows
+</td>
+<td>
+Project documents - Consult the source's explicit status; inclusion implies no acceptance or conformance
+</td>
+</tr>
+<tr data-search="consolidate decisions and keep the specification consistent dev/workflows/maintain-specification-consistency.md governance consult the source's explicit status; inclusion implies no acceptance or conformance framework # consolidate decisions and keep the specification consistent ## when to use this procedure ## procedure ## completion evidence">
+<td>
+<a href="artifact-dev-workflows-maintain-specification-consistency-md-b27daf0db3e7.html">Consolidate decisions and keep the specification consistent</a><br><small>dev/workflows/maintain-specification-consistency.md</small>
+</td>
+<td>
+Governance &amp; workflows
+</td>
+<td>
+Framework - Consult the source's explicit status; inclusion implies no acceptance or conformance
+</td>
+</tr>
+<tr data-search="r package development dev/workflows/r-package-development.md governance consult the source's explicit status; inclusion implies no acceptance or conformance mixed documents # r package development ## trigger and evidence ## establish what governs the change ## choose the standard facility first ## placement and verification ## completion ## fg studio execution constraints">
+<td>
+<a href="artifact-dev-workflows-r-package-development-md-335aaa6bd4bb.html">R package development</a><br><small>dev/workflows/r-package-development.md</small>
+</td>
+<td>
+Governance &amp; workflows
+</td>
+<td>
+Mixed documents - Consult the source's explicit status; inclusion implies no acceptance or conformance
+</td>
+</tr>
+<tr data-search="r spatial processing dev/workflows/r-spatial.md governance consult the source's explicit status; inclusion implies no acceptance or conformance project documents # r spatial processing ## purpose and trigger ## 1. establish authority before implementation ## 2. use standard gis operations first ## 3. keep large data file-backed ## 4. separate scientific choices from execution choices ## 5. define the spatial and numerical contract ## 6. plan execution for large rasters ## 7. manage durable output and temporary files ## 8. keep shiny responsive and isolate jobs ## 9. separate map display from analysis ## 10. verify independently and proportionately ## 11. present analyst decisions and results ## 12. exceptions and completion">
+<td>
+<a href="artifact-dev-workflows-r-spatial-md-a0a05fe1b353.html">R spatial processing</a><br><small>dev/workflows/r-spatial.md</small>
+</td>
+<td>
+Governance &amp; workflows
+</td>
+<td>
+Project documents - Consult the source's explicit status; inclusion implies no acceptance or conformance
+</td>
+</tr>
+<tr data-search="update an existing reproducibleai scaffold dev/workflows/update-agentic-context.md governance consult the source's explicit status; inclusion implies no acceptance or conformance framework # update an existing reproducibleai scaffold ## trigger and outcome ## procedure ## boundaries and recovery">
+<td>
+<a href="artifact-dev-workflows-update-agentic-context-md-3f01b13bf438.html">Update an existing reproducibleai scaffold</a><br><small>dev/workflows/update-agentic-context.md</small>
+</td>
+<td>
+Governance &amp; workflows
+</td>
+<td>
+Framework - Consult the source's explicit status; inclusion implies no acceptance or conformance
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="exclusions" class="level2">
+<h2 class="anchored" data-anchor-id="exclusions">Exclusions</h2>
+<div class="spec-book-guidance callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Book guidance
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>dev/check-output/: Ignored by repository Git policy (30 files)</li>
+</ul>
+</div>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<script>
+
+document.addEventListener('DOMContentLoaded', () => {
+
+  const input = document.getElementById('artifact-filter');
+
+  const count = document.getElementById('artifact-count');
+
+  const rows = [...document.querySelectorAll('#artifact-catalogue tbody tr')];
+
+  if (!input || !count) return;
+
+  input.addEventListener('input', () => {
+
+    const terms = input.value.toLocaleLowerCase().trim().split(/\s+/).filter(Boolean);
+
+    let visible = 0;
+
+    for (const row of rows) {
+
+      const match = terms.every(term => row.dataset.search.includes(term));
+
+      row.hidden = !match;
+
+      if (match) visible++;
+
+    }
+
+    count.textContent = `${visible} of ${rows.length} artifacts shown`;
+
+  });
+
+});
+
+</script>
+
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="./artifact-dev-decisions-template-md-6fa85850446a.html" class="pagination-link" aria-label="ADR-NNNN: Title">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">ADR-NNNN: Title</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Working specification; source documents govern; consult each artifact status</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

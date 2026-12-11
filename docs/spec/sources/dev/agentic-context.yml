@@ -1,0 +1,242 @@
+{
+  "schema_version": 2,
+  "standard_version": "0.1",
+  "installed_by": "reproducibleai",
+  "package_version": "2026.9.4",
+  "hash_algorithm": "md5",
+  "profiles": [
+    "base",
+    "r-package"
+  ],
+  "seeded_files": {
+    "AGENTS.md": "1f24a1494dae7859484032f23573abcb",
+    "dev/README.md": "89dd0c1c9cc6174ba5a1cffb181c787c",
+    "dev/architecture/README.md": "d22b689aceaf336f91ddcaf40404a49b",
+    "dev/checkpoints/README.md": "d3a5294e7fedba883495bb4b67943649",
+    "dev/checkpoints/archive/README.md": "b626a3cc03d0f2a84b4a12545d5098d1",
+    "dev/checkpoints/current/README.md": "2cae930916651828f78f4088c07b8334",
+    "dev/checkpoints/template.md": "cd9ccc5aa6eb2d2a08da00bcdcc86085",
+    "dev/decisions/README.md": "ded71cc9bea6a3cd63881a32bea9b468",
+    "dev/decisions/template.md": "e2b57524161cfdb0bc5f5faecd6edf05",
+    "dev/features/README.md": "d262ed75b2da18d8900eb6d90583607d",
+    "dev/goals/README.md": "914c6afe0d0fa1ce0bb77ba415eb04d4",
+    "dev/governance/README.md": "e43b50e3b9cccd1f6b8e6d5fdb936d31",
+    "dev/governance/artifact-lifecycle.md": "6b96cc193dd84b9ee078db4e0614defb",
+    "dev/schemas/README.md": "32a6caaa70f750106ea346602a74b16f",
+    "dev/schemas/checkpoint.md": "566fa6dd3f28b8670ee9d93e21cf3e4b",
+    "dev/scripts/README.md": "6a10aba037e840f29e87af615ec5a91f",
+    "dev/workflows/README.md": "c5119339763c531eb0995280dd08d80c",
+    "dev/workflows/complete-development-task.md": "0dbe324059fbd24b98c8d5271b92d34b",
+    "dev/workflows/conversational-onboarding.md": "5d7ceea5baa10eff3de697d323e17c19",
+    "dev/workflows/maintain-specification-consistency.md": "28d9f56d2b510190b0ad5c7996cd2435",
+    "dev/workflows/r-package-development.md": "a1875105833d7a21a802efab5e1f9d67",
+    "dev/workflows/update-agentic-context.md": "4ebb084a5e857b3c4bcf1d9d53861782"
+  },
+  "target_generation": "sha256-7f228813351a1714df1e8f6847f2ae5381bfc1dc72f0d7b1d66eafdff8a065de",
+  "file_states": {
+    "AGENTS.md": {
+      "origin": "framework_seed",
+      "baseline_generation": "sha256-7f228813351a1714df1e8f6847f2ae5381bfc1dc72f0d7b1d66eafdff8a065de",
+      "baseline_repository": "fgstudio",
+      "baseline_text_sha256": "7cac0af06714cd4970f9d1e912c0e43745db566c38765ed710c35595be99aabf",
+      "disposition": "local_variation",
+      "reason": "Add documentation-first authority, material-gap review, consolidation, and new workflow routes. Preserve every legacy compatibility/FGDB reciprocity rule, mandatory delivery-cadence route, human/agent documentation obligation, and existing domain route.",
+      "considered_generation": "sha256-7f228813351a1714df1e8f6847f2ae5381bfc1dc72f0d7b1d66eafdff8a065de"
+    },
+    "dev/README.md": {
+      "origin": "framework_seed",
+      "baseline_generation": "sha256-7f228813351a1714df1e8f6847f2ae5381bfc1dc72f0d7b1d66eafdff8a065de",
+      "baseline_repository": "fgstudio",
+      "baseline_text_sha256": "04bc6ab07dff59818106f8fbc62ba9815bf5dc7b9d44fc02ba31a3ebc44667c5",
+      "disposition": "local_variation",
+      "reason": "Add the specification-first framework introduction while preserving the full artifact map, paired human/agent entry points, current-plan route, and rule that dated verification records are optional evidence.",
+      "considered_generation": "sha256-7f228813351a1714df1e8f6847f2ae5381bfc1dc72f0d7b1d66eafdff8a065de"
+    },
+    "dev/architecture/README.md": {
+      "origin": "framework_seed",
+      "baseline_generation": "sha256-7f228813351a1714df1e8f6847f2ae5381bfc1dc72f0d7b1d66eafdff8a065de",
+      "baseline_repository": "fgstudio",
+      "baseline_text_sha256": "6f1faf8cd7097ad90d27c571b7e6595e35e495928d921671719e35ec4ae36d48",
+      "disposition": "local_variation",
+      "reason": "Add accepted-requirement/design-review/rationale guidance; retain both local application-design and FGDB/storage ownership routes.",
+      "considered_generation": "sha256-7f228813351a1714df1e8f6847f2ae5381bfc1dc72f0d7b1d66eafdff8a065de"
+    },
+    "dev/checkpoints/README.md": {
+      "origin": "recorded_seed",
+      "baseline_generation": "sha256-7f228813351a1714df1e8f6847f2ae5381bfc1dc72f0d7b1d66eafdff8a065de",
+      "baseline_repository": "fgstudio",
+      "baseline_text_sha256": "fbd090545a830179b65920fbadcca7089fba76c83e2e2b11e281dedb21aeb8f8",
+      "disposition": "adopted",
+      "reason": "The local owner already matches the target seed.",
+      "considered_generation": "sha256-7f228813351a1714df1e8f6847f2ae5381bfc1dc72f0d7b1d66eafdff8a065de"
+    },
+    "dev/checkpoints/archive/README.md": {
+      "origin": "recorded_seed",
+      "baseline_generation": "sha256-7f228813351a1714df1e8f6847f2ae5381bfc1dc72f0d7b1d66eafdff8a065de",
+      "baseline_repository": "fgstudio",
+      "baseline_text_sha256": "ca27e864fe51287b633a1904c565f9478418ef6b12f7769cb64b47f2f971934d",
+      "disposition": "adopted",
+      "reason": "The local owner already matches the target seed.",
+      "considered_generation": "sha256-7f228813351a1714df1e8f6847f2ae5381bfc1dc72f0d7b1d66eafdff8a065de"
+    },
+    "dev/checkpoints/current/README.md": {
+      "origin": "recorded_seed",
+      "baseline_generation": "sha256-7f228813351a1714df1e8f6847f2ae5381bfc1dc72f0d7b1d66eafdff8a065de",
+      "baseline_repository": "fgstudio",
+      "baseline_text_sha256": "634933d09af77df68fe09a07bb40dec1c4e8b2e7478da67c79edeb2185ab53c2",
+      "disposition": "local_variation",
+      "reason": "Retain byte-for-byte. The generic checkpoint convention is already present; the rest is active, uncommitted cross-section/reference-support context belonging to the ongoing development work, not template debris.",
+      "considered_generation": "sha256-7f228813351a1714df1e8f6847f2ae5381bfc1dc72f0d7b1d66eafdff8a065de"
+    },
+    "dev/checkpoints/template.md": {
+      "origin": "framework_seed",
+      "baseline_generation": "sha256-7f228813351a1714df1e8f6847f2ae5381bfc1dc72f0d7b1d66eafdff8a065de",
+      "baseline_repository": "fgstudio",
+      "baseline_text_sha256": "4cd5611f1b9d9c79e2b2adf31b4a598a494ba8dc50eaa0710d8874c063d7f993",
+      "disposition": "adopted",
+      "reason": "The owner matches its verified seed; the target supplies changed guidance.",
+      "considered_generation": "sha256-7f228813351a1714df1e8f6847f2ae5381bfc1dc72f0d7b1d66eafdff8a065de"
+    },
+    "dev/decisions/README.md": {
+      "origin": "framework_seed",
+      "baseline_generation": "sha256-7f228813351a1714df1e8f6847f2ae5381bfc1dc72f0d7b1d66eafdff8a065de",
+      "baseline_repository": "fgstudio",
+      "baseline_text_sha256": "5af5522f66e95a2e1b083626523ff1c576e54608e011cd08c78f99d84be0ebaa",
+      "disposition": "local_variation",
+      "reason": "Add consolidation and decision-status safeguards. Preserve the entire local ADR catalog, including FGDB ADR-0027, NSRS, CRS/masks, local-first, and human/agent documentation decisions; no decision is reopened or reclassified.",
+      "considered_generation": "sha256-7f228813351a1714df1e8f6847f2ae5381bfc1dc72f0d7b1d66eafdff8a065de"
+    },
+    "dev/decisions/template.md": {
+      "origin": "framework_seed",
+      "baseline_generation": "sha256-7f228813351a1714df1e8f6847f2ae5381bfc1dc72f0d7b1d66eafdff8a065de",
+      "baseline_repository": "fgstudio",
+      "baseline_text_sha256": "1b0b56a6ac7857483e51eb8042b8dd6561c18fb8d585cc7a27cb436f3599e721",
+      "disposition": "adopted",
+      "reason": "The owner matches its verified seed; the target supplies changed guidance.",
+      "considered_generation": "sha256-7f228813351a1714df1e8f6847f2ae5381bfc1dc72f0d7b1d66eafdff8a065de"
+    },
+    "dev/features/README.md": {
+      "origin": "framework_seed",
+      "baseline_generation": "sha256-7f228813351a1714df1e8f6847f2ae5381bfc1dc72f0d7b1d66eafdff8a065de",
+      "baseline_repository": "fgstudio",
+      "baseline_text_sha256": "8c7923392c5e0d9476013fb18325bf8829b52b011bf4207c3051f0dddbacf056",
+      "disposition": "local_variation",
+      "reason": "Add requirements-before-implementation and explicit acceptance/verification distinctions. Preserve every current feature entry, status qualifier, domain boundary, and link.",
+      "considered_generation": "sha256-7f228813351a1714df1e8f6847f2ae5381bfc1dc72f0d7b1d66eafdff8a065de"
+    },
+    "dev/goals/README.md": {
+      "origin": "framework_seed",
+      "baseline_generation": "sha256-7f228813351a1714df1e8f6847f2ae5381bfc1dc72f0d7b1d66eafdff8a065de",
+      "baseline_repository": "fgstudio",
+      "baseline_text_sha256": "4a09797bdbc14cd5153ae5a9c244e783df47103a31b46bf30413347bea5c8a57",
+      "disposition": "local_variation",
+      "reason": "Route to the existing Goal and design authority section rather than inventing a new purpose document or editing the active plan. Preserve the authorized increment, iterative FGDB development, legacy contracts, and parked-work boundaries; add expert-specification review and reuse of accepted requirements.",
+      "considered_generation": "sha256-7f228813351a1714df1e8f6847f2ae5381bfc1dc72f0d7b1d66eafdff8a065de"
+    },
+    "dev/governance/README.md": {
+      "origin": "framework_seed",
+      "baseline_generation": "sha256-7f228813351a1714df1e8f6847f2ae5381bfc1dc72f0d7b1d66eafdff8a065de",
+      "baseline_repository": "fgstudio",
+      "baseline_text_sha256": "a46deb0e83642563576de53b90b170d7f0ab26db7014d4d28b23a45706bef564",
+      "disposition": "local_variation",
+      "reason": "Add the written-specification/non-waiver rule. Preserve the lifecycle, legacy-derived compatibility audit, and existing milestone-evidence links; no historical record becomes new authority.",
+      "considered_generation": "sha256-7f228813351a1714df1e8f6847f2ae5381bfc1dc72f0d7b1d66eafdff8a065de"
+    },
+    "dev/governance/artifact-lifecycle.md": {
+      "origin": "framework_seed",
+      "baseline_generation": "sha256-7f228813351a1714df1e8f6847f2ae5381bfc1dc72f0d7b1d66eafdff8a065de",
+      "baseline_repository": "fgstudio",
+      "baseline_text_sha256": "67f449cdc70bdd6b43f3eee92307542f5136efadb4311ce96dc223a364274c4b",
+      "disposition": "local_variation",
+      "reason": "Adopt prior specification review, drift reconciliation, and consolidation throughout the loop. Preserve the local removal safeguard, purpose-named ownership, optional evidence principle, paired human/agent documentation, function/data mappings, reviewed graph generation, and bounded efficiency claims.",
+      "considered_generation": "sha256-7f228813351a1714df1e8f6847f2ae5381bfc1dc72f0d7b1d66eafdff8a065de"
+    },
+    "dev/schemas/README.md": {
+      "origin": "framework_seed",
+      "baseline_generation": "sha256-7f228813351a1714df1e8f6847f2ae5381bfc1dc72f0d7b1d66eafdff8a065de",
+      "baseline_repository": "fgstudio",
+      "baseline_text_sha256": "33326fd7019c645dd55c1ae57a1925b5463a8350267f3e1c1f8ddb4e56657962",
+      "disposition": "local_variation",
+      "reason": "Add the distinction between structural validity and scientific/domain authority. Preserve the local terrain-review and Survey Event DEM contract links and all existing schema owners; no fields, units, or physical schema change.",
+      "considered_generation": "sha256-7f228813351a1714df1e8f6847f2ae5381bfc1dc72f0d7b1d66eafdff8a065de"
+    },
+    "dev/schemas/checkpoint.md": {
+      "origin": "framework_seed",
+      "baseline_generation": "sha256-7f228813351a1714df1e8f6847f2ae5381bfc1dc72f0d7b1d66eafdff8a065de",
+      "baseline_repository": "fgstudio",
+      "baseline_text_sha256": "629422b8a9bd8d8fb2dbd17317e31fcb93292bb1c3fa629a9fb9d71dec14c704",
+      "disposition": "adopted",
+      "reason": "The owner matches its verified seed; the target supplies changed guidance.",
+      "considered_generation": "sha256-7f228813351a1714df1e8f6847f2ae5381bfc1dc72f0d7b1d66eafdff8a065de"
+    },
+    "dev/scripts/README.md": {
+      "origin": "recorded_seed",
+      "baseline_generation": "sha256-7f228813351a1714df1e8f6847f2ae5381bfc1dc72f0d7b1d66eafdff8a065de",
+      "baseline_repository": "fgstudio",
+      "baseline_text_sha256": "29f7a7c304bf6373abdbadca1cc2994ce99d9a0236b4d565158504bd08db3799",
+      "disposition": "local_variation",
+      "reason": "Retain byte-for-byte. This already exceeds the generic automation guidance and contains uncommitted work-specific diagnostics, opt-in scientific/live-service boundaries, Node contracts, and backend-isolation requirements. Do not rewrite it as generic boilerplate.",
+      "considered_generation": "sha256-7f228813351a1714df1e8f6847f2ae5381bfc1dc72f0d7b1d66eafdff8a065de"
+    },
+    "dev/workflows/README.md": {
+      "origin": "framework_seed",
+      "baseline_generation": "sha256-7f228813351a1714df1e8f6847f2ae5381bfc1dc72f0d7b1d66eafdff8a065de",
+      "baseline_repository": "fgstudio",
+      "baseline_text_sha256": "3c0a1dcf3276d985a034511f35f3c1121c3aa762fbe0d5623838deed5f8c6ea8",
+      "disposition": "local_variation",
+      "reason": "Add routes to the three new framework workflows. Preserve FG Studio delivery cadence, R/spatial development, paired developer documentation, and all existing workflow status qualifiers.",
+      "considered_generation": "sha256-7f228813351a1714df1e8f6847f2ae5381bfc1dc72f0d7b1d66eafdff8a065de"
+    },
+    "dev/workflows/complete-development-task.md": {
+      "origin": "framework_seed",
+      "baseline_generation": "sha256-7f228813351a1714df1e8f6847f2ae5381bfc1dc72f0d7b1d66eafdff8a065de",
+      "baseline_repository": "fgstudio",
+      "baseline_text_sha256": "e38e9b4153786881c3302590637731b89db58ebe40024fe60d76c7403cceab27",
+      "disposition": "local_variation",
+      "reason": "Add the reviewed-specification entry gate, focused handling of missing intent, and consolidation/drift obligations. Preserve the full local legacy-derived compatibility step, coherent-delivery requirement, all seven task steps, completion evidence, and the entire delivery-cadence section.",
+      "considered_generation": "sha256-7f228813351a1714df1e8f6847f2ae5381bfc1dc72f0d7b1d66eafdff8a065de"
+    },
+    "dev/workflows/conversational-onboarding.md": {
+      "origin": "framework_seed",
+      "baseline_generation": "sha256-7f228813351a1714df1e8f6847f2ae5381bfc1dc72f0d7b1d66eafdff8a065de",
+      "baseline_repository": "fgstudio",
+      "baseline_text_sha256": "90de9469586a688a43ca52e7f7853f5ecd9db551a867e6ea5b2061e4dcf7363f",
+      "disposition": "adopted",
+      "reason": "A newly introduced seed path is absent locally.",
+      "considered_generation": "sha256-7f228813351a1714df1e8f6847f2ae5381bfc1dc72f0d7b1d66eafdff8a065de"
+    },
+    "dev/workflows/maintain-specification-consistency.md": {
+      "origin": "framework_seed",
+      "baseline_generation": "sha256-7f228813351a1714df1e8f6847f2ae5381bfc1dc72f0d7b1d66eafdff8a065de",
+      "baseline_repository": "fgstudio",
+      "baseline_text_sha256": "13f0b8fe4e4306adc29f2fea9cfb87b4822275589c1c40e4387862ce8efda3db",
+      "disposition": "adopted",
+      "reason": "A newly introduced seed path is absent locally.",
+      "considered_generation": "sha256-7f228813351a1714df1e8f6847f2ae5381bfc1dc72f0d7b1d66eafdff8a065de"
+    },
+    "dev/workflows/r-package-development.md": {
+      "origin": "framework_seed",
+      "baseline_generation": "sha256-7f228813351a1714df1e8f6847f2ae5381bfc1dc72f0d7b1d66eafdff8a065de",
+      "baseline_repository": "fgstudio",
+      "baseline_text_sha256": "3c1cdabcd188d650ee1b8ccc2dca23236ad9f01406789b0db520a16bd103efd5",
+      "disposition": "local_variation",
+      "reason": "Add specification-first tool choice, consolidation, and separate instruction-effectiveness evidence. Preserve the entire FG Studio execution-constraints section: full-app previews for app changes only, no docs-only restart, isolated backend, Node contracts, worker/mocking boundaries, workstation fallbacks, opt-in diagnostics, and no implicit backend installation.",
+      "considered_generation": "sha256-7f228813351a1714df1e8f6847f2ae5381bfc1dc72f0d7b1d66eafdff8a065de"
+    },
+    "dev/workflows/update-agentic-context.md": {
+      "origin": "framework_seed",
+      "baseline_generation": "sha256-7f228813351a1714df1e8f6847f2ae5381bfc1dc72f0d7b1d66eafdff8a065de",
+      "baseline_repository": "fgstudio",
+      "baseline_text_sha256": "327c8d687af8f5fe3d5ba3e0d18cd007e392088607a73e07f4e99153fb448d17",
+      "disposition": "adopted",
+      "reason": "A newly introduced seed path is absent locally.",
+      "considered_generation": "sha256-7f228813351a1714df1e8f6847f2ae5381bfc1dc72f0d7b1d66eafdff8a065de"
+    }
+  },
+  "update_status": "current",
+  "generation_id": "sha256-7f228813351a1714df1e8f6847f2ae5381bfc1dc72f0d7b1d66eafdff8a065de",
+  "last_updated_by": {
+    "package": "reproducibleai",
+    "package_version": "2026.12.8.9000"
+  }
+}

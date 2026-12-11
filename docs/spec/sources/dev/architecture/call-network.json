@@ -1,0 +1,3095 @@
+{
+  "schema_version": 1,
+  "package": "fgstudio",
+  "package_version": "0.0.0.9094",
+  "generator": {
+    "pkgnet": "0.6.1",
+    "flow": "0.2.0"
+  },
+  "scope": "Package-local static dependencies plus reviewed navigation bridges; not a complete runtime or multi-repo graph",
+  "inputs": [
+    {
+      "file": "DESCRIPTION",
+      "sha256": "3af4667b7af067cc7763af8f9c31a42ed8818bb71b4def8de9d32eaed80855e6"
+    },
+    {
+      "file": "NAMESPACE",
+      "sha256": "f0e5be95ef8186ace1a646a35c4101d0e1cbacb63d0594875ea7730b92326a06"
+    },
+    {
+      "file": "R/app.R",
+      "sha256": "b9a058360df46d1b39243f9ff0c4cb10e63ed01327630ec76b182d9b120dbe9d"
+    },
+    {
+      "file": "R/compact_table.R",
+      "sha256": "b4a060d5d6ed79f48d398207e8457fa67924c1126b6579eb5bb5cbdbecee8c72"
+    },
+    {
+      "file": "R/drainage_explorer.R",
+      "sha256": "f6d2eed0b40604a175cfc3c540f51c7397ef226c7c018df7881a1de0ee8c9e22"
+    },
+    {
+      "file": "R/drainage_inventory.R",
+      "sha256": "4fe5a1b0a65102fe0698b663e5d5350635ecdaac2af73d6647b929d5f8d58433"
+    },
+    {
+      "file": "R/drainage_layers.R",
+      "sha256": "5efbec4d6e6b3c56fe110adfef5ff8eb2fd50e6171acd08dfb115dac700e1ee3"
+    },
+    {
+      "file": "R/event_masks.R",
+      "sha256": "ef69a457175a40c0ca27aebdb5a4c418389f4ca4caa68f5985651e19ca2a791b"
+    },
+    {
+      "file": "R/flowline_points_review.R",
+      "sha256": "040bd39bd2c704a43a49582f25de1ba2a0c9a849d2372212781aa41ccf7f635d"
+    },
+    {
+      "file": "R/flowline_points_store.R",
+      "sha256": "d391676926f91f8bb9343346e7879c6ef49376d00f3aedca2c608d80a2bb3e32"
+    },
+    {
+      "file": "R/flowline_review.R",
+      "sha256": "1529b9c633e3930811021ba2b222b48572c58d3e4af1d1e828913cf4b23ec73b"
+    },
+    {
+      "file": "R/flowline_store.R",
+      "sha256": "2bc4c426a93ba35517a5008f58c28dada1dcf9c6eed3e917de2e1569941d8751"
+    },
+    {
+      "file": "R/hydro_modify.R",
+      "sha256": "b0952e338946a786e283d025267b2d966f0031f38a4983b8d87b58fed55b0cb1"
+    },
+    {
+      "file": "R/hydro_store.R",
+      "sha256": "f76157a021ce4b549b39179d366f064a7d1f7f6fe7070f14232e4d488f09f2f7"
+    },
+    {
+      "file": "R/map_basemaps.R",
+      "sha256": "fb3fcbe83891155d6344103336a5cd5a8f9297607c6cb92f0ce4b1523dd0e16a"
+    },
+    {
+      "file": "R/map_search.R",
+      "sha256": "91d8a76757353007b2241d3e2822b149b64ed233ca0d1ecb96c0fbfb55cda4a4"
+    },
+    {
+      "file": "R/mod_boundary.R",
+      "sha256": "3339dbfad031bedf285e720f0533d1f559061b94f6062cd047eaec9f9d4bfeef"
+    },
+    {
+      "file": "R/mod_streams.R",
+      "sha256": "b14a38ea2adb3bf3d6cc53ac4d637cace7525b401de0241611a87aeb07514bde"
+    },
+    {
+      "file": "R/mod_study.R",
+      "sha256": "6d31c015c5c2f47bf7a8bd907cb934ff85212351397fbfd1f9805c0765a7057f"
+    },
+    {
+      "file": "R/mod_survey_collections.R",
+      "sha256": "9bb9838e2544b9c3ede4111dd934bb2441c93aec5d01e505c5765cc29ac1b914"
+    },
+    {
+      "file": "R/network_reference.R",
+      "sha256": "0d3313de38ac13d388e423a458a07c42f8f6e95003d2070a396482118aae13c7"
+    },
+    {
+      "file": "R/place_search.R",
+      "sha256": "cbece8e1a236a8d888126ca42ce20e2db9af07395b2f23eb00c83018f8486efd"
+    },
+    {
+      "file": "R/polygon_selection.R",
+      "sha256": "6afc6a9950e844ea374ec1546442c0bb8500f712c0d3545e0034d052cbec4b6e"
+    },
+    {
+      "file": "R/reach_merge.R",
+      "sha256": "52562986a39dfe716ba1e84d8091fafb8caec58125bc63774ce7e150d132e5c4"
+    },
+    {
+      "file": "R/reach_selection.R",
+      "sha256": "79e284cdcc25df32fee953e720a0251a21a7b5ff1da7ba61c37e6814f47e7282"
+    },
+    {
+      "file": "R/reach_split.R",
+      "sha256": "374697a3e6f377d186b18cbcc1744854f662965f8ab5dc09375b947a06b6ec64"
+    },
+    {
+      "file": "R/saved_feature_display.R",
+      "sha256": "443ff68aaed32bdd94369bf87eedfa6f386e08b115d39399e0119639997a2acf"
+    },
+    {
+      "file": "R/selection_focus.R",
+      "sha256": "672fd4a38ce800b337618de8bcace59a6f38d6909b32a4a54923ac1d093824cf"
+    },
+    {
+      "file": "R/stream_dem_download.R",
+      "sha256": "cf0f0a0a7899a80c2b3a4637f9aecd473e8361d01e5a5f8dead9a91ad470f71d"
+    },
+    {
+      "file": "R/stream_dem_files.R",
+      "sha256": "a21245651c9ce128561630ee14128333cf48ff0c4d148926206e42ad31cba686"
+    },
+    {
+      "file": "R/stream_dem_inspection.R",
+      "sha256": "61b3a9efd2bd6f01b0e93a6a9a4ef1b005c7249f8fe64a0816d2c9376e3efdc8"
+    },
+    {
+      "file": "R/stream_dem_preflight.R",
+      "sha256": "633a30c39ef88db1fd41e061de4e6f3f4f9182ff184645d0db1a3936e3aca81a"
+    },
+    {
+      "file": "R/stream_network_store.R",
+      "sha256": "773a29279d8b9fe2a13c09dd4e7aab9b116845aefb6184539675424d41838175"
+    },
+    {
+      "file": "R/stream_selection.R",
+      "sha256": "dc5a770a600381717ab4d2d3c548c88619fff98643d03ad4089c25ac17efe7e7"
+    },
+    {
+      "file": "R/study_analysis_crs.R",
+      "sha256": "6bd02c66cc7fe376a54c3b9250f15e44fa95ccdb6d5647797be24b223cfafa39"
+    },
+    {
+      "file": "R/study_dem_store.R",
+      "sha256": "c81a14bf3a99e1825d18130fefb85b4305bcc732bb3b575d155895b81861d3ee"
+    },
+    {
+      "file": "R/study_feature_names.R",
+      "sha256": "ad6b24929f961dae377e20ae65537a6ef574b1cc5ca95a2424851d75e2313f51"
+    },
+    {
+      "file": "R/study_store.R",
+      "sha256": "9ed4d983cedb968bab507e7f2cc0f1b03468090ec6c54b76170266a71d8bb77e"
+    },
+    {
+      "file": "R/study_transform_store.R",
+      "sha256": "092ebad55028c8db577bc9ef74c4a6ce53fa1200c9799e083e5d9c89d8bdd5a5"
+    },
+    {
+      "file": "R/study_vertical_reference.R",
+      "sha256": "3d3b863298e290b53997a2c36bdbdb21498c9b41568c0fd37b521e92fd235a79"
+    },
+    {
+      "file": "R/survey_event_dems.R",
+      "sha256": "f04bed6ed7cf0a4978975f236b019315ac04684827b3ddb03f5d0b5fef00c91b"
+    },
+    {
+      "file": "R/survey_event_settings.R",
+      "sha256": "cde6b86949f9a0c9e6fb16666c16c896d36f3c67cf0954e7f2aa88db75a14299"
+    },
+    {
+      "file": "R/terrain_dem_provenance.R",
+      "sha256": "c44e5766bccfb3e365d34a4fd7717de5041da63af4b66baf72b7cce0c59ab9cf"
+    },
+    {
+      "file": "R/terrain_dem_request.R",
+      "sha256": "6dac164787ff9f77af50d22978fdb23aa9de3c6ee7f6fae4588939d4b10640ef"
+    },
+    {
+      "file": "R/terrain_dem_sources.R",
+      "sha256": "d1a89c14cb1da209e659b806bdf0e96a69f25bb573ffbc22300f8c265963d50c"
+    },
+    {
+      "file": "R/terrain_dem_trial.R",
+      "sha256": "234e34da21030355bfec1ac81ca1c9b25a8ea27c23d218d2977345890c876101"
+    },
+    {
+      "file": "R/terrain_mosaic_trial.R",
+      "sha256": "4361d3bccdde5e26d4de81ff1636a4d86f27c8dbdf78166329e157b22b51a55a"
+    },
+    {
+      "file": "R/terrain_palette.R",
+      "sha256": "b2dc84fe10fcadb2bcfc00471cd75a5fbd14a6d721c970300f26518f5dd8b225"
+    },
+    {
+      "file": "R/terrain_source_review.R",
+      "sha256": "93b50c9006b411ec4987e314f70a59e28b196918ff4bf690cada22b9648c30d7"
+    },
+    {
+      "file": "R/terrain_transform_review.R",
+      "sha256": "fd27640d116019c63617a49cca06b408d4ece452b8d64a4ea47e5b3a1c4d9b2f"
+    },
+    {
+      "file": "dev/architecture/reviewed-call-bridges.json",
+      "sha256": "1446e782b57c005134a0f23fdb6384595130a96ef0c65ea8a68b3130c7ec9d07"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "fgstudio::add_network_reference",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/network_reference.R",
+          "line": 6
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::add_opentopomap",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/map_basemaps.R",
+          "line": 9
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::add_place_search",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/map_search.R",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::boundary_draw_toolbar",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/mod_boundary.R",
+          "line": 350
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::boundary_initial_mode",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/mod_boundary.R",
+          "line": 337
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::boundary_initial_target",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/mod_boundary.R",
+          "line": 330
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::channel_candidates",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/stream_selection.R",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::compact_table",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/compact_table.R",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::context_layer_groups",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/drainage_layers.R",
+          "line": 25
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::crs_selectize_options",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/study_analysis_crs.R",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::dem_brush_window",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/stream_dem_inspection.R",
+          "line": 129
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::drainage_explorer",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/drainage_explorer.R",
+          "line": 42
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::drainage_explorer_ui",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/drainage_explorer.R",
+          "line": 10
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::drainage_feature_inventory",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/drainage_inventory.R",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::drainage_layers",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/drainage_layers.R",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::drainage_request",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/network_reference.R",
+          "line": 19
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::drainage_result_ui",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/drainage_inventory.R",
+          "line": 37
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::draw_dem_preview",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/stream_dem_inspection.R",
+          "line": 145
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::draw_event_mask",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/event_masks.R",
+          "line": 72
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::draw_terrain_mosaic_trial",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/terrain_mosaic_trial.R",
+          "line": 128
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::drawn_boundary",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/mod_boundary.R",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::event_masks_server",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/event_masks.R",
+          "line": 82
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::event_masks_ui",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/event_masks.R",
+          "line": 43
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::fg_leaflet",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/map_basemaps.R",
+          "line": 4
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::fg_working_overlay",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/app.R",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::fgstudio_app",
+      "exported": true,
+      "locations": [
+        {
+          "file": "R/app.R",
+          "line": 23
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::fit_stream_map",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/flowline_review.R",
+          "line": 446
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::flowline_dem_bounds",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/flowline_review.R",
+          "line": 425
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::flowline_points_display_sample",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/flowline_points_review.R",
+          "line": 55
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::flowline_points_in_view",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/flowline_points_review.R",
+          "line": 60
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::flowline_points_review_server",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/flowline_points_review.R",
+          "line": 77
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::flowline_points_review_ui",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/flowline_points_review.R",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::flowline_review_server",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/flowline_review.R",
+          "line": 88
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::flowline_review_ui",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/flowline_review.R",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::flowline_smoothing_candidate",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/flowline_review.R",
+          "line": 81
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::focus_checked_features",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/selection_focus.R",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::focus_saved_feature",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/saved_feature_display.R",
+          "line": 23
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::hydro_dem_bounds",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/hydro_modify.R",
+          "line": 515
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::hydro_drawn_lines",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/hydro_store.R",
+          "line": 84
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::hydro_error_message",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/hydro_modify.R",
+          "line": 510
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::hydro_modify_server",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/hydro_modify.R",
+          "line": 20
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::hydro_modify_ui",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/hydro_modify.R",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::launch_drainage_job",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/drainage_explorer.R",
+          "line": 34
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::launch_event_masks",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/event_masks.R",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::launch_hydro_burn",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/hydro_modify.R",
+          "line": 428
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::launch_hydro_passthrough",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/hydro_modify.R",
+          "line": 439
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::launch_stream_dem_download_job",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/stream_dem_download.R",
+          "line": 18
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::launch_stream_dem_inspection_job",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/stream_dem_inspection.R",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::launch_stream_dem_job",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/stream_dem_files.R",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::launch_stream_dem_preflight",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/stream_dem_preflight.R",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::launch_stream_extraction",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/hydro_modify.R",
+          "line": 456
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::launch_stream_threshold",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/hydro_modify.R",
+          "line": 468
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::launch_survey_collection_job",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/mod_survey_collections.R",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::launch_terrain_dem_trial",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/terrain_dem_trial.R",
+          "line": 39
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::launch_terrain_feet_trial",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/terrain_mosaic_trial.R",
+          "line": 18
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::launch_terrain_mask_trial",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/terrain_mosaic_trial.R",
+          "line": 10
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::launch_terrain_mosaic_trial",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/terrain_mosaic_trial.R",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::linked_survey_event_selector",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/survey_event_settings.R",
+          "line": 46
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::load_flowline_points_review",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/flowline_points_review.R",
+          "line": 25
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::load_flowline_review",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/flowline_review.R",
+          "line": 31
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::local_study_store",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/study_store.R",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::mask_recovery_message",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/event_masks.R",
+          "line": 59
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::mod_boundary_server",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/mod_boundary.R",
+          "line": 71
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::mod_boundary_ui",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/mod_boundary.R",
+          "line": 30
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::mod_streams_server",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/mod_streams.R",
+          "line": 35
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::mod_streams_ui",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/mod_streams.R",
+          "line": 13
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::mod_study_server",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/mod_study.R",
+          "line": 42
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::mod_study_ui",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/mod_study.R",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::mod_survey_collections_server",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/mod_survey_collections.R",
+          "line": 44
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::mod_survey_collections_ui",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/mod_survey_collections.R",
+          "line": 7
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::photon_places",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/place_search.R",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::polygon_candidates",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/polygon_selection.R",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::polygon_selection",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/polygon_selection.R",
+          "line": 41
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::polygon_selection_ui",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/polygon_selection.R",
+          "line": 26
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::prepare_flowline_bandwidth",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/flowline_review.R",
+          "line": 63
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::prepare_mask_display",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/event_masks.R",
+          "line": 25
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::reach_merge_server",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/reach_merge.R",
+          "line": 15
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::reach_merge_ui",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/reach_merge.R",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::reach_selection_server",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/reach_selection.R",
+          "line": 24
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::reach_selection_ui",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/reach_selection.R",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::reach_split_server",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/reach_split.R",
+          "line": 16
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::reach_split_ui",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/reach_split.R",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::read_saved_dem_history",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/stream_dem_download.R",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::resolve_flowline_review_inputs",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/flowline_review.R",
+          "line": 20
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::reuse_stream_network_threshold",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/hydro_modify.R",
+          "line": 477
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::run_app",
+      "exported": true,
+      "locations": [
+        {
+          "file": "R/app.R",
+          "line": 52
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::saved_feature_choices",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/saved_feature_display.R",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::saved_feature_layers",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/saved_feature_display.R",
+          "line": 43
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::saved_feature_popup",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/saved_feature_display.R",
+          "line": 30
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::saved_feature_shape",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/saved_feature_display.R",
+          "line": 17
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::saved_hierarchy_inventory",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/saved_feature_display.R",
+          "line": 61
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::search_places",
+      "exported": false,
+      "locations": null
+    },
+    {
+      "id": "fgstudio::service_activity_ui",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/drainage_explorer.R",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::stream_dem_download_server",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/stream_dem_download.R",
+          "line": 35
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::stream_dem_download_ui",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/stream_dem_download.R",
+          "line": 25
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::stream_dem_files_server",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/stream_dem_files.R",
+          "line": 24
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::stream_dem_files_ui",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/stream_dem_files.R",
+          "line": 7
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::stream_dem_inspection_server",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/stream_dem_inspection.R",
+          "line": 18
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::stream_dem_inspection_ui",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/stream_dem_inspection.R",
+          "line": 8
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::stream_dem_preflight_server",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/stream_dem_preflight.R",
+          "line": 18
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::stream_dem_preflight_ui",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/stream_dem_preflight.R",
+          "line": 7
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::stream_map_bounds",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/flowline_review.R",
+          "line": 432
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::stream_names_input",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/mod_streams.R",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::stream_selection_server",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/stream_selection.R",
+          "line": 45
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::stream_selection_ui",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/stream_selection.R",
+          "line": 22
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::study_analysis_crs_server",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/study_analysis_crs.R",
+          "line": 54
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::study_analysis_crs_ui",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/study_analysis_crs.R",
+          "line": 26
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::study_dem_store",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/study_dem_store.R",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::study_feature_names",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/study_feature_names.R",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::study_flowline_points_store",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/flowline_points_store.R",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::study_flowline_store",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/flowline_store.R",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::study_hydro_store",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/hydro_store.R",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::study_stream_network_store",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/stream_network_store.R",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::study_transform_store",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/study_transform_store.R",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::study_vertical_reference_server",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/study_vertical_reference.R",
+          "line": 44
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::study_vertical_reference_ui",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/study_vertical_reference.R",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::survey_event_choice_labels",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/survey_event_settings.R",
+          "line": 18
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::survey_event_dems_server",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/survey_event_dems.R",
+          "line": 10
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::survey_event_dems_ui",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/survey_event_dems.R",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::survey_event_overview",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/survey_event_settings.R",
+          "line": 29
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::survey_event_settings_server",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/survey_event_settings.R",
+          "line": 74
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::survey_event_settings_ui",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/survey_event_settings.R",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::terrain_dem_legacy_recipe",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/terrain_dem_trial.R",
+          "line": 18
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::terrain_dem_mixed_grid_recipe",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/terrain_dem_trial.R",
+          "line": 33
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::terrain_dem_provenance_ui",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/terrain_dem_provenance.R",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::terrain_dem_request",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/terrain_dem_request.R",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::terrain_dem_single_grid_recipe",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/terrain_dem_trial.R",
+          "line": 26
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::terrain_dem_sources",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/terrain_dem_sources.R",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::terrain_dem_trial_job",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/terrain_dem_trial.R",
+          "line": 86
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::terrain_dem_trial_recipe",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/terrain_dem_trial.R",
+          "line": 3
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::terrain_mosaic_trial_server",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/terrain_mosaic_trial.R",
+          "line": 36
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::terrain_mosaic_trial_ui",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/terrain_mosaic_trial.R",
+          "line": 26
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::terrain_palette",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/terrain_palette.R",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::terrain_review_binding",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/terrain_source_review.R",
+          "line": 2
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::terrain_review_latest",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/terrain_source_review.R",
+          "line": 36
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::terrain_review_rows",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/terrain_source_review.R",
+          "line": 18
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::terrain_review_write",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/terrain_source_review.R",
+          "line": 53
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::terrain_source_review_server",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/terrain_source_review.R",
+          "line": 81
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::terrain_source_review_ui",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/terrain_source_review.R",
+          "line": 74
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::terrain_transform_choices",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/terrain_transform_review.R",
+          "line": 6
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::terrain_transform_review_server",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/terrain_transform_review.R",
+          "line": 17
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::terrain_transform_review_ui",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/terrain_transform_review.R",
+          "line": 1
+        }
+      ]
+    },
+    {
+      "id": "fgstudio::valid_map_bounds",
+      "exported": false,
+      "locations": [
+        {
+          "file": "R/mod_boundary.R",
+          "line": 343
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "fgstudio::boundary_initial_target",
+      "to": "fgstudio::boundary_initial_mode",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::channel_candidates",
+      "to": "fgstudio::drainage_feature_inventory",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::drainage_explorer",
+      "to": "fgstudio::compact_table",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::drainage_explorer",
+      "to": "fgstudio::drainage_result_ui",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::drainage_explorer",
+      "to": "fgstudio::service_activity_ui",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::drainage_explorer_ui",
+      "to": "fgstudio::polygon_selection_ui",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::drainage_explorer_ui",
+      "to": "fgstudio::stream_selection_ui",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::drainage_result_ui",
+      "to": "fgstudio::compact_table",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::drainage_result_ui",
+      "to": "fgstudio::drainage_feature_inventory",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::draw_dem_preview",
+      "to": "fgstudio::terrain_palette",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::draw_terrain_mosaic_trial",
+      "to": "fgstudio::terrain_palette",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::event_masks_server",
+      "to": "fgstudio::draw_event_mask",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::event_masks_server",
+      "to": "fgstudio::mask_recovery_message",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::fgstudio_app",
+      "to": "fgstudio::fg_working_overlay",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::fgstudio_app",
+      "to": "fgstudio::local_study_store",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::fgstudio_app",
+      "to": "fgstudio::mod_study_server",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::fgstudio_app",
+      "to": "fgstudio::mod_study_ui",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::fit_stream_map",
+      "to": "fgstudio::stream_map_bounds",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::flowline_points_in_view",
+      "to": "fgstudio::flowline_points_display_sample",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::flowline_points_review_server",
+      "to": "fgstudio::add_opentopomap",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::flowline_points_review_server",
+      "to": "fgstudio::compact_table",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::flowline_points_review_server",
+      "to": "fgstudio::fg_leaflet",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::flowline_points_review_server",
+      "to": "fgstudio::fit_stream_map",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::flowline_points_review_server",
+      "to": "fgstudio::flowline_dem_bounds",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::flowline_points_review_server",
+      "to": "fgstudio::flowline_points_in_view",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::flowline_points_review_server",
+      "to": "fgstudio::hydro_error_message",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::flowline_points_review_server",
+      "to": "fgstudio::linked_survey_event_selector",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::flowline_points_review_server",
+      "to": "fgstudio::load_flowline_points_review",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::flowline_points_review_server",
+      "to": "fgstudio::stream_map_bounds",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::flowline_points_review_server",
+      "to": "fgstudio::terrain_palette",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::flowline_points_review_server",
+      "to": "fgstudio::valid_map_bounds",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::flowline_review_server",
+      "to": "fgstudio::add_opentopomap",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::flowline_review_server",
+      "to": "fgstudio::compact_table",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::flowline_review_server",
+      "to": "fgstudio::fg_leaflet",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::flowline_review_server",
+      "to": "fgstudio::fit_stream_map",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::flowline_review_server",
+      "to": "fgstudio::flowline_dem_bounds",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::flowline_review_server",
+      "to": "fgstudio::flowline_smoothing_candidate",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::flowline_review_server",
+      "to": "fgstudio::hydro_error_message",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::flowline_review_server",
+      "to": "fgstudio::linked_survey_event_selector",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::flowline_review_server",
+      "to": "fgstudio::load_flowline_review",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::flowline_review_server",
+      "to": "fgstudio::prepare_flowline_bandwidth",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::flowline_review_server",
+      "to": "fgstudio::resolve_flowline_review_inputs",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::flowline_review_server",
+      "to": "fgstudio::stream_map_bounds",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::flowline_review_server",
+      "to": "fgstudio::terrain_palette",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::flowline_review_server",
+      "to": "fgstudio::valid_map_bounds",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::hydro_modify_server",
+      "to": "fgstudio::add_opentopomap",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::hydro_modify_server",
+      "to": "fgstudio::fg_leaflet",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::hydro_modify_server",
+      "to": "fgstudio::fit_stream_map",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::hydro_modify_server",
+      "to": "fgstudio::hydro_dem_bounds",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::hydro_modify_server",
+      "to": "fgstudio::hydro_drawn_lines",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::hydro_modify_server",
+      "to": "fgstudio::hydro_error_message",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::hydro_modify_server",
+      "to": "fgstudio::linked_survey_event_selector",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::hydro_modify_server",
+      "to": "fgstudio::stream_map_bounds",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::hydro_modify_server",
+      "to": "fgstudio::terrain_dem_sources",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::hydro_modify_server",
+      "to": "fgstudio::terrain_palette",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::hydro_modify_server",
+      "to": "fgstudio::valid_map_bounds",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::launch_drainage_job",
+      "to": "fgstudio::drainage_request",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::launch_event_masks",
+      "to": "fgstudio::prepare_mask_display",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::launch_stream_dem_download_job",
+      "to": "fgstudio::read_saved_dem_history",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::launch_stream_threshold",
+      "to": "fgstudio::reuse_stream_network_threshold",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::load_flowline_review",
+      "to": "fgstudio::prepare_flowline_bandwidth",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::load_flowline_review",
+      "to": "fgstudio::resolve_flowline_review_inputs",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::local_study_store",
+      "to": "fgstudio::study_dem_store",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::local_study_store",
+      "to": "fgstudio::study_flowline_points_store",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::local_study_store",
+      "to": "fgstudio::study_flowline_store",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::local_study_store",
+      "to": "fgstudio::study_hydro_store",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::local_study_store",
+      "to": "fgstudio::study_stream_network_store",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::local_study_store",
+      "to": "fgstudio::study_transform_store",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::local_study_store",
+      "to": "fgstudio::terrain_dem_sources",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::local_study_store",
+      "to": "fgstudio::terrain_review_latest",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::local_study_store",
+      "to": "fgstudio::terrain_review_write",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::mod_boundary_server",
+      "to": "fgstudio::add_network_reference",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::mod_boundary_server",
+      "to": "fgstudio::add_opentopomap",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::mod_boundary_server",
+      "to": "fgstudio::add_place_search",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::mod_boundary_server",
+      "to": "fgstudio::boundary_draw_toolbar",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::mod_boundary_server",
+      "to": "fgstudio::boundary_initial_mode",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::mod_boundary_server",
+      "to": "fgstudio::compact_table",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::mod_boundary_server",
+      "to": "fgstudio::context_layer_groups",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::mod_boundary_server",
+      "to": "fgstudio::drainage_explorer",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::mod_boundary_server",
+      "to": "fgstudio::drainage_layers",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::mod_boundary_server",
+      "to": "fgstudio::drawn_boundary",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::mod_boundary_server",
+      "to": "fgstudio::fg_leaflet",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::mod_boundary_server",
+      "to": "fgstudio::focus_saved_feature",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::mod_boundary_server",
+      "to": "fgstudio::polygon_selection",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::mod_boundary_server",
+      "to": "fgstudio::reach_merge_server",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::mod_boundary_server",
+      "to": "fgstudio::reach_selection_server",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::mod_boundary_server",
+      "to": "fgstudio::reach_split_server",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::mod_boundary_server",
+      "to": "fgstudio::saved_feature_layers",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::mod_boundary_server",
+      "to": "fgstudio::saved_feature_shape",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::mod_boundary_server",
+      "to": "fgstudio::stream_selection_server",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::mod_boundary_server",
+      "to": "fgstudio::valid_map_bounds",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::mod_boundary_ui",
+      "to": "fgstudio::boundary_initial_mode",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::mod_boundary_ui",
+      "to": "fgstudio::boundary_initial_target",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::mod_boundary_ui",
+      "to": "fgstudio::compact_table",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::mod_boundary_ui",
+      "to": "fgstudio::drainage_explorer_ui",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::mod_boundary_ui",
+      "to": "fgstudio::reach_selection_ui",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::mod_streams_server",
+      "to": "fgstudio::saved_hierarchy_inventory",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::mod_streams_server",
+      "to": "fgstudio::stream_names_input",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::mod_streams_ui",
+      "to": "fgstudio::compact_table",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::mod_study_server",
+      "to": "fgstudio::add_opentopomap",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::mod_study_server",
+      "to": "fgstudio::compact_table",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::mod_study_server",
+      "to": "fgstudio::fg_leaflet",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::mod_study_server",
+      "to": "fgstudio::flowline_points_review_server",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::mod_study_server",
+      "to": "fgstudio::flowline_review_server",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::mod_study_server",
+      "to": "fgstudio::hydro_modify_server",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::mod_study_server",
+      "to": "fgstudio::mod_boundary_server",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::mod_study_server",
+      "to": "fgstudio::mod_boundary_ui",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::mod_study_server",
+      "to": "fgstudio::mod_streams_server",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::mod_study_server",
+      "to": "fgstudio::mod_streams_ui",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::mod_study_server",
+      "to": "fgstudio::mod_survey_collections_server",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::mod_study_server",
+      "to": "fgstudio::saved_feature_layers",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::mod_study_server",
+      "to": "fgstudio::study_analysis_crs_server",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::mod_study_server",
+      "to": "fgstudio::study_feature_names",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::mod_study_server",
+      "to": "fgstudio::study_vertical_reference_server",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::mod_study_server",
+      "to": "fgstudio::survey_event_settings_server",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::mod_study_ui",
+      "to": "fgstudio::flowline_points_review_ui",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::mod_study_ui",
+      "to": "fgstudio::flowline_review_ui",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::mod_study_ui",
+      "to": "fgstudio::hydro_modify_ui",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::mod_study_ui",
+      "to": "fgstudio::mod_survey_collections_ui",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::mod_study_ui",
+      "to": "fgstudio::study_analysis_crs_ui",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::mod_study_ui",
+      "to": "fgstudio::study_vertical_reference_ui",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::mod_study_ui",
+      "to": "fgstudio::survey_event_settings_ui",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::mod_survey_collections_server",
+      "to": "fgstudio::add_opentopomap",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::mod_survey_collections_server",
+      "to": "fgstudio::compact_table",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::mod_survey_collections_server",
+      "to": "fgstudio::fg_leaflet",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::mod_survey_collections_server",
+      "to": "fgstudio::stream_dem_files_server",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::mod_survey_collections_ui",
+      "to": "fgstudio::stream_dem_files_ui",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::polygon_candidates",
+      "to": "fgstudio::drainage_feature_inventory",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::polygon_selection",
+      "to": "fgstudio::compact_table",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::polygon_selection",
+      "to": "fgstudio::focus_checked_features",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::polygon_selection",
+      "to": "fgstudio::polygon_candidates",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::reach_merge_server",
+      "to": "fgstudio::compact_table",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::reach_selection_server",
+      "to": "fgstudio::compact_table",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::reach_selection_ui",
+      "to": "fgstudio::reach_merge_ui",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::reach_selection_ui",
+      "to": "fgstudio::reach_split_ui",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::reach_split_server",
+      "to": "fgstudio::compact_table",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::run_app",
+      "to": "fgstudio::fgstudio_app",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::saved_feature_layers",
+      "to": "fgstudio::saved_feature_popup",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::search_places",
+      "to": "fgstudio::photon_places",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::stream_dem_download_server",
+      "to": "fgstudio::compact_table",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::stream_dem_download_server",
+      "to": "fgstudio::read_saved_dem_history",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::stream_dem_download_server",
+      "to": "fgstudio::stream_dem_inspection_server",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::stream_dem_download_ui",
+      "to": "fgstudio::stream_dem_inspection_ui",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::stream_dem_files_server",
+      "to": "fgstudio::compact_table",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::stream_dem_files_server",
+      "to": "fgstudio::stream_dem_download_server",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::stream_dem_files_ui",
+      "to": "fgstudio::stream_dem_download_ui",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::stream_dem_inspection_server",
+      "to": "fgstudio::compact_table",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::stream_dem_inspection_server",
+      "to": "fgstudio::dem_brush_window",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::stream_dem_inspection_server",
+      "to": "fgstudio::draw_dem_preview",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::stream_dem_preflight_server",
+      "to": "fgstudio::compact_table",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::stream_dem_preflight_server",
+      "to": "fgstudio::terrain_source_review_server",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::stream_dem_preflight_ui",
+      "to": "fgstudio::terrain_source_review_ui",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::stream_selection_server",
+      "to": "fgstudio::channel_candidates",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::stream_selection_server",
+      "to": "fgstudio::compact_table",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::stream_selection_server",
+      "to": "fgstudio::focus_checked_features",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::stream_selection_ui",
+      "to": "fgstudio::compact_table",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::study_analysis_crs_server",
+      "to": "fgstudio::compact_table",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::study_analysis_crs_ui",
+      "to": "fgstudio::crs_selectize_options",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::study_feature_names",
+      "to": "fgstudio::saved_feature_choices",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::study_feature_names",
+      "to": "fgstudio::saved_feature_shape",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::study_transform_store",
+      "to": "fgstudio::terrain_transform_choices",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::study_vertical_reference_server",
+      "to": "fgstudio::compact_table",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::study_vertical_reference_ui",
+      "to": "fgstudio::crs_selectize_options",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::survey_event_dems_server",
+      "to": "fgstudio::terrain_dem_request",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::survey_event_dems_server",
+      "to": "fgstudio::terrain_dem_trial_job",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::survey_event_dems_server",
+      "to": "fgstudio::terrain_mosaic_trial_server",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::survey_event_dems_server",
+      "to": "fgstudio::terrain_mosaic_trial_ui",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::survey_event_overview",
+      "to": "fgstudio::survey_event_choice_labels",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::survey_event_settings_server",
+      "to": "fgstudio::event_masks_server",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::survey_event_settings_server",
+      "to": "fgstudio::survey_event_choice_labels",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::survey_event_settings_server",
+      "to": "fgstudio::survey_event_dems_server",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::survey_event_settings_server",
+      "to": "fgstudio::survey_event_overview",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::survey_event_settings_server",
+      "to": "fgstudio::terrain_transform_review_server",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::survey_event_settings_ui",
+      "to": "fgstudio::event_masks_ui",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::survey_event_settings_ui",
+      "to": "fgstudio::survey_event_dems_ui",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::survey_event_settings_ui",
+      "to": "fgstudio::terrain_transform_review_ui",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::terrain_dem_request",
+      "to": "fgstudio::terrain_dem_sources",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::terrain_dem_trial_job",
+      "to": "fgstudio::terrain_dem_legacy_recipe",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::terrain_dem_trial_job",
+      "to": "fgstudio::terrain_dem_mixed_grid_recipe",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::terrain_dem_trial_job",
+      "to": "fgstudio::terrain_dem_single_grid_recipe",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::terrain_dem_trial_job",
+      "to": "fgstudio::terrain_dem_sources",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::terrain_dem_trial_job",
+      "to": "fgstudio::terrain_dem_trial_recipe",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::terrain_mosaic_trial_server",
+      "to": "fgstudio::draw_terrain_mosaic_trial",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::terrain_mosaic_trial_server",
+      "to": "fgstudio::terrain_dem_provenance_ui",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::terrain_mosaic_trial_server",
+      "to": "fgstudio::terrain_dem_request",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::terrain_mosaic_trial_server",
+      "to": "fgstudio::terrain_dem_sources",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::terrain_mosaic_trial_server",
+      "to": "fgstudio::terrain_dem_trial_job",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::terrain_review_latest",
+      "to": "fgstudio::terrain_review_rows",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::terrain_review_write",
+      "to": "fgstudio::terrain_review_latest",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::terrain_review_write",
+      "to": "fgstudio::terrain_review_rows",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::terrain_source_review_server",
+      "to": "fgstudio::compact_table",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::terrain_source_review_server",
+      "to": "fgstudio::terrain_review_binding",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::terrain_source_review_server",
+      "to": "fgstudio::terrain_review_rows",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::terrain_transform_review_server",
+      "to": "fgstudio::terrain_transform_choices",
+      "kind": "static-dependency",
+      "evidence": "pkgnet-FunctionReporter"
+    },
+    {
+      "from": "fgstudio::terrain_dem_trial_job",
+      "to": "fgstudio::study_dem_store/publish_dem",
+      "kind": "adapter-call",
+      "file": "R/terrain_dem_trial.R",
+      "anchor": "completed <- store$publish_dem(binding,recipe,directory,completed)",
+      "line": 179,
+      "evidence": "reviewed-source-bridge"
+    },
+    {
+      "from": "fgstudio::terrain_mosaic_trial_server",
+      "to": "fgstudio::study_dem_store/find_dem",
+      "kind": "adapter-call",
+      "file": "R/terrain_mosaic_trial.R",
+      "anchor": "store$find_dem(binding)",
+      "line": 50,
+      "evidence": "reviewed-source-bridge"
+    },
+    {
+      "from": "fgstudio::launch_terrain_dem_trial",
+      "to": "fluvgeo::mosaic_terrain_tiles",
+      "kind": "background-worker",
+      "file": "R/terrain_dem_trial.R",
+      "anchor": "trial$unmasked_result <- fluvgeo::mosaic_terrain_tiles(trial$sources,",
+      "line": 58,
+      "evidence": "reviewed-source-bridge"
+    },
+    {
+      "from": "fgstudio::launch_terrain_dem_trial",
+      "to": "fluvgeo::mask_terrain_mosaic",
+      "kind": "background-worker",
+      "file": "R/terrain_dem_trial.R",
+      "anchor": "trial$masked_result <- fluvgeo::mask_terrain_mosaic(trial$unmasked_result$path,",
+      "line": 61,
+      "evidence": "reviewed-source-bridge"
+    },
+    {
+      "from": "fgstudio::launch_terrain_dem_trial",
+      "to": "fluvgeo::terrain_to_international_feet",
+      "kind": "background-worker",
+      "file": "R/terrain_dem_trial.R",
+      "anchor": "trial$result <- fluvgeo::terrain_to_international_feet(trial$masked_result$path,",
+      "line": 63,
+      "evidence": "reviewed-source-bridge"
+    },
+    {
+      "from": "fgstudio::launch_terrain_feet_trial",
+      "to": "fluvgeo::terrain_to_international_feet",
+      "kind": "background-worker",
+      "file": "R/terrain_mosaic_trial.R",
+      "anchor": "fluvgeo::terrain_to_international_feet(source, filename)",
+      "line": 20,
+      "evidence": "reviewed-source-bridge"
+    },
+    {
+      "from": "fgstudio::launch_terrain_mask_trial",
+      "to": "fluvgeo::mask_terrain_mosaic",
+      "kind": "background-worker",
+      "file": "R/terrain_mosaic_trial.R",
+      "anchor": "fluvgeo::mask_terrain_mosaic(source, mask, filename)",
+      "line": 12,
+      "evidence": "reviewed-source-bridge"
+    },
+    {
+      "from": "fgstudio::launch_terrain_mosaic_trial",
+      "to": "fluvgeo::mosaic_terrain_tiles",
+      "kind": "background-worker",
+      "file": "R/terrain_mosaic_trial.R",
+      "anchor": "fluvgeo::mosaic_terrain_tiles(sources, filename, overlap)",
+      "line": 4,
+      "evidence": "reviewed-source-bridge"
+    },
+    {
+      "from": "fgstudio::terrain_source_review_server",
+      "to": "fgstudio::local_study_store/save_terrain_review",
+      "kind": "adapter-call",
+      "file": "R/terrain_source_review.R",
+      "anchor": "saved <- store$save_terrain_review(snapshot$key,snapshot$group_id,binding,rows(),overlap(),expected)",
+      "line": 196,
+      "evidence": "reviewed-source-bridge"
+    },
+    {
+      "from": "fgstudio::launch_event_masks",
+      "to": "fluvgeo::write_event_masks",
+      "kind": "background-worker",
+      "file": "R/event_masks.R",
+      "anchor": "m <- do.call(fluvgeo::write_event_masks,c(request,list(directory=directory,study_mask_source=study_mask_source)))",
+      "line": 18,
+      "evidence": "reviewed-source-bridge"
+    },
+    {
+      "from": "fgstudio::launch_stream_dem_preflight",
+      "to": "fluvgeo::preflight_stream_dem",
+      "kind": "background-worker",
+      "file": "R/stream_dem_preflight.R",
+      "anchor": "callr::r_bg(function(request) do.call(fluvgeo::preflight_stream_dem,request),",
+      "line": 2,
+      "evidence": "reviewed-source-bridge"
+    },
+    {
+      "from": "fgstudio::local_study_store/save_acquisition_group",
+      "to": "fluvgeo::write_survey_acquisition_group",
+      "kind": "adapter-call",
+      "file": "R/study_store.R",
+      "anchor": "fluvgeo::write_survey_acquisition_group(expected_path,expected_selection,members,stream_ids,",
+      "line": 265,
+      "evidence": "reviewed-source-bridge"
+    },
+    {
+      "from": "fgstudio::local_study_store/set_vertical_reference",
+      "to": "fluvgeo::set_study_vertical_reference",
+      "kind": "injected-writer",
+      "file": "R/study_store.R",
+      "anchor": "writer = fluvgeo::set_study_vertical_reference)",
+      "line": 168,
+      "evidence": "reviewed-source-bridge"
+    },
+    {
+      "from": "fgstudio::launch_stream_dem_inspection_job",
+      "to": "fluvgeo::preview_stream_dem_download",
+      "kind": "background-worker",
+      "file": "R/stream_dem_inspection.R",
+      "anchor": "if(preview) fluvgeo::preview_stream_dem_download(attempt,file_id,window=window,cache_dir=cache_dir)",
+      "line": 3,
+      "evidence": "reviewed-source-bridge"
+    },
+    {
+      "from": "fgstudio::launch_stream_dem_inspection_job",
+      "to": "fluvgeo::inspect_stream_dem_download",
+      "kind": "background-worker",
+      "file": "R/stream_dem_inspection.R",
+      "anchor": "else fluvgeo::inspect_stream_dem_download(attempt,file_id,cache_dir=cache_dir,refresh=TRUE)",
+      "line": 3,
+      "evidence": "reviewed-source-bridge"
+    },
+    {
+      "from": "fgstudio::local_study_store/prepare_dem_download",
+      "to": "fluvgeo::prepare_stream_dem_download",
+      "kind": "adapter-call",
+      "file": "R/study_store.R",
+      "anchor": "fluvgeo::prepare_stream_dem_download(expected_files,dem_destination(key))",
+      "line": 320,
+      "evidence": "reviewed-source-bridge"
+    },
+    {
+      "from": "fgstudio::launch_stream_dem_download_job",
+      "to": "fluvgeo::run_stream_dem_download",
+      "kind": "background-worker",
+      "file": "R/stream_dem_download.R",
+      "anchor": "else fluvgeo::run_stream_dem_download(attempt)",
+      "line": 20,
+      "evidence": "reviewed-source-bridge"
+    },
+    {
+      "from": "fgstudio::read_saved_dem_history",
+      "to": "fluvgeo::read_stream_dem_download",
+      "kind": "adapter-call",
+      "file": "R/stream_dem_download.R",
+      "anchor": "x <- fluvgeo::read_stream_dem_download(path,verify=verify)$files",
+      "line": 5,
+      "evidence": "reviewed-source-bridge"
+    },
+    {
+      "from": "fgstudio::local_study_store/save_dem_files",
+      "to": "fluvgeo::write_stream_dem_selection",
+      "kind": "adapter-call",
+      "file": "R/study_store.R",
+      "anchor": "fluvgeo::write_stream_dem_selection(inventory,selected,path,basename(expected_path))",
+      "line": 302,
+      "evidence": "reviewed-source-bridge"
+    },
+    {
+      "from": "fgstudio::launch_stream_dem_job",
+      "to": "fluvgeo::discover_stream_dem_files",
+      "kind": "background-worker",
+      "file": "R/stream_dem_files.R",
+      "anchor": "callr::r_bg(function(stream,collection) fluvgeo::discover_stream_dem_files(stream,collection)",
+      "line": 2,
+      "evidence": "reviewed-source-bridge"
+    },
+    {
+      "from": "fgstudio::launch_survey_collection_job",
+      "to": "fluvgeo::discover_survey_collections",
+      "kind": "background-worker",
+      "file": "R/mod_survey_collections.R",
+      "anchor": "callr::r_bg(function(boundary) fluvgeo::discover_survey_collections(boundary)",
+      "line": 2,
+      "evidence": "reviewed-source-bridge"
+    },
+    {
+      "from": "fgstudio::local_study_store/save_survey_collections",
+      "to": "fluvgeo::write_survey_collection_selection",
+      "kind": "adapter-call",
+      "file": "R/study_store.R",
+      "anchor": "fluvgeo::write_survey_collection_selection(discovery,selected,destination)",
+      "line": 234,
+      "evidence": "reviewed-source-bridge"
+    },
+    {
+      "from": "fgstudio::reach_split_server",
+      "to": "fgstudio::local_study_store/split_reach",
+      "kind": "adapter-call",
+      "file": "R/reach_split.R",
+      "anchor": "saved <- store$split_reach",
+      "line": 62,
+      "evidence": "reviewed-source-bridge"
+    },
+    {
+      "from": "fgstudio::local_study_store/split_reach",
+      "to": "fluvgeo::split_study_reach",
+      "kind": "injected-writer",
+      "file": "R/study_store.R",
+      "anchor": "writer=fluvgeo::split_study_reach)",
+      "line": 216,
+      "evidence": "reviewed-source-bridge"
+    },
+    {
+      "from": "fgstudio::local_study_store/save_reach",
+      "to": "fluvgeo::add_study_reach_corridor",
+      "kind": "injected-writer",
+      "file": "R/study_store.R",
+      "anchor": "writer = fluvgeo::add_study_reach_corridor)",
+      "line": 186,
+      "evidence": "reviewed-source-bridge"
+    },
+    {
+      "from": "fgstudio::local_study_store/merge_reaches",
+      "to": "fluvgeo::merge_study_reaches",
+      "kind": "injected-writer",
+      "file": "R/study_store.R",
+      "anchor": "writer = fluvgeo::merge_study_reaches)",
+      "line": 195,
+      "evidence": "reviewed-source-bridge"
+    },
+    {
+      "from": "fgstudio::local_study_store/save_stream",
+      "to": "fluvgeo::add_study_stream_corridor",
+      "kind": "injected-writer",
+      "file": "R/study_store.R",
+      "anchor": "writer = fluvgeo::add_study_stream_corridor)",
+      "line": 173,
+      "evidence": "reviewed-source-bridge"
+    },
+    {
+      "from": "fgstudio::launch_drainage_job",
+      "to": "fgstudio::drainage_request",
+      "kind": "background-worker",
+      "file": "R/drainage_explorer.R",
+      "anchor": "callr::r_bg(drainage_request",
+      "line": 35,
+      "evidence": "reviewed-source-bridge"
+    },
+    {
+      "from": "fgstudio::reach_split_server",
+      "to": "fgstudio::mod_study_server/on_saved",
+      "kind": "callback",
+      "file": "R/reach_split.R",
+      "anchor": "on_saved(saved)",
+      "line": 63,
+      "evidence": "reviewed-source-bridge"
+    },
+    {
+      "from": "fgstudio::study_analysis_crs_server",
+      "to": "fgstudio::local_study_store/set_analysis_crs",
+      "kind": "adapter-call",
+      "file": "R/study_analysis_crs.R",
+      "anchor": "saved <- store$set_analysis_crs",
+      "line": 169,
+      "evidence": "reviewed-source-bridge"
+    },
+    {
+      "from": "fgstudio::local_study_store/set_analysis_crs",
+      "to": "fluvgeo::set_study_analysis_crs",
+      "kind": "injected-writer",
+      "file": "R/study_store.R",
+      "anchor": "writer = fluvgeo::set_study_analysis_crs)",
+      "line": 165,
+      "evidence": "reviewed-source-bridge"
+    }
+  ],
+  "evaluation": {
+    "static_nodes": 143,
+    "static_edges": 194,
+    "reviewed_bridges": 31,
+    "storage_closure_detected": false,
+    "limitations": ["List-held adapter closures and indirect writer dispatch require reviewed bridges", "Shiny registration is not chronological execution", "Backend internals and Python/QGIS graphs not indexed"]
+  }
+}

@@ -88,14 +88,15 @@ analyst approval gate.
 2. Explain callback/worker/writer boundaries and saved-output effects explicitly.
    If a human cannot trace them, simplify or discuss the design; do not hide it
    behind a larger graph. Avoid manually documenting every base-R dependency.
-3. Use `pkgdown::build_site()` in a fresh R session with the isolated backend
-   library and workstation R/Pandoc configuration. It provides temporary package
-   installation and process isolation. Review changed articles and links.
-   The legacy `build-docs.ps1`/`.R` pipeline also generates the code map and
-   translates README source links into ignored `pkgdown/index.md`. Those additions
-   remain under review; do not treat the wrapper as the standard pkgdown interface.
-   Until link handling is simplified, verify the generated landing page is current
-   when README changes. Use `check-docs.R` for local link checks when needed.
+3. For a full documentation build, use `./dev/scripts/build-docs.ps1` in a fresh
+   process with the isolated backend library. The existing R helper installs only
+   the exact app snapshot into an ignored documentation library, translates README
+   links into ignored `pkgdown/index.md`, calls `pkgdown::build_site()`, then builds
+   and checks the specification book before running `check-docs.R`.
+   These snapshot/link-preparation gaps justify the bounded helper; rendering uses
+   the standard package functions. It never installs or replaces the shared backend
+   and never publishes. Regenerate/check the code map only when explicitly selected
+   with `-CodeMap` (or `--code-map` for the R helper). Review changed articles and links.
 4. Inspect articles, reference links and diagrams. Regenerate/check the code map
    when its tracked inputs change and it is needed for the task; do not require
    graph analysis for routine prose edits. Check graph freshness before use.
@@ -105,16 +106,24 @@ analyst approval gate.
 The build is separate from the app/test processes. flow, pkgnet and pkgdown are
 development/Suggests tools, not runtime Imports. No analyst data or public service
 analysis is used to build the articles. pkgdown may fetch public documentation
-metadata. `docs/` is reproducible, ignored output; no GitHub Pages deployment or
-public site URL is assumed. Commit article/configuration/scripts and the small
-generated navigation data, not caches or large rendered reports.
+metadata. `docs/`, including `docs/spec/`, is tracked generated output for deliberate
+review. Keep it excluded from R source builds and preserve its exact bytes through
+`.gitattributes` for specification-book integrity checks. Tracking local output
+does not authorize a commit or public deployment. Publish only explicitly reviewed
+sources and generated pages; a working-tree preview may describe unfinished work
+that has not been accepted for publication. Keep caches, installed libraries,
+analyst data and diagnostic reports ignored. When publication is authorized, serve
+the reviewed prebuilt site through GitHub Pages from branch `main`, folder `/docs`.
+Retain tracked `docs/.nojekyll` to prevent Jekyll/Liquid processing of source
+snapshots. GitHub's Pages deployment serves these files without running R or Quarto.
 
 Use filenames beginning `dev-01-`, `dev-02-`, etc. for the developer series;
 purpose/analyst articles use descriptive names. Numeric-only prefixes fail R's
 installed-document filename checks. Titles retain the visible sequence numbers.
 pkgdown also supplies `docs/llms.txt` and article Markdown for text-based access;
-reuse these instead of maintaining a second full prose corpus. A missing public
-`url` site diagnostic is expected until a hosting destination is approved.
+reuse these instead of maintaining a second full prose corpus. Article menu labels
+come from vignette titles through pkgdown's native article groups; retain the
+numbered developer reading order rather than copying titles into another menu.
 
 ## Agent queries
 
@@ -164,6 +173,8 @@ build_spec_book(), and check_spec_book(). The presentation files are owned here.
 Build the main site with pkgdown first when needed, then rebuild the owned
 docs/spec subtree with reproducibleai::build_spec_book("."). Check freshness
 with reproducibleai::check_spec_book(".", strict = TRUE) after source edits.
+Specification-only edits can use those two book functions directly; they do not
+require rebuilding unchanged pkgdown articles or regenerating a code map.
 The Specification book navbar entry points to spec/index.html. Local builds do
 not publish, upgrade existing agent instructions, or change scientific behavior.
 
@@ -172,3 +183,17 @@ Cross-repository relationships remain labeled unbundled/unassessed reference
 records; no sibling build or publication order is required. Preserve drafts,
 accepted scope, source authority, and known implementation gaps. Condensation
 or deduplication is separate expert-reviewed maintenance.
+
+## Manual publication and working previews
+
+Review the publication scope, commit the approved sources and generated `docs/`
+tree, then push `main`. Verify both the package homepage and `/spec/` entry point.
+Building locally alone does not publish or approve specification content.
+
+Keep previews of unfinished working-tree material local until that publication
+scope is accepted. When publishing a maintenance change alongside unrelated work,
+build from the committed baseline plus the approved changes in an isolated
+checkout, and preserve the fuller working preview locally. The book bundles source
+snapshots, so excluding original R files from a commit alone does not exclude their
+working text from generated pages. Preserve drafts and their stated acceptance
+status; hosting a draft is not scientific or implementation acceptance.

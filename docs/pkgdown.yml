@@ -1,0 +1,30 @@
+pandoc: '3.10'
+pkgdown: 2.2.1
+pkgdown_sha: ~
+articles:
+  dev-01-code-navigation: dev-01-code-navigation.html
+  dev-02-application-lifecycle: dev-02-application-lifecycle.html
+  dev-03-discovery-and-streams: dev-03-discovery-and-streams.html
+  dev-04-reach-editing: dev-04-reach-editing.html
+  dev-05-survey-collections: dev-05-survey-collections.html
+  dev-06-stream-dem-files: dev-06-stream-dem-files.html
+  dev-07-dem-inspection: dev-07-dem-inspection.html
+  dev-08-analysis-crs: dev-08-analysis-crs.html
+  dev-09-vertical-reference: dev-09-vertical-reference.html
+  dev-10-event-settings: dev-10-event-settings.html
+  dev-11-dem-inputs: dev-11-dem-inputs.html
+  dev-12-event-masks: dev-12-event-masks.html
+  dev-13-stream-dems: dev-13-stream-dems.html
+  dev-14-dem-editions: dev-14-dem-editions.html
+  dev-15-hydro-modify: dev-15-hydro-modify.html
+  dev-16-flowline: dev-16-flowline.html
+  dev-17-flowline-points: dev-17-flowline-points.html
+  dev-18-cross-section-review: dev-18-cross-section-review.html
+  fgstudio: fgstudio.html
+  guide-study-workflow: guide-study-workflow.html
+  storage-model: storage-model.html
+  terrain-developer-tools: terrain-developer-tools.html
+last_built: 2026-12-11T18:56Z
+urls:
+  reference: https://fluvialgeomorph.github.io/fgstudio/reference
+  article: https://fluvialgeomorph.github.io/fgstudio/articles
