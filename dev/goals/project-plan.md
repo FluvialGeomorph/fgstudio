@@ -9,6 +9,15 @@ for all new work/rework; simple sections retain Flowline referencing for legacy
 compatibility. FGDB must distinguish the two methods. The remaining roadmap is
 context, not authorization to resume completed cross-section experiments.
 
+The [western-junction Hydro qualification](cross-section-implementation-plan.md#western-junction-hydro-source-qualification)
+is closed as a dedicated reproducibleai drift-review experiment (2026-12-11).
+Compact measurements are preserved; the source-authority decision remains a
+separate FG Studio question requiring review before production changes. The
+exercise investigated a known input question and did not demonstrate more
+efficient discovery of specification drift. No follow-on pilot or additional
+report is planned. Do not resume this investigation automatically. Ordinary
+work retains the existing specification-consistency obligations.
+
 Next-session entry point: read this plan, then the
 [two-method implementation plan](cross-section-implementation-plan.md) and
 [FGDB ADR-0027](../../../FGDB/dev/decisions/adr-0027-two-cross-section-methods-and-reference-families.md).

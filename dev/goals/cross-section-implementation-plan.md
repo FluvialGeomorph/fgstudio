@@ -224,3 +224,26 @@ and their tests, with FGDB's reference and feature contracts alongside them.
 Phase 3 can follow the shared contract independently of multi-event qualification;
 phases 4–5 complete the wider scientific and delivery scope. The full initiative
 is not complete when only a type field or a single-event geometry test passes.
+
+## Western-junction Hydro source qualification
+
+Status: dedicated drift-review experiment closed by the owner, 2026-12-11.
+The read-only qualification produced a compact comparison of Spencer 2019-12's
+western tributary/mainstem Hydro inputs; no production code or data was changed.
+The source-authority decision remains a separate FG Studio question, not an
+accepted precedence rule or a required continuation of this experiment.
+
+The [performance record](../performance/cross-sections.md#western-junction-hydro-conditioning)
+preserves the measurements and limits: original terrain agrees in 76,948 shared
+valid cells; 68 Hydro cells differ by at most 15.523254 ft due to the two saved
+cutline-7 variants. Saved point elevations match their own Stream's Hydro.
+Alternative-source sampling would change 88 west-tributary point records in the
+comparison window. No REM, XS, frame, or production source was recomputed.
+
+Detailed local evidence and inspected maps remain in ignored
+`dev/check-output/western-hydro-20261211/`; a recovery copy is retained outside the
+repository in workspace review storage. No additional report or follow-on pilot
+is planned. This known scientific question did not demonstrate that new guidance
+improves native specification-drift review. Drift prevention remains an ordinary
+development obligation. Resume scientific investigation only for an explicit
+project need and scope; any production source decision requires expert review.

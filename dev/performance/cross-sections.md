@@ -29,6 +29,42 @@ construction, layout/review and saved-draft reopening. Record method, cache stat
 settings, section count and diagnostic completeness. Partial profiles are not
 full completion times; indeterminate progress is not a percentage estimate.
 
+### Western-junction Hydro conditioning
+
+Read-only measurements completed 2026-12-11 for Spencer 2019-12, using the saved
+Study revision 36 and Event revision 4 from the previous qualification. Source
+hashes match recorded Hydro/terrain editions; cutline records and matching saved
+Flowline Points agree with the archived state. No production assets were changed.
+
+| Observation in the aligned 500 m square | Result |
+| --- | --- |
+| Shared valid terrain/Hydro cells | 76,948; original terrain maximum difference 0 ft |
+| Different Hydro cells | 68; maximum absolute difference 15.523254 ft |
+| Mainstem / west full cutline-7 zone minima | 662.191284 / 662.153015 ft; both reproduced exactly |
+| Different-cell footprints | 50 in both cutline footprints, 9 mainstem-only, 9 west-only |
+| Full relevant cutline-zone source coverage | 59/59 mainstem and 60/60 west cells valid; both lines within source extent |
+| Saved point locations with both Hydro values | 1,292 records; 88 west records sample differently, by at most 15.242432 ft |
+| Saved point Z versus its own Stream Hydro | Maximum difference 0 ft |
+
+The drawings have a 1.030566 m maximum Hausdorff separation and their minima
+differ by only 0.038269 ft. Different rasterized footprints explain the large
+local differences; this is not evidence that either saved Stream result is
+internally wrong. The window also contains 170,740 parent-only cells and 2,312
+cells missing in both inputs; these are excluded from shared-cell comparisons.
+These coverage observations do not qualify whole-Stream or terminal support.
+
+Recommended disposition remains **for owner review**: confirm whether the two
+drawings express one intended crossing and agree on its shared conditioning
+representation before deriving a common source. Retain both original edits as
+evidence. Neither Stream priority nor a cell-wise minimum mosaic is adopted.
+Effects on REM, channel reference, XS, or frame measures were not recomputed.
+
+Ignored evidence is under `dev/check-output/western-hydro-20261211/` (metrics,
+source manifest, cell/point tables and inspected PNG maps). Further analysis and
+report construction are closed by the owner (2026-12-11). This known scientific
+question did not demonstrate more efficient specification-drift discovery. No
+follow-on pilot or report is planned; the scientific source choice remains separate.
+
 ## Accepted current qualification
 
 Spencer Study, December 2019 Event; accepted 103/109 ft levels, 20 m spacing and
