@@ -30,7 +30,13 @@
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto">
 <li class="nav-item"><a class="nav-link" href="../articles/fgstudio.html">Project overview</a></li>
-<li class="nav-item"><a class="nav-link" href="../articles/guide-study-workflow.html">Analyst guide</a></li>
+<li class="nav-item dropdown">
+  <button class="nav-link dropdown-toggle" type="button" id="dropdown-analyst-guides" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Analyst guides</button>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-analyst-guides">
+<li><a class="dropdown-item" href="../articles/guide-study-workflow.html">Working with a Study Area</a></li>
+    <li><a class="dropdown-item" href="../articles/guide-connected-centerlines.html">Connected centerlines - method and review</a></li>
+  </ul>
+</li>
 <li class="active nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
@@ -104,6 +110,15 @@ supports close inspection, persistent cutline drawing, background hydro
 modification and review of the saved result against the original DEM.
 From a saved Hydro DEM it also extracts, displays and reopens a
 terrain-derived candidate stream network.</p>
+<p>For Events with processing overlap, the source DEM includes separate
+source context. Hydro results retain that mask/profile/coverage lineage.
+A saved drawing can pin its old source only when it has matching
+processing support; clipped historical terrain cannot replace the newly
+supported edition. Burns require complete terrain along every cutline
+and its touched cells, because a truncated cutline can change its
+minimum. Source-context conflicts between Streams are not silently
+merged or resolved by priority. Routing searches the expanded cap
+neighborhood and extends its downstream reference query accordingly.</p>
 <p><code>survey_event_settings_server()</code> exposes its saved Event
 context to <code>hydro_modify_server()</code> through
 <code>mod_study_server()</code>. Each Stream tab resolves its eligible

@@ -244,7 +244,8 @@ local_study_store <- function(data_dir) {
     list(path=if(length(files)) utils::tail(files,1L) else NULL,groups=groups)
   }
   save_acquisition_group <- function(key,members,stream_ids,year,month,cell_size,rationale,
-      event_ids,group_id,expected_path,expected_selection,expected_groups) {
+      event_ids,group_id,expected_path,expected_selection,expected_groups,
+      reference_context_m=NULL,source_margin_m=NULL) {
     saved <- acquisition_groups(key)
     if(!identical(context_path(key),expected_path) ||
         !identical(survey_collections(key)$path,expected_selection) || !identical(saved$path,expected_groups))
@@ -263,7 +264,8 @@ local_study_store <- function(data_dir) {
     if(n>999999L) stop("Group revision limit reached.")
     destination <- file.path(dirname(expected_path),sprintf("acquisition-group-%06d.gpkg",n))
     fluvgeo::write_survey_acquisition_group(expected_path,expected_selection,members,stream_ids,
-      year,month,cell_size,rationale,destination,previous,event_ids)
+      year,month,cell_size,rationale,destination,previous,event_ids,
+      reference_context_m=reference_context_m,source_margin_m=source_margin_m)
     acquisition_groups(key)
   }
   dem_prefix <- function(stream_id,candidate_key) {

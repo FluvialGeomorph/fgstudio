@@ -1,5 +1,29 @@
 launch_stream_dem_job <- function(stream,collection) {
-  callr::r_bg(function(stream,collection) fluvgeo::discover_stream_dem_files(stream,collection),
+  callr::r_bg(function(stream,collection) {
+    distance <- stream$source_context_m
+    area <- stream
+    if(length(distance)==1L && is.finite(distance) && distance>0) {
+      wkt <- attr(stream,"analysis_wkt")
+      if(!is.null(wkt)) area <- sf::st_transform(stream,wkt,allow_ballpark=FALSE)
+      if(sf::st_is_longlat(area)) stop("Save the projected analysis CRS before searching source context.")
+      unit_m <- as.numeric(units::set_units(sf::st_crs(area)$ud_unit,"m"))
+      area <- sf::st_buffer(area,distance/unit_m)
+    }
+    saved <- attr(stream,"support_events")
+    if(length(saved)) for(path in saved) {
+      support <- fluvgeo::event_processing_support(attr(stream,"context_path"),path)
+      if(is.null(support)) next
+      domain <- support$areas
+      domain <- domain[domain$role=="source" & domain$level=="Stream" & domain$id==stream$stream_id,,drop=FALSE]
+      if(nrow(domain)!=1L) stop("The saved Event source-search context is incomplete.")
+      sf::st_geometry(area) <- sf::st_union(c(sf::st_geometry(area),
+        sf::st_geometry(sf::st_transform(domain,sf::st_crs(area)))))
+    }
+    result <- fluvgeo::discover_stream_dem_files(area,collection)
+    result$stream <- stream
+    result$acquisition_area <- area
+    result
+  },
     args=list(stream=stream,collection=collection),libpath=.libPaths(),stdout=NULL,stderr=NULL,
     user_profile=FALSE,system_profile=FALSE,supervise=TRUE)
 }
@@ -9,6 +33,8 @@ stream_dem_files_ui <- function(id) {
   shiny::tagList(
     shiny::selectInput(ns("stream"),"Stream",choices=character()),
     shiny::selectInput(ns("collection"),"Survey Collection",choices=character()),
+    shiny::numericInput(ns("source_context_m"),"Source search context beyond the Stream (m)",value=600,min=0),
+    shiny::p(class="small","The search also includes source support requested by saved Survey Events for this Stream and collection. File bounds identify candidates; valid terrain coverage is checked during processing."),
     shiny::div(class="d-flex gap-2",
       shiny::actionButton(ns("find"),"Find DEMs",class="btn-primary btn-sm"),
       shiny::actionButton(ns("cancel"),"Cancel",class="btn-outline-secondary btn-sm")),
@@ -36,7 +62,14 @@ stream_dem_files_server <- function(id,current,discovery,plan,included,launch=la
       if(!inherits(s,"sf")) return(NULL)
       s[as.character(sf::st_geometry_type(s)) %in% c("POLYGON","MULTIPOLYGON") & !sf::st_is_empty(s),]
     })
-    aoi <- shiny::reactive({s <- streams(); if(is.null(s)) NULL else s[s$stream_id %in% input$stream,]})
+    aoi <- shiny::reactive({
+      s <- streams(); if(is.null(s)) return(NULL)
+      s <- s[s$stream_id %in% input$stream,]
+      if(nrow(s)!=1L) return(NULL)
+      s$source_context_m <- if(is.null(input$source_context_m)) 0 else input$source_context_m
+      attr(s,"analysis_wkt") <- current()$analysis_crs$wkt
+      s
+    })
     collections <- shiny::reactive({
       r <- discovery(); if(is.null(r)) return(NULL)
       keys <- intersect(included(),plan()$candidate_key[plan()$product=="DEM"])
@@ -81,6 +114,16 @@ stream_dem_files_server <- function(id,current,discovery,plan,included,launch=la
       if(is.null(s) || nrow(s)!=1L || is.null(c)) {status("Save a Stream polygon and include a DEM in the acquisition plan first.");return()}
       c <- c[c$candidate_key %in% input$collection,]
       if(nrow(c)!=1L) {status("Choose one planned DEM collection.");return()}
+      if(length(s$source_context_m)!=1L || !is.finite(s$source_context_m) || s$source_context_m<0) {
+        status("Source search context must be a finite non-negative distance in metres.");return()
+      }
+      if(!is.null(store) && is.function(store$acquisition_groups)) {
+        groups <- store$acquisition_groups(current()$key)$groups
+        groups <- Filter(function(g) input$stream %in% g$streams$stream_id &&
+          input$collection %in% g$members$candidate_key && !is.null(g$settings$reference_context_m),groups)
+        attr(s,"support_events") <- vapply(groups,`[[`,character(1),"path")
+        attr(s,"context_path") <- current()$path
+      }
       cancel(); result(NULL); saved_inventory(FALSE)
       tryCatch({
         job <<- launch(s,c); started <<- Sys.time(); busy(TRUE)

@@ -21,6 +21,7 @@ resolve_flowline_review_inputs <- function(store,selection) {
   record <- store$hydro_read(selection$key,selection$event,selection$stream,NULL)
   if(is.null(record) || is.null(record$result))
     stop("Apply and save this Stream's Hydro DEM in Hydro Modify first.")
+  check_supported_hydro_source(store,selection,record)
   candidate <- store$stream_network_read(record)
   if(is.null(candidate))
     stop("Extract and save this Stream's synthetic network in Hydro Modify first.")
@@ -67,11 +68,16 @@ prepare_flowline_bandwidth <- function(value,bandwidth) {
   first_candidate <- !length(value$result$smoothing_candidates)
   path <- fluvgeo::smooth_flowline(value$result$raw_flowline,
     bandwidth=as.numeric(key))
+  domain <- NULL
+  if(!is.null(value$record$result$processing_support)) {
+    domain <- value$selection$boundary
+    if(is.null(domain)) stop("The owned Stream boundary is required for supported Flowlines.")
+  }
   reference <- sf::st_transform(value$reference,
     sf::st_crs(value$result$raw_flowline))
   divided <- fluvgeo::derive_reach_flowlines(value$result$raw_flowline,path,
     reference,value$segments$reach_mappings,value$selection$reaches,
-    terra::rast(value$dem))
+    terra::rast(value$dem),ownership=domain)
   value$result$smoothing_candidates[[key]] <- path
   value$result$reach_candidates[[key]] <- divided
   if(first_candidate) value$result$flowline <- path
@@ -107,7 +113,9 @@ flowline_review_server <- function(id,current,context,store,active=function() TR
       if(length(stream)!=1L || !stream %in% ctx$streams$stream_id)
         stream <- ctx$streams$stream_id[1]
       list(key=ctx$key,event=ctx$group_id,stream=stream,path=ctx$path,
-        group=ctx$group_path,reaches=ctx$reaches[ctx$reaches$stream_id==stream,,drop=FALSE])
+        group=ctx$group_path,processing_support=ctx$processing_support,
+        boundary=ctx$streams[ctx$streams$stream_id==stream,,drop=FALSE],
+        reaches=ctx$reaches[ctx$reaches$stream_id==stream,,drop=FALSE])
     })
     shiny::observeEvent(input$stream,{
       ctx <- context();stream_id <- input$stream

@@ -12,9 +12,99 @@ The subsequent two-method direction is governed by
 [FGDB ADR-0027](../../../FGDB/dev/decisions/adr-0027-two-cross-section-methods-and-reference-families.md):
 RAS-style uses bankfull centerline stationing for new work/rework; simple retains
 Flowline referencing for legacy compatibility. Follow the
-[implementation plan](../goals/cross-section-implementation-plan.md). The baseline
-behavior described here remains Flowline-stationed until that integration lands;
-stationing changes do not reopen optional v11 geometry optimization.
+[implementation plan](../goals/cross-section-implementation-plan.md). Method v12
+implements Reach-local sampling on the prepared channel centerline, saves its
+exact line and anchor points, and marks detached manually edited positions for
+review. Flowline still prepares the REM. Connected-Study kilometer stationing,
+comparison calibration and the simple producer replacement remain unfinished.
+The v11 evidence below retains its original Flowline-stationed meaning;
+stationing changes do not reopen optional geometry optimization.
+
+Reach-specific channel/floodplain levels remain independent. Unsaved levels are
+remembered per Reach within the Event session; saved drafts retain durable
+choices. Adjacent reference inputs feed an automatic background connection
+preview. Supported Events prepare references from expanded REMs independently of
+XS generation; legacy Events retain their local draft references. Expanded
+preparation retains the unique channel component spanning the complete owned
+construction interval and records other components as processing fringe.
+
+The owner authorized a review candidate on 2026-12-14 that treats the smoothed
+Flowline as the REM/direction guide. One connected channel component must contain
+both owned construction endpoints, and its complete native reference must span
+their context-route measures. Partial skeleton fallbacks remain disallowed.
+Internal guide excursions are retained for mapped human review; a global
+containment tolerance, changed REM level or edited source drawing is unnecessary.
+The owner accepted this implementation increment on 2026-12-16; scientific frame
+acceptance remains separate and the candidate retains its review status.
+
+The owner also authorized a flagged equal-cost candidate on 2026-12-14 for
+the west R2/R3 seam: two contained complete routes differ by at most 0.5 m in
+one 1 m cell corner. Explicit review mode retains both alternatives and their
+lengths, displays one reproducible geometry-hash-ordered candidate and preserves
+the review warning. The ordering is not a scientific route preference. Default
+strict mode and all other missing/ambiguous evidence checks remain available.
+A magenta transition and shared ownership cut use only the
+intersection of their prepared channel footprints, replacing overlap tails once.
+Missing/ambiguous evidence displays a specific failure instead of snapping across
+a gap. These transient `shared-channel-skeleton-v2` candidates do not modify
+section stationing, certify computational support or establish a Study frame.
+Floodplain/XS spacing changes do not invalidate an unchanged channel reference;
+channel-level/preparation changes invalidate its incident seam candidates.
+Expanded references are trimmed using the exact owned construction intervals;
+processing context is excluded from connected Reach lengths. Reference geometry,
+raw channel evidence and input/output hashes persist in a separate preparation
+cache. Background adjacent-Reach previews remain session-owned. The explicit
+whole-Study review persists original/reconciled evidence independently;
+neither establishes an accepted Study frame.
+
+Generated previews persist across browser sessions separately from saved drafts.
+A matching explicit draft takes precedence; otherwise exact REM, construction
+line, upstream inputs, settings and software identities reopen the generated
+result without repeating inundation, centerline extraction or layout. Region
+artifacts also persist independently of XS spacing/direction settings. Manual
+edits remain session-local until Save draft; reopening a generated preview does
+not save or approve them. Missing or changed inputs require new computation.
+Within a session, retain up to four validated draft records and parsed map views;
+verify current source and output hashes before reusing them. Reopening is distinct
+from calculation in progress messages. The connection preview offers a boundary
+selector and local zoom, a color key and review criteria, plus a whole-Reach reset.
+These display controls do not accept alignment or change stations.
+
+**Study reference support** explicitly inspects a reference-context/source-margin
+proposal. Its junction-by-junction viewer reads the saved original/reconciled
+geometry for every retained Reach seam and tributary junction without analysis.
+Previous/Next selection, two maps at a common initial extent, original overlays,
+individual equal-cost overlays and a difference zoom support inspection. Captions
+identify each operation's stage; final Study ownership remains a separate map.
+Recorded settings retain reviewed/default origins. The same method explanation
+and schematic diagrams are embedded in the app and the analyst guide
+`vignettes/guide-connected-centerlines.Rmd`. Viewing records no acceptance.
+The owner accepted this implementation and review surface on 2026-12-16.
+Keep the candidate fixed at the checkpoint while development pivots to a fluvgeo
+bugfix. Review flags and the separate scientific qualification limits remain.
+
+The action explicitly inspects a reference-context/source-margin
+proposal without revising the Event and preserves current unsaved section edits.
+Layout changes made during the inspection are prepared afterwards, without
+resetting an unchanged layout. It reports native-grid valid/missing cells for
+complete Stream domains and terminal neighborhoods, plus available route
+context. Coverage is evidence, not a universal all-buffer completeness rule or
+proof of missing owned channel. A matching supported Event can prepare all Reach
+references, assemble both incident Reach cuts and reconcile declared Stream
+parentage. Junctions use each Stream's own channel evidence, remove duplicated
+tributary parent tails, and derive new centerline offsets. Missing cores,
+ambiguous junctions, cycles and overlapping junction neighborhoods fail explicitly.
+The result remains a review candidate; postprocessing, support sufficiency and
+frame/calibration acceptance remain separate.
+
+Retained-reference coverage is measured on unique touched raster cells after
+Reach assembly and again on the final connected ownership geometry. Terrain,
+REM and complete focal-neighborhood evidence remain distinct from requested
+buffer totals. Supported REM caches retain checksummed neighborhood/trend
+diagnostics. Final construction-boundary projections partition the reconciled
+Stream reference into Reach intervals; junction reconstruction cannot leave stale
+cuts or reintroduce a tributary parent tail. The review reports physical lengths,
+outlet offsets and tributary shortening without changing existing section stations.
 
 ## Design intent and stopping point
 
@@ -34,9 +124,9 @@ not an automatic next development task or proof that a better shape is
 impossible. Do not weaken accepted pruning, restore length minimization or
 expand search merely to make every remaining candidate look ideal. Additional
 browser editing, polygon subdivision/quartile guides and further optimization
-are unselected options. The next planning discussion is the
+are unselected options. The resolved
 [XS 268 reference decision](../goals/project-plan.md#near-term-decision-gate-the-xs-268-issue)
-before further feature expansion; this record does not choose a new reference.
+governs the subsequent reference work described above.
 
 ## Final requirements and intelligent defaults
 
@@ -48,14 +138,16 @@ before further feature expansion; this record does not choose a new reference.
 - Start at channel REM 103 ft and floodplain REM 109 ft, relative to 100. Keep
   channel below floodplain. Precompute and persist analytical/display REMs for
   reuse across sessions and layout settings.
-- Use 20 m cross-section spacing along the saved Flowline, beginning half a spacing upstream of the Reach
-  outlet. Number sections by mutable integer Seq increasing upstream. Use 20 m
+- Use 20 m physical cross-section spacing along the prepared channel centerline
+  for RAS-style v12 (saved Flowline in the v11 baseline), beginning half a spacing
+  upstream of the reference's downstream endpoint. Number sections by mutable
+  integer Seq increasing upstream. Use 20 m
   centerline tangent distance, 2 m polygon-boundary spacing and two Chaikin
   smoothing passes. Tangent distance measures direction; the latter two settings
   control geometric centerline construction and smoothing.
 - Prefer channel XS segments perpendicular to local channel-centerline direction.
   Preserve their sampled stations and complete connected channel crossings.
-  Width/length minimization is excluded. Available Flowline direction is an
+  Width/length minimization is excluded. Available station-reference direction is an
   explicitly flagged fallback when polygon-centerline direction is unavailable.
 - Deconflict automatically with minimal analyst input. Bank and outer-endpoint
   rank must follow section station order. Cross sections must not intersect or

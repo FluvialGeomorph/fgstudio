@@ -13,6 +13,11 @@ shared scientific foundation and planned place in the analysis workflow.
 Use the contents list to jump to the operation you need; the app supports
 iterative study design rather than requiring every operation in a fixed order.
 
+For the current connected-reference increment, start with
+[Connected centerlines: method and review](guide-connected-centerlines.html).
+It explains the polygon-derived feature, Reach seams, tributary junctions,
+equal-cost alternatives and the before/after review controls.
+
 ## Start or reopen a study
 
 1. Enter a working Study Area name and optional purpose/customer question.
@@ -374,6 +379,15 @@ no rationale text is required. Missing or
 ambiguous dates require manual review; year is mandatory and month may remain
 unknown. Existing Reach Events can be linked explicitly when available.
 
+**Processing overlap** keeps ownership boundaries intact while allowing terrain
+processing to use neighboring context. New Events start with proposed 400 m
+reference context plus 200 m additional source context. Review these distances
+for the study; they are not a universal sufficient overlap. Existing Events keep
+their earlier processing until you enable overlap and save a revision. Rebuilding
+then creates new editions and retains earlier products. In **Collections > DEM
+files**, the source search includes saved Event support and an editable search
+distance. Missing terrain remains explicit; acquire the needed source coverage.
+
 **Save Survey Event** retains an immutable definition revision. **Review / edit Survey Event**
 reopens it; **Cancel** discards the editor. Definitions have stable IDs separate from
 their date labels and Reach Event IDs. Masks use the saved Study Area CRS and
@@ -381,13 +395,13 @@ Survey Event cell size. DEMs use bilinear interpolation when assembled onto this
 grid; cell placement is handled automatically. Source cell sizes/alignment may
 differ; sources must retain compatible elevation references and the Study's
 horizontal CRS. Saved source priority determines overlap values. Changed selection/CRS evidence
-is flagged for review. Saving starts automatic mask preparation; it does not
-create a terrain DEM or a new Reach Event.
+is flagged for review. Saving starts automatic mask preparation and the Stream
+DEM queue when saved sources are available; it does not create a new Reach Event.
 
 Masks are prepared automatically when you save or open a Survey Event, for all
 Streams already assigned to it. There is no processing Stream picker or start
-button. Progress appears while masks are generated; matching saved masks are
-checked against the current inputs and reused when you reopen the Event.
+button. Preparation runs in the background; actionable failures appear in the
+Event view. Matching saved masks are checked and reused when you reopen the Event.
 
 Masks are internal DEM inputs. Normal sessions do not build mask display rasters
 or show mask maps. To correct boundaries, use **Study Structure**; to change spacing,
@@ -607,13 +621,100 @@ later workflow boundaries.
 
 ## Lay out and review cross sections
 
+Completed generated previews reopen in a new browser session when the exact inputs
+and settings match; they do not require Save draft merely to avoid recomputation.
+The first calculation after a method/input change still needs to run. Save draft
+retains deliberate edits and settings as an immutable result and takes precedence
+over the generated preview. Unsaved manual edits remain local to the browser.
+
+Open **Study reference support** to inspect whole-route and terminal coverage.
+Its distances describe an inspection proposal; checking them does not revise the
+saved Event. Missing requested cells and short route context remain visible.
+Expanded Study topology requires matching supported source products, and remains
+an unqualified candidate with separate map layers. Existing section stations do
+not change. A legacy Event must be deliberately reworked through its normal
+upstream workflow; this inspection never substitutes newer source editions.
+
+For a supported Event, this review can run after Flowlines are ready, before
+shared Flowline Points. It prepares interpolation sources separately for each
+Stream. The map separates supplied reference inputs, connected candidates,
+junction evidence and final Reach cuts. Review retained-core cell counts
+separately from the surrounding buffer report. A failed Reach is identified by
+Stream and Reach; unchanged successful preparations are reused on explicit
+retry. These sources do not enable ordinary Reach cross sections without their
+saved Flowline Points.
+
+Use **Check whole-Study reference support** to reopen an existing exact report.
+If preparation failed, **Retry failed reference preparation** reruns that stage
+while reusing unchanged completed inputs. **Study reference guides** shows the
+black Flowline guide, red portions outside the selected channel and its teal
+channel outline. Select a **Flowline/channel example**, then **Zoom to guide
+example** to inspect the longest excursion for that Reach. The review candidate
+requires one continuous channel containing both construction endpoints and a
+complete reference spanning the interval; the guide itself may shortcut a bend.
+Levels and source drawings are unchanged. This candidate needs human review and
+does not accept a frame or move saved sections. Failed component selection is
+mapped separately under **Study reference issues**.
+
+Equal-cost seam alternatives normally stop reference assembly. When explicitly
+enabled, **Keep equal-cost seam alternatives for human review** retains both
+routes with a visible review warning and displays a reproducible candidate.
+Use **Zoom to seam alternatives** to inspect their difference. This option
+permits review; it does not approve a route or an accepted Study frame.
+
 Method v11 is the accepted automatic-layout baseline, considered sufficiently
 performant and good for current use. Its bounded search can retain valid but
 tightly fanned or awkward shapes. Review each new Reach; further cosmetic
 perfection is not a prerequisite for using the accepted workflow.
 
+New layouts use RAS-style method v12: **Spacing along channel centerline** measures
+physical metres along the bankfull channel's polygon-derived centerline. The
+Flowline still supplies the REM. Gold **Station reference** and **Reference
+stations** layers distinguish the actual reference from the direction-support
+centerlines and map labels. Distances currently begin at the downstream start of
+the selected Reach centerline. Study Area calibration and kilometer-to-mouth
+stationing are not yet applied; local distances must not be compared across
+Reaches or Events as a common coordinate. Simple Flowline-referenced sections
+remain the legacy compatibility method; its open-source generator is separate work.
+
+The channel polygon follows your selected REM threshold. Its bankfull
+interpretation is unverified and is recorded as `ASSUMED_REM_THRESHOLD` in saved
+draft metadata. That assumption must be reviewed before it supplies a governed
+Study Area coordinate; this local draft does not replace existing Flowline stationing.
+
+Saved RAS drafts retain their exact reference line, generated station points and
+method metadata. Earlier v11 drafts are preserved and do not silently reopen as
+new-method products. If manual bank edits move a channel segment away from its
+station, a position-review warning appears; its retained distance is the original
+layout anchor, not an automatically corrected location.
+
+**Reach reference connections** appears automatically after adjacent Reaches have
+reference inputs. Events with saved processing overlap use terrain beyond the
+Reach boundaries and prepare references independently of XS generation. A shared
+cut excludes processing context from the connected Reach lengths. Older Events
+retain their local-corridor preview and show how to enable overlap for reworked
+inputs. Magenta transitions and cuts are review candidates; they do not change
+saved section stations or establish a Study Area frame. **Support details**
+distinguishes requested coverage from available REM cells.
+
+Choose the **Reach boundary** and click **Zoom to shared boundary** to review
+alignment without section labels obscuring the connection. Green and orange
+show the downstream and upstream original references; magenta shows the proposed
+transition and ownership cut. The black ring marks the unchanged saved boundary,
+and teal shows shared channel evidence. Check continuity, hooks or gaps, whether
+the transition follows the channel, and whether the cut location is plausible.
+**Show whole Reach** restores the section overview. This is a diagnostic preview:
+there is no alignment approval action, and **Save draft** saves cross sections.
+
+Switching back to an unchanged saved Reach reuses up to four parsed draft views
+in the current session. Source and output checksums are still checked on every
+reopen. A new browser session reads saved results from disk; file checks and map
+rendering can take time even when no analysis runs. Calculation messages appear
+only after no matching draft or generated preview was found.
+
 After saving Flowline Points, open **Cross Sections** and choose the Survey
-Event, Stream and Reach. All saved Reaches are supported; there is no R1-only
+Event, then the Stream tab and Reach. Stream tabs follow the earlier workflow
+steps. All saved Reaches are supported; there is no R1-only
 restriction. The status and progress indicator above the map show input opening,
 REM preparation and the inundation, centerline and deconfliction phases. The
 first calculation for a new Reach can take several minutes. A matching saved

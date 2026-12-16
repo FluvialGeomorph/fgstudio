@@ -29,6 +29,28 @@ terrain_dem_request <- function(store, current, context, reach_id = NULL, extent
   products <- Filter(function(p) identical(p$level,level) && identical(p$id,target_id),manifest$products)
   if (length(products)!=1L) stop(paste("The saved Event mask does not contain this",level))
   mask <- file.path(directory,products[[1]]$file)
+  support <- manifest$processing_support
+  support_binding <- NULL
+  if(!is.null(support)) {
+    pick <- function(role) {
+      p <- Filter(function(p) identical(p$role,role) && identical(p$level,level) &&
+        identical(p$id,target_id),support$products)
+      if(length(p)!=1L) stop("The Event processing-support mask is incomplete. Review Event Settings.")
+      p[[1]]
+    }
+    src <- pick("source"); ref <- pick("reference")
+    support_binding <- list(schema="FGSTUDIO_PROCESSING_SUPPORT_1",profile=support$profile,
+      event_revision=basename(context$group_path),
+      mask_edition=basename(directory),source_sha256=src$sha256,reference_sha256=ref$sha256,
+      source_mask=file.path(directory,src$file),reference_mask=file.path(directory,ref$file),
+      ownership_mask=mask,qualification="REQUESTED_NOT_QUALIFIED")
+    mask <- support_binding$source_mask
+    unit_m <- as.numeric(units::set_units(sf::st_crs(manifest$grid$wkt)$ud_unit,"m"))
+    required <- (150+27*sqrt(2)*manifest$grid$cell_size)*unit_m
+    if(support$profile$source_margin_m<required)
+      stop(sprintf("Additional source context must cover this REM recipe (at least %.3f m). Review Processing overlap in Event Settings.",required))
+    support_binding$required_rem_margin_m <- required
+  }
   grid <- terra::rast(mask)
   settings <- store$acquisition_groups(current$key)$groups[[context$group_id]]$settings
   if (!isTRUE(all.equal(terra::res(grid),rep(settings$cell_size,2))))
@@ -40,7 +62,7 @@ terrain_dem_request <- function(store, current, context, reach_id = NULL, extent
     sources=unique(selection$path),source_selection=selection,use_saved_sources=TRUE,
     source_extent=if(is.null(extent)) as.vector(terra::ext(grid)) else extent,
     source_crs=current$analysis_crs$wkt,horizontal_unit=current$analysis_crs$unit,source_unit="metre",
-    mask_file=mask,mask_original=mask,target_vertical=target,
+    mask_file=mask,mask_original=mask,processing_support=support_binding,target_vertical=target,
     scope=paste0(tolower(level),if(!is.null(extent)) "_portion" else ""),
     unmasked_result=list(overlap="first"),stage="pending",seconds=0)
 }

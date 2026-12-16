@@ -43,6 +43,15 @@ package fixture store.
 
 - `audit-cross-sections.R`: enumerate every saved Stream/Reach, verify matching REM preparation, and optionally time/profile selected layouts. Reads saved inputs and writes an explicit output directory; never publishes drafts. See [cross-section performance](../performance/cross-sections.md) for arguments and measured evidence.
 
+- `audit-reference-support.R`: opt-in qualification of finite REM support,
+  internal Reach boundaries and shared-channel tributary topology. Supply
+  `STORE STUDY_KEY EVENT_ID NEW_OUTPUT MODE`, with mode `inventory`, `kernel`,
+  `reach`, `junctions` or `all`. Uses the current projected-metre/foot-elevation
+  recipe, exact saved Flowline/Hydro inputs and a new audit directory. It writes
+  a source/software manifest, local GeoTIFF/vector/RDS evidence and CSV results;
+  it never publishes or changes a Study. Junction witnesses are qualification
+  evidence, not accepted frames or new input-policy requirements.
+
 - `check-reach-local.R`: read-only previews against a selected store (default
   `.local-data`), with before/after file hashes.
 - `check-reach-split-local.R`: read-only previews against `.local-data`, with hashes.

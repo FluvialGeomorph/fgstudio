@@ -13,13 +13,20 @@ study_flowline_points_store <- function(context_path, hydro_read, flowline_read)
   inputs <- function(context,bundle,station_distance) {
     if(!file.exists(context$path) || !file.exists(context$group_path))
       stop("The saved Study or Survey Event revision is unavailable.")
-    stream_inputs <- lapply(bundle,function(x) list(
+    stream_inputs <- lapply(bundle,function(x) {
+      result <- list(
       stream_id=x$selection$stream,
       stream_name=x$stream_name,
       hydro_revision=x$record$id,
       hydro_sha256=x$record$result$output_sha256,
       flowline_revision=basename(x$flowline$path),
-      flowline_sha256=file_hash(flowline_file(x$flowline))))
+      flowline_sha256=file_hash(flowline_file(x$flowline)))
+      if(!is.null(x$record$result$processing_support)) {
+        result$processing_support <- x$record$result$processing_support
+        result$support_points_method <- "finite-rem-dependency-v1"
+      }
+      result
+    })
     list(schema="FGSTUDIO_FLOWLINE_POINTS_INPUTS_2",key=context$key,
       event=context$group_id,
       context_file=basename(context$path),context_sha256=file_hash(context$path),
@@ -41,6 +48,10 @@ study_flowline_points_store <- function(context_path, hydro_read, flowline_read)
     result$path <- directory
     result$points <- sf::st_read(path,layer="flowline_points",quiet=TRUE)
     result$connections <- sf::st_read(path,layer="stream_connections",quiet=TRUE)
+    if("flowline_support_points" %in% sf::st_layers(path)$name)
+      result$support_points <- sf::st_read(path,layer="flowline_support_points",quiet=TRUE)
+    if("flowline_support_exclusions" %in% sf::st_layers(path)$name)
+      result$support_exclusions <- sf::st_read(path,layer="flowline_support_exclusions",quiet=TRUE)
     fluvgeo::check_flowline_points(result$points,"fgstudio_replacement")
     result
   }
@@ -89,12 +100,33 @@ study_flowline_points_store <- function(context_path, hydro_read, flowline_read)
     path <- file.path(directory,"flowline-points.gpkg")
     sf::st_write(points,path,layer="flowline_points",quiet=TRUE)
     sf::st_write(connections,path,layer="stream_connections",quiet=TRUE)
+    support_evidence <- lapply(bundle,function(x) {
+      if(is.null(x$record$result$processing_support)) return(NULL)
+      route <- x$flowline$stream_flowline
+      route$ReachName <- "Stream processing context"
+      support<-fluvgeo::event_processing_support(context$path,context$group_path)
+      area<-support$areas[support$areas$role=="reference" & support$areas$level=="Stream" &
+        support$areas$id==x$stream_id,,drop=FALSE]
+      sampled<-fluvgeo::flowline_support_points(route,terra::rast(x$dem),area,station_distance)
+      sampled$points$stream_id<-x$stream_id
+      sampled$excluded_points$stream_id<-rep(x$stream_id,nrow(sampled$excluded_points))
+      sampled
+    })
+    support_evidence <- Filter(Negate(is.null),support_evidence)
+    support_points <- lapply(support_evidence,`[[`,"points")
+    if(length(support_points)) sf::st_write(do.call(rbind,support_points),path,
+      layer="flowline_support_points",quiet=TRUE)
+    exclusions<-lapply(support_evidence,`[[`,"excluded_points")
+    exclusions<-Filter(function(x)nrow(x)>0L,exclusions)
+    if(length(exclusions))sf::st_write(do.call(rbind,exclusions),path,
+      layer="flowline_support_exclusions",quiet=TRUE)
     result <- list(schema="FGSTUDIO_FLOWLINE_POINTS_CANDIDATE_2",inputs=fingerprint,
       station_distance_m=as.numeric(station_distance),point_count=nrow(points),
       stream_count=length(unique(points$stream_id)),
       reach_ids=unique(as.character(points$reach_id)),
       created_at=format(Sys.time(),"%Y-%m-%dT%H:%M:%SZ",tz="UTC"),
       files=list(geopackage=basename(path),sha256=file_hash(path)))
+    if(length(support_evidence))result$support_point_evidence<-lapply(support_evidence,`[[`,"diagnostics")
     saveRDS(result,file.path(directory,"result.rds"))
     jsonlite::write_json(result,file.path(directory,"provenance.json"),
       auto_unbox=TRUE,pretty=TRUE,null="null",digits=NA)

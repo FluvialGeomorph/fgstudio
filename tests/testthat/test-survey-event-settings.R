@@ -1,3 +1,18 @@
+test_that("Event processing context is stable across caller metadata and field order", {
+  current<-list(key="s",path="study.gpkg",vertical_reference=list(datum="NAVD88"),
+    stream_inventory=data.frame(stream_id=c("a","b")),
+    reach_inventory=data.frame(stream_id=c("a","b"),reach_id=c("r1","r2")))
+  group<-list(path="acquisition-group-000005.gpkg",streams=data.frame(stream_id="a"),
+    settings=list(group_id="event",year=2019L,month=12L,reference_context_m=400,source_margin_m=200))
+  first<-survey_event_processing_context(current,group,"collections.gpkg")
+  current<-rev(current);current$display_progress<-"Opening"
+  expect_identical(serialize(first,NULL),serialize(survey_event_processing_context(current,group,"collections.gpkg"),NULL))
+  expect_identical(first$streams$stream_id,"a")
+  expect_identical(first$event_label,"2019-12")
+  group$settings$source_margin_m<-300
+  expect_false(identical(first,survey_event_processing_context(current,group,"collections.gpkg")))
+})
+
 test_that("group revisions retain identity, evidence, cell units and original assets", {
   f <- event_test_setup(); s <- f$store; x <- f$x
   withr::defer(unlink(dirname(dirname(x$path)),recursive=TRUE))

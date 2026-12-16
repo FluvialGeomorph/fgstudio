@@ -56,6 +56,8 @@ study_stream_network_store <- function(context_path,hydro_read) {
     result$app <- list(schema="FGSTUDIO_SYNTHETIC_STREAM_1",key=record$key,
       event=record$event,stream=record$stream,context=record$context,
       hydro_cutline_revision=record$id,hydro_result_sha256=current$result$output_sha256)
+    if(!is.null(record$result$processing_support))
+      result$app$processing_support <- record$result$processing_support
     saveRDS(result,file.path(directory,"result.rds"))
     portable <- result;portable$route <- NULL;portable$path <- NULL;portable$outlet <- NULL
     jsonlite::write_json(portable,file.path(directory,"provenance.json"),

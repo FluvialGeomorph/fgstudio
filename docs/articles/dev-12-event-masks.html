@@ -30,7 +30,13 @@
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto">
 <li class="nav-item"><a class="nav-link" href="../articles/fgstudio.html">Project overview</a></li>
-<li class="nav-item"><a class="nav-link" href="../articles/guide-study-workflow.html">Analyst guide</a></li>
+<li class="nav-item dropdown">
+  <button class="nav-link dropdown-toggle" type="button" id="dropdown-analyst-guides" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Analyst guides</button>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-analyst-guides">
+<li><a class="dropdown-item" href="../articles/guide-study-workflow.html">Working with a Study Area</a></li>
+    <li><a class="dropdown-item" href="../articles/guide-connected-centerlines.html">Connected centerlines - method and review</a></li>
+  </ul>
+</li>
 <li class="active nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
@@ -110,6 +116,27 @@ polygon holes, are NoData.</p>
 file-backed Byte GeoTIFFs with BigTIFF support. A mask defines spatial
 membership; source DEM NoData remains NoData when the mask is
 applied.</p>
+</div>
+<div class="section level2">
+<h2 id="separate-processing-overlap">Separate processing overlap<a class="anchor" aria-label="anchor" href="#separate-processing-overlap"></a>
+</h2>
+<p>Survey Events &gt; Review / edit Survey Event &gt; Processing overlap
+saves reference context beyond ownership and an additional source
+margin, in metres. New Events start with overlap enabled and proposed
+400/200 m values; existing Events keep their previous mode until
+explicitly revised. These proposals need local coverage and geometry
+qualification. Ownership polygons and previous editions remain
+intact.</p>
+<p><code>event_processing_support()</code> buffers Reaches first, then
+unions parent support. Separate reference/source products use the same
+grid but extend past ownership, including Study boundaries.
+<code>write_event_masks()</code> adds a
+<code>PROCESSING_SUPPORT_MASKS_1</code> record and
+<code>support-NNNN.tif</code> products to the existing manifest.
+Profile, support geometry and membership participate in reuse identity.
+<code>read_event_masks()</code> verifies both families; legacy manifests
+remain readable. The local/FGDB boundary is in
+<code>FGDB/dev/schemas/reference-computational-support.md</code>.</p>
 <p>Grid coordinates belong to the saved real-world CRS. The
 implementation uses a shared numeric anchor; confirmation of its
 initial-placement convention remains an open design decision in
@@ -186,6 +213,17 @@ associations</td>
 <td>External Byte GeoTIFFs and mask manifest</td>
 </tr>
 <tr class="odd">
+<td>
+<code>event_processing_support()</code> /
+<code>write_event_masks()</code>
+</td>
+<td>Reads Event overlap settings; creates reference/source domains
+separately from ownership</td>
+<td>Additive settings fields; manifest <code>processing_support</code>;
+external <code>support-NNNN.tif</code>
+</td>
+</tr>
+<tr class="even">
 <td><code>mask_terrain_mosaic()</code></td>
 <td>Uses the domain to constrain terrain cells</td>
 <td>Reads mask and elevation GeoTIFFs; produces masked elevation

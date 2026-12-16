@@ -11,6 +11,9 @@ representation changes. Apply ADR 0006 with reproducibleai's narrow-artifact/pro
   to site article links. Edit README only; use the build helper to keep both current.
 - `vignettes/fgstudio.Rmd`: project role, ecosystem responsibilities and current versus intended outcomes.
 - `vignettes/guide-study-workflow.Rmd`: single maintained home for analyst procedures moved from README.
+- `vignettes/guide-connected-centerlines.Rmd`: illustrated connected-reference
+  method and review guide. Its shared `inst/guides/connected-centerlines.html`
+  fragment supplies the same explanation and diagrams inside the app.
 
 - `vignettes/dev-01-...` onward: human explanations, source/test routes and bounded flow diagrams.
 - `_pkgdown.yml`: ordered article navigation and public API reference.

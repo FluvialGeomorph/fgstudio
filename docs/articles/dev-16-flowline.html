@@ -30,7 +30,13 @@
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto">
 <li class="nav-item"><a class="nav-link" href="../articles/fgstudio.html">Project overview</a></li>
-<li class="nav-item"><a class="nav-link" href="../articles/guide-study-workflow.html">Analyst guide</a></li>
+<li class="nav-item dropdown">
+  <button class="nav-link dropdown-toggle" type="button" id="dropdown-analyst-guides" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Analyst guides</button>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-analyst-guides">
+<li><a class="dropdown-item" href="../articles/guide-study-workflow.html">Working with a Study Area</a></li>
+    <li><a class="dropdown-item" href="../articles/guide-connected-centerlines.html">Connected centerlines - method and review</a></li>
+  </ul>
+</li>
 <li class="active nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
@@ -101,6 +107,14 @@ the exact saved Hydro revision and synthetic Stream Network candidate,
 and selects one raw Stream-level path without asking the analyst to
 choose network heads or segments. Stream definition already records that
 intent.</p>
+<p>For supported Events the complete selected route retains terrain
+context beyond Stream ownership. Before Reach division,
+<code>trim_flowline_support()</code> intersects raw and smoothed routes
+with the owned Stream polygon and requires one directed owned interval.
+Owned Reach kilometer measures therefore exclude the context tails. The
+complete <code>smoothed_stream_flowline</code> remains available for
+interpolation point sampling. Old/different Hydro support is rejected
+against the saved Event profile.</p>
 <div class="section level2">
 <h2 id="from-the-tab-to-reach-flowlines">From the tab to Reach Flowlines<a class="anchor" aria-label="anchor" href="#from-the-tab-to-reach-flowlines"></a>
 </h2>
@@ -308,6 +322,16 @@ function and test. If Reach division fails, inspect the retained
 <code>reach_mappings</code> and <code>derive_reach_flowlines()</code>.
 Flowline Points consumes the saved candidate, not transient session
 geometry.</p>
+<p>For supported products,
+<code>derive_reach_flowlines(ownership=...)</code> validates the full
+raw/smoothed pair before clipping each to ownership. Their resulting
+boundary crossings may differ; the delivered smoothed path stays an
+exact subset of its canonical context route. Reference preparation
+separately uses
+<code>trim_flowline_support(required_interval=...)</code> to select a
+unique context portion containing the complete owned Reach when its
+support polygon also intersects unrelated route portions. Ordinary owned
+Stream trimming remains strict.</p>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

@@ -9,6 +9,8 @@ local workflow and boundaries.
   project](https://fluvialgeomorph.github.io/fgstudio/articles/fgstudio.md):
 - [Working with a Study
   Area](https://fluvialgeomorph.github.io/fgstudio/articles/guide-study-workflow.md):
+- [Connected centerlines: method and
+  review](https://fluvialgeomorph.github.io/fgstudio/articles/guide-connected-centerlines.md):
 
 ### Developer guide — read in order
 

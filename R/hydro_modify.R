@@ -153,7 +153,8 @@ hydro_modify_server <- function(id,current,context,store,active=function() TRUE,
         drawing <- store$hydro_read(s$key,s$event,s$stream,NULL)
         if(!is.null(drawing)) {
           pinned <- store$find_dem(binding,stream_id=s$stream,scope="stream",edition_id=drawing$source)
-          if(identical(pinned$saved_dem$id,drawing$source)) dem <- pinned
+          if(identical(pinned$saved_dem$id,drawing$source) &&
+              identical(pinned$processing_support,dem$processing_support)) dem <- pinned
         }
         if(is.null(dem)) stop("Build this Stream's DEM in Survey Events first.")
         if(isTRUE(dem$use_saved_sources) && !identical(dem$source_selection,
@@ -275,6 +276,7 @@ hydro_modify_server <- function(id,current,context,store,active=function() TRUE,
       burn_threshold <<- threshold;burn_dir <<- store$hydro_prepare(rec)
       filename <- file.path(burn_dir,"hydro-dem.tif")
       display_cache <- file.path(dirname(s$path),"terrain-display")
+      if(!is.null(dem$processing_support)) attr(rec$lines,"processing_support") <- TRUE
       burn_job <<- if(passthrough)
         launch_passthrough(dem$result$path,filename,display_cache) else
         launch_burn(dem$result$path,rec$lines,filename,display_cache)
@@ -298,6 +300,8 @@ hydro_modify_server <- function(id,current,context,store,active=function() TRUE,
         stream_notice("Updating the candidate from the saved flow-routing results...")
       } else {
         reference <- store$stream_segments(s$key,s$stream,s$path)$lines
+        if(!is.null(rec$result$processing_support))
+          attr(reference,"processing_support") <- rec$result$processing_support$profile
         stream_job <<- launch_extract(file.path(rec$path,rec$result$file),reference,
           stream_dir,threshold,getOption("fgstudio.stream_memory_mb",3072))
         stream_notice("Locating the outlet and extracting the terrain-derived network in the background...")
@@ -380,6 +384,7 @@ hydro_modify_server <- function(id,current,context,store,active=function() TRUE,
             terrain_dem_sources(store,s$key,s$event,s$stream,s$path,s$group)))
             stop("Source selections changed; review the DEM in Survey Events.")
           result$source_execution <- latest$execution
+          result$processing_support <- latest$processing_support
           saved <- store$hydro_publish(burn_record,burn_dir,result)
           record(saved);network(NULL);burn_dir <<- NULL;burn_record <<- NULL
           burn_passthrough <<- FALSE;burn_continue_stream <<- FALSE;burn_threshold <<- NULL
@@ -427,7 +432,8 @@ hydro_modify_server <- function(id,current,context,store,active=function() TRUE,
 
 launch_hydro_burn <- function(source,lines,filename,display_cache) {
   callr::r_bg(function(source,lines,filename,display_cache) {
-    result <- fluvgeo::burn_hydro_cutlines(source,lines,filename)
+    result <- fluvgeo::burn_hydro_cutlines(source,lines,filename,
+      require_complete=isTRUE(attr(lines,"processing_support")))
     fluvgeo::prepare_hydro_dem_display_cache(filename,display_cache,
       result$output_sha256)
     result
@@ -456,7 +462,10 @@ launch_hydro_passthrough <- function(source,filename,display_cache) {
 launch_stream_extraction <- function(source,reference_lines,directory,threshold_ha,
                                      memory_budget_mb) {
   callr::r_bg(function(source,reference_lines,directory,threshold_ha,memory_budget_mb) {
-    outlet <- fluvgeo::locate_stream_outlet(source,reference_lines)
+    support <- attr(reference_lines,"processing_support")
+    radius <- if(is.null(support)) 200 else support$reference_context_m+support$source_margin_m+200
+    outlet <- fluvgeo::locate_stream_outlet(source,reference_lines,search_radius_m=radius,
+      navigation_distance_km=max(1,2*radius/1000))
     result <- fluvgeo::extract_synthetic_stream_network(source,outlet$cell,directory,
       threshold_ha=threshold_ha,memory_budget_mb=memory_budget_mb)
     list(result=result,outlet=outlet)

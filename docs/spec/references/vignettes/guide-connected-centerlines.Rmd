@@ -1,0 +1,89 @@
+---
+title: "Connected centerlines: method and review"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Connected centerlines: method and review}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+This is the reading entry point for the connected-reference increment. The same
+method explanation and schematic diagrams are available inside Cross Sections
+under **Centerline method and review guide**. Read the method, inspect individual
+connections, then interpret computational support. Engineering checks do not
+replace scientific acceptance.
+
+```{r method-guide, echo=FALSE, results='asis'}
+cat(readLines(system.file("guides", "connected-centerlines.html", package="fgstudio",
+                         mustWork=TRUE), warn=FALSE), sep="\n")
+```
+
+## Worked Spencer examples
+
+The figures below are retained observations from the frozen Spencer 2019-12
+candidate, not new analyses. They illustrate two separate questions.
+
+### An adjacent-Reach transition before and after
+
+Mainstem R2/R3 illustrates the full replacement interval. It can extend hundreds
+of metres through the shared processing polygon; this is not necessarily a small
+endpoint edit. Green/orange originals are replaced locally by one magenta
+transition, divided at one shared cut. The app offers both the full interval and
+a cut close-up so the scope of the adjustment can be assessed.
+
+![Mainstem R2/R3 before and after the saved Reach seam operation, at the same extent.](figures/connected-reach-before-after.png)
+
+### A tributary junction before and after
+
+East's orange downstream context follows the parent neighborhood before joining
+its upstream arm. After reconciliation the green parent remains continuous; the
+tributary owns only the arm upstream of the magenta junction near the top of the
+shared polygon. The long common downstream branch belongs to the parent once.
+This figure shows that particular junction operation, before final Reach cuts.
+
+![East tributary before and after the saved Stream junction operation, at the same extent.](figures/connected-tributary-before-after.png)
+
+### Flowline guide versus channel centerline
+
+East R1's black construction guide shortcuts an inside bend. Red shows the
+outside portion; the blue/teal outline is the channel polygon. The longest
+outside segment is about 9.90 m. The complete-channel-span rule permits a
+polygon-derived reference while retaining this guide discrepancy for inspection.
+This is not the equal-cost seam question.
+
+![East R1 guide excursion and continuous channel at the inside bend.](figures/connected-east-r1-guide.png)
+
+### Equal-cost seam alternatives
+
+The full west R2/R3 transition is at left; the differing cell-corner attachments
+are enlarged at right. The orange and purple alternatives have the same complete
+length to the numerical comparison tolerance. The zoom explains where they differ;
+length equality alone supplies no scientific reason to prefer one.
+
+![West R2/R3 equal-length transition alternatives on the native 1 m grid.](figures/connected-west-seam-alternatives.png)
+
+## Reading map and implementation boundaries
+
+| Question | Maintained source |
+|---|---|
+| What can the analyst do now? | [Analyst workflow](guide-study-workflow.html) and this guide |
+| Which worker prepares or reads each asset? | [Developer article 18](dev-18-cross-section-review.html#whole-study-support-and-topology-review) |
+| How do Flowline, polygon, centerline and XS layers differ? | [Storage crosswalk](storage-model.html) |
+| Where is original versus reconciled evidence stored? | Article 18's Data objects and storage table |
+
+Local Reach reference preparations retain `reference`, `raw_reference`, channel
+and guide evidence in `channel-references/<hash>/reference.gpkg`. The complete
+Study result is `channel-study-references/<hash>/result.rds`, with a checksummed
+manifest and JSON provenance. The per-connection viewer reads the original and
+reconciled `sf` objects already inside that report; it creates no new geometry
+edition or approval record. A GIS feature class for the governed connected
+`bankfull_centerline` remains an implementation target, distinct from those caches.
+
+The frozen candidate and the review tools establish no calibration or accepted
+frame. The implementation and review tools are accepted as a development
+increment; terminal qualification and scientific frame acceptance remain separate.
+Exact source code is in
+`fluvgeo::channel_reference_candidate()`, `reconcile_channel_references()`,
+`reconcile_channel_reach_sequence()`, `reconcile_channel_junction()` and
+`connect_channel_reference_network()`. App presentation is in
+`channel_reference_review.R`; it does not call those scientific operations.

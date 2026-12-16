@@ -131,6 +131,12 @@ strengths are prepared lazily and retained in a small per-Stream session cache.
 Hydro and Flowline saves advance explicit downstream revision signals so this
 reuse cannot conceal changed inputs.
 
+Cross Sections uses the same Stream-tab convention, with Reach selection inside
+the Stream. Its store retains at most four parsed draft records and map views per
+session. Every read still verifies current upstream and output SHA-256 hashes;
+reuse skips repeated geometry parsing and native validation only after exact-byte
+validation. New sessions reopen persisted drafts or generated previews from disk.
+
 The integrated DEM path requires aligned grids and NAVD88 metre sources with an
 international-foot target. Differing-grid and other vertical operations remain
 separate integration work. The mosaic design owns unresolved scientific choices,

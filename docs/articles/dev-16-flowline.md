@@ -10,6 +10,15 @@ and selects one raw Stream-level path without asking the analyst to
 choose network heads or segments. Stream definition already records that
 intent.
 
+For supported Events the complete selected route retains terrain context
+beyond Stream ownership. Before Reach division,
+`trim_flowline_support()` intersects raw and smoothed routes with the
+owned Stream polygon and requires one directed owned interval. Owned
+Reach kilometer measures therefore exclude the context tails. The
+complete `smoothed_stream_flowline` remains available for interpolation
+point sampling. Old/different Hydro support is rejected against the
+saved Event profile.
+
 ## From the tab to Reach Flowlines
 
 `flowline_review_server()` resolves the saved inputs through
@@ -160,3 +169,13 @@ corresponding [fluvgeo](https://github.com/FluvialGeomorph/fluvgeo)
 function and test. If Reach division fails, inspect the retained
 `reach_mappings` and `derive_reach_flowlines()`. Flowline Points
 consumes the saved candidate, not transient session geometry.
+
+For supported products, `derive_reach_flowlines(ownership=...)`
+validates the full raw/smoothed pair before clipping each to ownership.
+Their resulting boundary crossings may differ; the delivered smoothed
+path stays an exact subset of its canonical context route. Reference
+preparation separately uses
+`trim_flowline_support(required_interval=...)` to select a unique
+context portion containing the complete owned Reach when its support
+polygon also intersects unrelated route portions. Ordinary owned Stream
+trimming remains strict.

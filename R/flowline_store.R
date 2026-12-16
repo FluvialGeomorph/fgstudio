@@ -43,7 +43,7 @@ study_flowline_store <- function(context_path, hydro_read,
         sf::st_length(flowlines), "m"))
     if (!"from_measure" %in% names(flowlines))
       flowlines$from_measure <- c(0,
-        head(cumsum(flowlines$length_m / 1000), -1L))
+        utils::head(cumsum(flowlines$length_m / 1000), -1L))
     if (!"to_measure" %in% names(flowlines))
       flowlines$to_measure <- cumsum(flowlines$length_m / 1000)
     flowlines

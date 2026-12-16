@@ -1,5 +1,14 @@
 # Data objects and local storage
 
+The [connected-centerline review
+guide](https://fluvialgeomorph.github.io/fgstudio/articles/guide-connected-centerlines.md)
+explains the distinction between polygon-derived local layers, the saved
+Study review network and the future governed `bankfull_centerline`
+feature class. The app’s before/after viewer reads
+`reach_evidence$seams` and `topology$junctions` from
+`channel-study-references/<hash>/result.rds`; display clipping creates
+no edition, approval record or revised stationing.
+
 FluvialGeomorph is local-first: its feature classes and related tables
 are held in a local geodatabase, with analytical rasters stored as
 external GeoTIFFs. In the open-source workflow the vector/table
@@ -103,6 +112,17 @@ relevant boundary.
 
 ## Preparation assets and their relation to governed objects
 
+Cross Sections reuses exact generated previews and region artifacts in
+Study-local RDS caches through `cross_section_candidate_request/job()`
+and the existing layout worker. They retain computation across browser
+sessions without saving analyst edits or becoming a portable draft.
+Explicit matching draft GeoPackages take precedence.
+`channel_study_reference_request/job()` separately retains file-backed
+whole-route/terminal coverage rasters and checksummed support/topology
+evidence. The backend assembles Reach cuts and declared Stream junctions
+with new centerline measures; it does not create accepted FGDB frames or
+repurpose legacy offsets.
+
 Local preparation is durable when needed for reproducibility without
 becoming a new FGDB domain entity. Preserve the distinction in both code
 and documentation.
@@ -119,6 +139,28 @@ and documentation.
 | Synthetic stream candidate | Hydro-revision-local GeoTIFF routing evidence plus `stream-network.gpkg`, outlet record and provenance; layer `stream_network` retains nullable legacy `ReachName` plus additive routing attributes | `locate_stream_outlet()` and `extract_synthetic_stream_network()` produce; `study_stream_network_store()` publishes/reopens | Historical first-cut vector for analyst review; not accepted governed network content merely because processing succeeds |
 | Local Flowline candidate | Hydro/network-revision-local immutable directory with `flowlines.gpkg`, `result.rds` and `provenance.json`; GeoPackage layers retain raw/smoothed Stream paths, internal `reach_flowlines`, legacy-compatible `flowline`, selected network segments and shared boundaries | `select_stream_mainstem()` and `smooth_flowline()` prepare candidates; `derive_reach_flowlines()` divides the chosen path and supplies `ReachName`, kilometer `from_measure`/`to_measure`; `study_flowline_store()` fingerprints, publishes and reopens the local revision | Complete local preparation candidate for Flowline Points and backward-compatible vector output; not a governed FGDB Flowline or Dataset Edition until the separate delivery contract is implemented |
 | Local Flowline Points candidate | Study-scoped immutable `flowline-points/<revision>` directory with `flowline-points.gpkg`, `result.rds` and `provenance.json`; `flowline_points` retains exact legacy fields and Study-wide kilometer additions, while `stream_connections` records outlet/parent/confluence evidence | `study_area_flowline_points()` connects all exact saved Reach Flowlines using prior Stream corridors and samples each bound Hydro DEM; `check_flowline_points(..., "fgstudio_replacement")` enforces the portable profile; `study_flowline_points_store()` fingerprints, publishes and reopens the complete network candidate | Current/base-event Study Area profile for review and downstream open-source functions; not an accepted FGDB longitudinal reference frame or Dataset Edition |
+
+Ownership masks intersect their parent Study/Stream ownership domains.
+Events with saved processing-overlap settings additionally produce
+separate reference and source masks under `processing_support` /
+`PROCESSING_SUPPORT_MASKS_1` in the manifest, using external
+`support-NNNN.tif` Byte One/NoData GeoTIFFs.
+`event_processing_support()` buffers children and unions parent support
+without clipping to ownership. `terrain_dem_request()` selects the
+source mask; DEM, Hydro, network and point lineage retain its profile,
+revision, hashes and coverage. `flowline_support_points` in the points
+GeoPackage supplies complete Stream interpolation samples, separate from
+owned `flowline_points` kilometer measures. `detrend_supported()` reads
+those samples and a Reach reference mask, applies the full smoothing
+halo, then writes REM and neighborhood evidence. These preparations
+retain expanded `reference-rem.tif` separately from the owned-Reach
+`rem.tif` consumed by current local cross sections. Both participate in
+reuse. These bindings do not establish a qualified reference frame or
+complete the portable FGDB registry. See
+`FGDB/dev/schemas/reference-computational-support.md`. Audit
+GeoPackages/GeoTIFFs and topology witnesses written under an explicit
+developer output directory are qualification artifacts, not saved Study
+masks, governed references or deliveries.
 
 Study/Stream terrain may support several Reach Events. FGDB’s folder
 requirements allow explicitly associated shared project assets; they do
@@ -256,7 +298,7 @@ only temporary viewport rasters; opening a DEM does not require building
 a full cache. These caches accelerate inspection and are not analytical
 terrain editions or portable FGDB products.
 
-The accepted Cross Sections layout MVP reads the selected Survey Event’s
+The RAS-style Cross Sections workflow reads the selected Survey Event’s
 saved Reach Flowline, Flowline Points and Stream Hydro DEM. It derives
 precomputed analytical/display REM GeoTIFFs and transient
 channel/floodplain footprints. `cross_section_rem_artifact()` persists
@@ -269,28 +311,71 @@ visible opening indicator precedes cold input loading, and background
 layout reports inundation, centerline and deconfliction phases. Regional
 geometry caches remain session-owned. `cross_section_layout()` adds
 candidate polylines, three polygon regions, independent polygon
-centerlines and direction support. Method v10 / draft schema 9 retains
-perpendicular-first channel segments and ordered, fixed-target
-floodplain routing, with explicit bank indices, multiple-bend flags, leg
-status, rotation bounds/angles and separate short-tangent/raw-route
-flags. Channel-only contact windows use bounded joint angular
-deconfliction before banks freeze for overbank routing. Generated
-deconfliction status, actual rotation and separate search/review bounds
-in degree-valued columns retain policy and diagnostics in cross_section.
-Failed/exhausted windows remain flagged. Endpoint bank indices permit
-two-vertex channel-only and one-sided cross sections; absent/failed legs
-contribute no duplicate coordinates. section_parts describes constructed
-geometry independently of leg status and coverage warnings. The starting
-levels are 103/109 ft. Extra vertices are checked by default; when
-enabled, polygon routing may place several away from the centerline.
-Permanent Seq labels support troubleshooting. Sides with no mapped
-floodplain width are distinct from incomplete legs. Manual bend
-addition/removal preserves candidate identity and banks/endpoints.
-`cross_section_layout_review()` refreshes geometry diagnostics after
-vertex correction or deletion. Candidate keys are retained while mutable
-review `Seq` values are resequenced. `study_cross_section_store()`
-publishes explicit local drafts at Study scope in
-`cross-sections/<revision>/cross-sections.gpkg`, with standard
+centerlines and direction support. Method v12 / draft schema 10 samples
+centers along the single prepared channel centerline, while retaining
+Flowline for preparation and REM creation. Its `station_reference`
+LINESTRING and `reference_positions` POINT layer retain exact reference
+identity and generated anchor evidence. Type/family, Reach-local metre
+distance, anchor coordinates and position-review status are explicit
+metadata. These distances are not calibrated Study Area measures. The
+owning FGDB contract is
+`dev/schemas/cross-section-reference-binding.md`; normalized
+alignment/base/calibration/position relations remain a target, not
+implemented enterprise storage. Earlier v11/schema-9 drafts remain
+unchanged. Adjacent reference-connection previews are session-owned
+transient sf evidence, not GeoPackage `reference_seam` records or
+accepted frames.
+
+Whole-Study supported reference preparation can precede common Flowline
+Points. `channel_reference_source_request/job()` binds each Stream’s
+Hydro and full canonical Flowline bytes to an immutable
+`channel-source-points/<hash>` cache. Its `source-points.gpkg` contains
+interpolation-only support points and, when present, explicit nonfinite
+samples outside the finite REM dependency. RDS/JSON records hold hashes,
+sampling diagnostics and declared Stream parentage; these are local
+preparation assets, not owned point editions or governed FGDB
+identities. `channel_study_reference_job()` consumes this cache, records
+native retained-cell coverage and partitions final post-junction
+canonical lines into new physical Reach intervals. It preserves original
+construction measures and section stations. `channel_reference_record()`
+reads exact local reference/channel geometry and Reach-specific channel
+settings; saved adjacent RAS drafts or completed session layouts supply
+legacy inputs. Supported Events instead use
+`channel_reference_preparation_request/job()` with the exact expanded
+REM, context route and owned construction interval. Backend
+`channel_reference_candidate()` retains channel/fringe evidence in the
+separate Study-scoped `channel-references/<hash>/reference.gpkg` cache,
+with `result.rds`/`provenance.json`, input/output hashes and a PENDING
+write guard. It creates local preparation assets, not governed
+alignments. `channel_reference_connections_job()` calls
+`reconcile_channel_references()` in a background worker.
+Original/reconciled lines, shared overlap, transition and shared/source
+boundaries plus metric diagnostics are returned for map review. No saved
+Reach boundary, draft or section position is changed. In the supported
+profile, explicit owned construction endpoints trim processing context
+before reconciliation. Shared cuts partition the connected candidate
+without duplicate length. Computational support remains explicitly
+unqualified. The accepted routing retains perpendicular-first channel
+segments and ordered, fixed-target floodplain routing, with explicit
+bank indices, multiple-bend flags, leg status, rotation bounds/angles
+and separate short-tangent/raw-route flags. Channel-only contact windows
+use bounded joint angular deconfliction before banks freeze for overbank
+routing. Generated deconfliction status, actual rotation and separate
+search/review bounds in degree-valued columns retain policy and
+diagnostics in cross_section. Failed/exhausted windows remain flagged.
+Endpoint bank indices permit two-vertex channel-only and one-sided cross
+sections; absent/failed legs contribute no duplicate coordinates.
+section_parts describes constructed geometry independently of leg status
+and coverage warnings. The starting levels are 103/109 ft. Extra
+vertices are checked by default; when enabled, polygon routing may place
+several away from the centerline. Permanent Seq labels support
+troubleshooting. Sides with no mapped floodplain width are distinct from
+incomplete legs. Manual bend addition/removal preserves candidate
+identity and banks/endpoints. `cross_section_layout_review()` refreshes
+geometry diagnostics after vertex correction or deletion. Candidate keys
+are retained while mutable review `Seq` values are resequenced.
+`study_cross_section_store()` publishes explicit local drafts at Study
+scope in `cross-sections/<revision>/cross-sections.gpkg`, with standard
 `cross_section` feature table, explicit layout/REM metadata columns,
 `layout_metadata` table, outer/source footprints, three multipart
 hydraulic regions, component geometries, raw/smoothed centerlines,

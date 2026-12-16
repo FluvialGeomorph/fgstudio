@@ -1,8 +1,13 @@
 # Implement the two cross-section methods
 
-Status: implementation plan, 2026-11-19. The owner authorizes moving forward with
-the accepted two-method direction. The present deliverable is the decision,
-storage analysis and executable sequence below; code implementation is unfinished.
+Status: implementation underway, 2026-11-20. The owner authorizes moving forward
+with the accepted two-method direction. RAS-style v12/schema 10 implements the
+Reach-local centerline generation/save/reopen slice, with exact reference geometry,
+anchors and controlled metadata. The normalized FGDB contract is specified in
+[the reference binding](../../../FGDB/dev/schemas/cross-section-reference-binding.md).
+Connected-Study centerline stationing, comparison calibration, the simple producer
+replacement and enterprise implementation remain unfinished. Do not infer
+completion of those from local draft tests.
 Start sessions at [project-plan.md](project-plan.md). The governing decision is
 [FGDB ADR-0027](../../../FGDB/dev/decisions/adr-0027-two-cross-section-methods-and-reference-families.md).
 The [reference analysis](xs-268-reference-analysis.md) retains scientific rationale
@@ -177,6 +182,12 @@ authorized and qualified; check source attribution before redistributing code.
 - Extend/reuse calibration primitives only after confirming their existing API
   and unit contracts. Preserve explicit base-event choice, controls, uncalibrated
   measures, adjustments, QA and exact geometry edition bindings.
+- Owner/team clarification (2026-11-20): default the base to the most recent
+  Survey Event, using occurrence date and exact resolved geometry editions.
+  The purpose is to explain how prior conditions led to the most recent
+  condition. Resolve ties/insufficient date precision explicitly and expose
+  missing newest-event preparation; do not silently substitute an older event.
+  Newer events never mutate accepted historical frames or silently rerun them.
 - Use eligible real multi-event data; do not invent comparison events in the
   single-event Spencer study. Exercise lateral migration, changed lengths,
   cutoffs, ambiguous intersections and confluence shifts.
@@ -217,33 +228,181 @@ scope instead of declaring universal compatibility.
 
 ## Immediate next implementation action
 
-Complete phase 1's minimum contract and carry it into phase 2's first usable
-centerline-referenced save/reopen increment. Begin at `cross_section_layout.R`,
-`cross_section_regions.R`, `cross_section_preparation.R`, `cross_section_store.R`
-and their tests, with FGDB's reference and feature contracts alongside them.
+The implemented increment is accepted and parked as of 2026-12-16. The current
+action is checkpoint/commit cleanup followed by the owner's separate fluvgeo
+bugfix. Do not start another connected-reference investigation automatically.
+The [checkpoint](../checkpoints/current/resume-connected-reference.md) preserves
+the frozen result and the remaining limits for an explicit future resumption.
+
+### Delivered support chain and remaining limits
+
+The support qualification is complete as an investigation of Spencer 2019-12
+boundary neighborhoods, not as acceptance of the current whole-Study producer.
+Measured evidence is in the
+[performance record](../performance/cross-sections.md#rem-support-and-tributary-qualification).
+The owner approved overlapping computational support by default at Reach,
+Stream and Study Area boundaries and authorized revisiting upstream masks and
+acquisition. Apply the [FGDB support contract](../../../FGDB/dev/schemas/reference-computational-support.md).
+
+The local support asset chain preserves ownership masks and adds separately
+identified reference/source support. Event settings, source-file query evidence,
+terrain recipes/coverage, Hydro/network lineage, full-route context points and
+halo-aware REM preparation carry those associations. Flowline support geometry
+is trimmed to ownership before Reach division and owned measures. Existing Events
+retain their earlier mode until explicitly revised. New Event controls propose
+400 m reference context plus 200 m source margin; they do not declare universal
+sufficiency. A newly supported Event rejects older/different Hydro support.
+
+The supported-preview integration prepares fixed-context references from expanded
+REMs independently of XS generation, retains complete owned-core/fringe evidence,
+and checksum-reopens separate reference GeoPackages. Explicit owned construction
+intervals trim processing context before the shared ownership cut. The app worker
+and cache path have bounded mainstem evidence in the performance record; this is
+not whole-Study frame acceptance or a change to saved section positions.
+
+Whole-route/terminal coverage inspection and the declared Study topology candidate
+path are implemented: exact Reach-sequence cuts, native parent/tributary junctions,
+removed parent tails and new centerline measures. The real Spencer inspection
+finds missing valid terrain in the requested expanded domains/terminal windows.
+A separate native Study copy has a matching expanded source/Hydro/network/
+Flowline chain for all three Streams; original Event and draft bytes are retained.
+Independent interpolation sources remove common Flowline stationing as a
+prerequisite for this reference operation. Coverage is evidence, not an automatic
+rejection of otherwise usable owned cores. The real all-Reach pass exposes an
+component-selection issue: complete point-for-point containment of a smoothed
+Flowline rejects small raster-boundary excursions and an east R1 inside-bend
+shortcut despite a connected channel. On 2026-12-14 the owner authorized a
+review candidate using complete channel span, with examples for human review.
+The feature contract requires unique endpoint-component membership and a complete
+unfragmented reference spanning the owned interval, retaining guide excursions.
+The real expanded Spencer candidate now verifies whole-route retained-cell
+availability, exact connected junctions and final nonduplicated Reach/Stream
+ownership. All eleven retained reference inspections have terrain, REM and full
+focal support. Three terminal ends remain short of the proposed route context.
+The owner accepted the implemented increment and its illustrated guide and
+before/after viewer on 2026-12-16. The viewer covers the frozen eight Reach seams
+and two tributary junctions. Connected-reference development is parked for a
+fluvgeo bugfix; the [checkpoint](../checkpoints/current/resume-connected-reference.md)
+is the resumption entry point when explicitly requested. Terminal trend behavior,
+reference postprocessing and scientific frame acceptance remain future work.
+The owner authorized keeping both equal-cost west R2/R3 seam alternatives with
+a flagged reproducible displayed candidate. Bind that explicit review policy to
+the result; do not silently promote the displayed alternative into acceptance.
+Qualify reference-specific postprocessing before frame publication. An enlarged final
+polygon cannot restore data clipped earlier. Do not impose a single Study-wide
+bankfull level, blindly pool nearby Streams, silently choose a Hydro source
+priority, or treat 400/600 m diagnostic envelopes as a universal minimum.
+Source reconciliation is not a prerequisite inferred from diagnostic differences.
+Raise a scientific input decision only when a concrete selected operation needs
+it and its accepted input contracts cannot resolve the case.
+
+Reference selection must distinguish a unique delivered-core component from
+extra processing-fringe components. Shared junctions must include all incident
+branches and controls beyond overlapping parent tails. Trim tributary ownership
+at the resolved channel junction, preserve exact incident endpoints and calculate
+new centerline measures. Keep Reach cuts and Stream confluences distinct.
+The experiment confirms approximately 172/239 m parent tails and stable raw
+junctions at 400/800 m context, rather than validating old Flowline mouth offsets.
+
+The connected-reference increment must also qualify reference postprocessing: an unchanged raw route
+can acquire 0.65 m positional and 1.83 m/100 m length differences from independent
+whole-line cartographic simplification. Use a consistent canonical derivation
+context or a separately qualified reference method. The local-Chaikin experiment
+is a diagnostic candidate, not an adopted change. Keep accepted XS geometry,
+routing and pruning unchanged; do not restart its optimization. Integrate the new
+source/support lineage, owned-core contract, validators, persistence and UI before
+claiming an accepted Study Area frame. Supported Event previews use the new assets;
+legacy Events retain their explicitly qualified local-corridor candidates. Both
+remain review candidates until their full frame requirements are met.
+
+The owner approved the combined workflow on 2026-11-20: derive locally using
+each Reach's own channel/floodplain REM levels, reconcile shared boundaries,
+and maintain a connected reference. Continuous reference geometry does not
+require uniform Study Area REM levels. A Reach level change invalidates that
+Reach's extraction and incident seams; changed lengths can propagate through
+accumulated measures/calibration. Accepted historical editions remain immutable.
+Floodplain-only edits do not redefine the channel stationing reference.
+
+The app retains unsaved level choices per Reach within the current Event session;
+unvisited Reaches start at 103/109 ft rather than inheriting the previous Reach's
+sliders. Explicit drafts retain durable choices. Reviewing adjacent Reaches
+automatically previews shared reference connections in a background worker.
+Available adjacent saved RAS drafts can supply their exact reference evidence.
+Seam candidates are transient and do not change XS stations or publish a frame.
+
+`fluvgeo::reconcile_channel_references()` implements candidate method
+`shared-channel-skeleton-v2`: intersect adjacent prepared channel footprints,
+require one continuous overlap at both reference ends, derive a native Voronoi
+transition within that shared evidence, and replace the overlapping tails.
+Already continuous shared linework is retained rather than reconstructed.
+Project the saved Reach boundary uniquely onto the transition and divide it
+at one shared cut. The source boundary/Reach definitions remain unchanged.
+This conservative intersection avoids imposing either Reach's threshold on its
+neighbor; it can reject a connection that a separately reviewed method could
+resolve. The shared polygon is geometric evidence, not proof of adequate REM
+computational support. Current candidates explicitly retain `UNQUALIFIED` support.
+They must not become accepted stationing automatically.
+
+Native facilities considered are GEOS overlay and centerline Voronoi/shortest-path
+routing. Direct endpoint snapping lacks channel evidence and does not remove
+duplicate overlap length. Ordinary polygon overlap leaves the observed 1.83 m
+R1/R2 line gap. Native Voronoi output also contains exterior tips, so the candidate
+operation clips the skeleton before attaching anchors. It rejects noncontained
+attachments, missing/fragmented overlap, multiple line entries, ambiguous boundary
+projection and nonsimple results. A 1 micrometre containment tolerance handles
+floating-point boundary arithmetic; it is not a physical gap allowance.
+Independent qualification checks unchanged exterior endpoints, containment,
+exact shared endpoints, length accounting and no duplicate owned length.
+
+Initial support and boundary/junction qualification now has measured evidence.
+Resolve the producer gaps above before assigning Study Area measures; do not
+advertise the seam preview as that completed frame.
+
+The owner reaffirmed channel-scale Study Area referencing on 2026-11-20 after
+considering its REM/channel-extraction dependencies. Expected reduced sensitivity
+to low-flow-path churn and small bankfull-level choices is the rationale to test;
+it is not an established measurement. Keep that direction and qualify its
+implementation. Current local drafts record `ASSUMED_REM_THRESHOLD` evidence;
+existing Flowline common stationing remains unchanged until a new frame is accepted.
+
+Use longitudinally overlapping Reach extraction/support windows, inspecting
+existing terrain/trend coverage before assuming ordinary buffer overlap suffices.
+Existing `detrend()` simplifies the Flowline, uses flat buffer caps and adds
+10 native coordinate units of padding. This is not qualified longitudinal
+reference overlap. Derive required support from the actual IDW search radius,
+focal neighborhood, DEM grid and source-point coverage, and distinguish extraction
+support from the Reach's delivered/owned extent. Reuse compatible native GIS
+operations and existing ordered line/Reach division contracts; do not invent
+an unreviewed seam algorithm or change saved Reach boundaries.
+Derive centerlines with common overlap evidence, reconcile a single shared
+boundary position, and trim overlap portions to avoid counting their lengths
+twice. Record source polygons/REMs, selected levels, overlap extent, original
+and reconciled geometry, gap/displacement and review status. Do not bridge
+missing data or ambiguous branches by arbitrary endpoint snapping. Qualify
+tributary-parent joins separately and recompute their measures on the centerline
+network. Reference geometry/seams must be independent of XS spacing and ordering.
+Qualify straight and bend boundaries, different neighboring level choices,
+tributary joins and missing overlap. A shared geometry-only endpoint does not
+prove that both source windows had sufficient terrain/trend support.
+Overlap is extraction support; delivered Reach reference intervals partition the
+connected path without duplicate length/ownership. Cross-Reach cross-section
+deconfliction retains its separate scope.
+Archived Reach terrain may lack overlap support; expose that limitation instead
+of fabricating geometry. Freeze exact source/reference editions after review.
+
+Extend the implemented Reach-local slice into a connected-Study centerline frame:
+define and qualify centerline transitions at Reach boundaries and tributaries,
+then propagate centerline-derived mouth offsets using explicit base realizations.
+Do not copy Flowline offsets into centerline stationing. Preserve the exact
+local reference editions and v11 drafts. Integrate frame evidence into the worker,
+draft tables, stale-input keys and UI together. Later calibration defaults its
+base to the most recent Survey Event under the owner's 2026-11-20 policy, storing
+resolved IDs and editions in each new frame. The current Spencer local candidates
+alone do not constitute an accepted governed base/comparison calibration.
+
+Use `cross_section_layout.R`, `cross_section_regions.R`,
+`cross_section_preparation.R`, `cross_section_store.R` and their tests alongside
+FGDB's reference and feature contracts.
 Phase 3 can follow the shared contract independently of multi-event qualification;
 phases 4–5 complete the wider scientific and delivery scope. The full initiative
 is not complete when only a type field or a single-event geometry test passes.
-
-## Western-junction Hydro source qualification
-
-Status: dedicated drift-review experiment closed by the owner, 2026-12-11.
-The read-only qualification produced a compact comparison of Spencer 2019-12's
-western tributary/mainstem Hydro inputs; no production code or data was changed.
-The source-authority decision remains a separate FG Studio question, not an
-accepted precedence rule or a required continuation of this experiment.
-
-The [performance record](../performance/cross-sections.md#western-junction-hydro-conditioning)
-preserves the measurements and limits: original terrain agrees in 76,948 shared
-valid cells; 68 Hydro cells differ by at most 15.523254 ft due to the two saved
-cutline-7 variants. Saved point elevations match their own Stream's Hydro.
-Alternative-source sampling would change 88 west-tributary point records in the
-comparison window. No REM, XS, frame, or production source was recomputed.
-
-Detailed local evidence and inspected maps remain in ignored
-`dev/check-output/western-hydro-20261211/`; a recovery copy is retained outside the
-repository in workspace review storage. No additional report or follow-on pilot
-is planned. This known scientific question did not demonstrate that new guidance
-improves native specification-drift review. Drift prevention remains an ordinary
-development obligation. Resume scientific investigation only for an explicit
-project need and scope; any production source decision requires expert review.

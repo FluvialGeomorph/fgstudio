@@ -14,6 +14,29 @@ For domain object ownership and physical data representation, start with
 vignettes/storage-model.Rmd and dev/architecture/storage.md; each workflow
 article pairs function flow with Data objects and storage.
 
+Cross Sections reuse across browser sessions: `cross_section_candidate_cache.R`
+and `cross_section_preparation.R`; tests `test-cross-section-candidate-cache.R`.
+Explicit drafts take precedence over generated previews. Per-connection
+before/after review: `channel_reference_review.R` reads saved seam
+and junction evidence only; tests are `test-channel-reference-review.R`. Analyst
+entry: `vignettes/guide-connected-centerlines.Rmd`; its shared illustrated method
+source is `inst/guides/connected-centerlines.html`, also embedded in the app.
+Whole-Study support and
+topology review: `channel_study_reference.R`, its Study reference support controls
+in `cross_section_review.R`, and `test-channel-study-reference.R`. Backend owners
+are `channel_reference_support`, `reconcile_channel_reach_sequence`,
+`reconcile_channel_junction` and `connect_channel_reference_network`; tests are
+`test-channel-reference-support.R` and `test-channel-reference-network.R`.
+Reference-only sources before common Flowline stationing are owned by
+`channel_reference_sources.R` and `test-channel-reference-sources.R`, using
+backend `stream_flowline_parentage` and `flowline_support_points`. Retained-cell
+qualification and final physical Reach cuts use `channel_reference_core_support`
+and `channel_reference_reach_ownership` and their same-named backend tests.
+Article 18 and the storage crosswalk describe the independent preparation caches.
+`survey_event_processing_context()` in `survey_event_settings.R` is the shared
+Event context constructor for the app and native precomputation. Use it instead
+of assembling an abbreviated context that changes complete request identities.
+
 Start with the matching row and the named source/test. Read its article when
 intent, callbacks or persistence need explanation; it is not a mandatory full
 read for every lookup. Do not load every feature history or the entire generated
@@ -26,8 +49,43 @@ shape/optimization work is parked. Method v11 implements joint bend planning in
 cross_section_bend.R. The performance audit owns qualification and limits; the
 project plan's XS 268 decision records the accepted RAS-style/centerline direction
 for new work/rework and simple/Flowline for legacy compatibility. Centerline
-stationing and FGDB metadata integration remain unfinished; v11 drafts retain
-their actual Flowline stationing.
+sampling is implemented in method v12 for Reach-local RAS drafts, with exact
+station_reference and reference_positions layers and check_cross_section_reference.
+Reach-specific level state and automatic adjacent connection previews live in
+cross_section_review.R and channel_reference_connections.R; the background seam
+worker calls fluvgeo::reconcile_channel_references. It returns transient shared
+overlap/transition/cut and original/reconciled references with unqualified support,
+not saved station changes or an accepted frame. Tests are
+test-channel-reference-connections.R and backend test-reconcile-channel-references.R.
+For supported Events, channel_reference_preparation_request/job in
+channel_reference_connections.R reads the expanded reference-rem.tif and fixed
+Event support. Backend channel_reference_candidate selects a complete owned-core
+component, retains fringe evidence and uses the existing reference recipe.
+Prepared references checksum-reopen from channel-references/<hash>/reference.gpkg at Study scope, beside
+the REM preparation; PENDING writes are excluded. The supported reconciliation
+profile projects explicit owned construction endpoints and removes context before
+the shared cut. Tests are test-channel-reference-preparation.R and backend
+test-channel-reference-candidate.R. It does not change XS anchors or accept frames.
+Finite support and connected-reference qualification starts at
+dev/scripts/audit-reference-support.R and dev/performance/cross-sections.md.
+It reads exact saved Hydro/Flowline/point inputs, writes an explicit audit
+directory and never changes Study data. New mask/source-context implementation
+follows FGDB/dev/schemas/reference-computational-support.md. Trace the implemented
+Event profile at survey_event_settings.R; masks at backend processing_support.R /
+event_masks.R; source/terrain at stream_dem_files.R / terrain_dem_request.R;
+Hydro/network lineage at hydro_modify.R / stream_network_store.R; owned trimming
+and context points at flowline_review.R / flowline_points_store.R; REM at
+cross_section_preparation.R and backend detrend_supported.R. Tests include
+test-processing-support.R and backend test_processing_support.R. Seam previews
+remain candidates, not accepted connected frames.
+Connected-Study stationing/calibration and normalized FGDB storage remain
+unfinished; v11 drafts retain their actual Flowline stationing.
+The owner reaffirmed channel-scale whole-Study referencing on 2026-11-20 after
+considering the REM/bankfull dependency. Qualify level sensitivity and reconcile
+overlapping Reach centerlines, shared boundaries and tributaries in the common
+frame. Saved local RAS drafts explicitly carry
+ASSUMED_REM_THRESHOLD evidence; do not infer verified bankfull extent from the
+reference-family code or silently replace the existing Flowline common coordinate.
 The next functional increment follows `dev/goals/cross-section-implementation-plan.md`
 and FGDB ADR-0027: minimum reference/type contract, centerline-referenced RAS
 save/reopen, simple legacy producer replacement, then wider calibration/delivery

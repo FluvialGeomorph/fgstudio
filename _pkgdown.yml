@@ -17,8 +17,12 @@ navbar:
       text: Project overview
       href: articles/fgstudio.html
     analyst:
-      text: Analyst guide
-      href: articles/guide-study-workflow.html
+      text: Analyst guides
+      menu:
+        - text: Working with a Study Area
+          href: articles/guide-study-workflow.html
+        - text: Connected centerlines - method and review
+          href: articles/guide-connected-centerlines.html
 reference:
   - title: Local application entry points
     desc: Internal modules and callback paths are explained in the developer articles.
@@ -31,6 +35,7 @@ articles:
     contents:
       - fgstudio
       - guide-study-workflow
+      - guide-connected-centerlines
   - title: Developer guide — read in order
     desc: Begin with context routing and follow the app workflow through cross-section layout, automatic deconfliction and local drafts.
     navbar: Developer guide

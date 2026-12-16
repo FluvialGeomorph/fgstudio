@@ -12,6 +12,16 @@ drawing, background hydro modification and review of the saved result
 against the original DEM. From a saved Hydro DEM it also extracts,
 displays and reopens a terrain-derived candidate stream network.
 
+For Events with processing overlap, the source DEM includes separate
+source context. Hydro results retain that mask/profile/coverage lineage.
+A saved drawing can pin its old source only when it has matching
+processing support; clipped historical terrain cannot replace the newly
+supported edition. Burns require complete terrain along every cutline
+and its touched cells, because a truncated cutline can change its
+minimum. Source-context conflicts between Streams are not silently
+merged or resolved by priority. Routing searches the expanded cap
+neighborhood and extends its downstream reference query accordingly.
+
 `survey_event_settings_server()` exposes its saved Event context to
 `hydro_modify_server()` through `mod_study_server()`. Each Stream tab
 resolves its eligible edition with `dem_request()` and `find_dem()`.

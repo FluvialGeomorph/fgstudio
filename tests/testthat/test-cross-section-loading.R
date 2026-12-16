@@ -47,6 +47,9 @@ test_that("Reach selection survives input reopening and changes Stream safely", 
   shiny::testServer(cross_section_review_server,args=list(context=function()NULL,store=list(),events=NULL,
     active=function()FALSE,revision=function()0L),{
     session$flushReact();review(value);session$setInputs(stream="a",reach="a2")
+    expect_match(output$streams$html,'nav nav-tabs shiny-tab-input')
+    expect_match(output$streams$html,'data-value="a"')
+    expect_false(grepl('nav-tabs',output$selection$html,fixed=TRUE))
     expect_match(output$selection$html,'value="a2" selected')
     changed <- value;changed$revision <- 2L;review(changed);session$flushReact()
     expect_match(output$selection$html,'value="a2" selected')

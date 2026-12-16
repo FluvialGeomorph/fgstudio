@@ -1,9 +1,9 @@
 # Keep provider attribution and overzoom the last available tiles for DEM inspection.
 # OpenTopoMap is the project-wide default. Collection footprints deliberately
 # use Street map so their colored outlines remain distinct from the basemap.
-fg_leaflet <- function(max_zoom=23) {
+fg_leaflet <- function(max_zoom=23,prefer_canvas=TRUE) {
   leaflet::leaflet(options=leaflet::leafletOptions(maxZoom=max_zoom,
-    preferCanvas=TRUE))
+    preferCanvas=prefer_canvas))
 }
 
 add_opentopomap <- function(map,pane="tilePane",default="OpenTopoMap") {

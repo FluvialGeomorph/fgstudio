@@ -5,12 +5,14 @@ terrain_dem_trial_recipe <- function(trial) {
     unique(trial$source_selection$selection_path))
   info <- file.info(paths)
   if (anyNA(info$size)) stop("A saved trial input is unavailable.")
-  list(version = 3L, backend = as.character(utils::packageVersion("fluvgeo")),
+  result <- list(version = 3L, backend = as.character(utils::packageVersion("fluvgeo")),
     paths = paths, size = info$size, modified = as.numeric(info$mtime),
     overlap = trial$unmasked_result$overlap, source_extent = trial$source_extent,
     source_selection = trial$source_selection, scope = trial$scope, reach_id = trial$reach$reach_id,
     stream_id = trial$stream_id,
     units = "international_foot", resampling = "bilinear", grid_handling = "ordered_source_grid_runs")
+  if(!is.null(trial$processing_support)) result$processing_support <- trial$processing_support
+  result
 }
 
 # Editions from the completed aligned workflow remain valid for identical saved
@@ -62,6 +64,13 @@ launch_terrain_dem_trial <- function(trial, directory, cached = NULL) {
       trial$mask_file, file.path(directory, "masked.tif"))
     trial$result <- fluvgeo::terrain_to_international_feet(trial$masked_result$path,
       file.path(directory, "dem-international-feet.tif"))
+    if(!is.null(trial$processing_support)) {
+      domain <- terra::rast(trial$processing_support$source_mask)
+      requested <- terra::global(domain,"sum",na.rm=TRUE)[1,1]
+      available <- terra::global(!is.na(terra::rast(trial$result$path)),"sum",na.rm=TRUE)[1,1]
+      trial$processing_support$coverage <- list(requested_cells=requested,available_cells=available,
+        missing_cells=requested-available,status=if(available==requested) "COMPLETE_SOURCE_CELLS" else "INCOMPLETE_SOURCE_CELLS")
+    }
     if (isTRUE(trial$scope %in% c("reach","stream")) &&
         !terra::compareGeom(terra::rast(trial$result$path),terra::rast(trial$mask_file),
           crs=FALSE,stopOnError=FALSE))
@@ -178,7 +187,12 @@ terrain_dem_trial_job <- function(input, output, session, initial, context, curr
       if (durable) {
         completed <- store$publish_dem(binding,recipe,directory,completed)
         directory <<- NULL; job <<- NULL; busy(FALSE); value(completed)
-        notice("Development DEM saved with this Survey Event. Ready to review.")
+        coverage <- completed$processing_support$coverage
+        notice(if(is.null(coverage)) "Development DEM saved with this Survey Event. Ready to review." else
+          paste0("DEM saved with processing context. ",format(coverage$available_cells,big.mark=",")," / ",
+            format(coverage$requested_cells,big.mark=",")," requested source cells have terrain. ",
+            if(coverage$missing_cells>0) "Coverage is incomplete; review source DEM choices in Collections." else
+              "Complete source cells do not establish reference qualification."))
         return()
       }
       temporary <- tempfile("result-", tmpdir = cache)

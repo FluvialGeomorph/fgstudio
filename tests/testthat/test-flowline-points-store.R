@@ -45,6 +45,24 @@ test_that("Flowline Points candidates are immutable and bound to saved Flowlines
     nrow(generated$points))
   expect_null(adapter$flowline_points_read(context,bundle,2))
 
+  record$result$processing_support <- list(profile=list(reference_context_m=400,source_margin_m=200))
+  flowline$stream_flowline <- lines
+  # Keep the context route 0..10; only 2..8 belongs to the owned interval.
+  owned <- lines
+  sf::st_geometry(owned) <- sf::st_sfc(sf::st_linestring(matrix(c(2,0,8,0),ncol=2,byrow=TRUE)),crs=26915)
+  owned$to_measure <- .006
+  bundle$stream$record <- record;bundle$stream$flowline <- flowline
+  generated <- fluvgeo::study_area_flowline_points(list(stream=owned),list(stream=dem),context$streams)
+  areas<-context$streams;areas$role<-"reference";areas$level<-"Stream";areas$id<-"stream"
+  supported <- with_mocked_bindings(
+    adapter$flowline_points_publish(context,bundle,1,generated$points,generated$connections),
+    event_processing_support=function(...)list(areas=areas),.package="fluvgeo")
+  expect_true(all(supported$support_points$support_role=="INTERPOLATION_ONLY"))
+  expect_gt(nrow(supported$support_points),nrow(supported$points))
+  expect_equal(max(supported$points$POINT_M),.006)
+  expect_equal(max(supported$support_points$POINT_M),.01)
+  expect_equal(nrow(adapter$flowline_points_read(context,bundle)$support_points),nrow(supported$support_points))
+
   writeLines("changed",study)
   expect_null(adapter$flowline_points_read(context,bundle))
   expect_true(dir.exists(saved$path))

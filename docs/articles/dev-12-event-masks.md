@@ -19,6 +19,24 @@ Outputs are compressed, file-backed Byte GeoTIFFs with BigTIFF support.
 A mask defines spatial membership; source DEM NoData remains NoData when
 the mask is applied.
 
+## Separate processing overlap
+
+Survey Events \> Review / edit Survey Event \> Processing overlap saves
+reference context beyond ownership and an additional source margin, in
+metres. New Events start with overlap enabled and proposed 400/200 m
+values; existing Events keep their previous mode until explicitly
+revised. These proposals need local coverage and geometry qualification.
+Ownership polygons and previous editions remain intact.
+
+`event_processing_support()` buffers Reaches first, then unions parent
+support. Separate reference/source products use the same grid but extend
+past ownership, including Study boundaries. `write_event_masks()` adds a
+`PROCESSING_SUPPORT_MASKS_1` record and `support-NNNN.tif` products to
+the existing manifest. Profile, support geometry and membership
+participate in reuse identity. `read_event_masks()` verifies both
+families; legacy manifests remain readable. The local/FGDB boundary is
+in `FGDB/dev/schemas/reference-computational-support.md`.
+
 Grid coordinates belong to the saved real-world CRS. The implementation
 uses a shared numeric anchor; confirmation of its initial-placement
 convention remains an open design decision in
@@ -73,6 +91,7 @@ for the FGDB ownership and physical representation crosswalk.
 |----|----|----|
 | `write_event_masks()` | Reads Study/Stream/Reach polygons and Event grid settings | GeoPackage hierarchy geometry, reference and settings tables |
 | Mask publication / `read_event_masks()` | Creates/reads processing-domain rasters and their input associations | External Byte GeoTIFFs and mask manifest |
+| `event_processing_support()` / `write_event_masks()` | Reads Event overlap settings; creates reference/source domains separately from ownership | Additive settings fields; manifest `processing_support`; external `support-NNNN.tif` |
 | `mask_terrain_mosaic()` | Uses the domain to constrain terrain cells | Reads mask and elevation GeoTIFFs; produces masked elevation GeoTIFF |
 
 Masks represent analysis membership, not a governed FGDB terrain

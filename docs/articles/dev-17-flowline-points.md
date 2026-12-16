@@ -131,6 +131,26 @@ revision, Reach mapping, and station spacing. It writes a Study-scoped
 - `result.rds`, the internal completion/reopen index; and
 - `provenance.json`, the human-readable input and result record.
 
+Supported Events additionally save `flowline_support_points`, sampled
+from the complete retained Stream route before ownership trimming. These
+points keep `POINT_X`, `POINT_Y`, kilometre `POINT_M` and foot `Z`, with
+`stream_id` and `support_role=INTERPOLATION_ONLY`. Their context-origin
+measures are not Study mouth positions. Owned `flowline_points` and its
+established fields/units remain separate. The point input record retains
+each Stream’s support/mask/Hydro lineage. `flowline_support_points()`
+retains all finite context samples. Non-finite samples outside the
+conservative executed REM dependency are stored separately as
+`flowline_support_exclusions`; missing relevant samples still fail.
+Their original context positions and missing elevations remain evidence.
+Owned points retain their strict finite-elevation contract. The
+support-point method participates in the input fingerprint. REM
+preparation uses only the relevant complete Stream support pool, rather
+than clipping interpolation inputs to a Reach or pooling unrelated
+nearby Streams. `detrend_supported()` reads the Reach reference mask,
+computes the full focal halo, then trims; its preparation record saves
+output and neighborhood counts. The legacy Event path continues to call
+`detrend()` with its established inputs.
+
 Study-scoped placement is intentional. The Hydro, Stream Network, and
 Flowline stores already create a deep immutable lineage, and nesting
 another revision there exceeds the 260-character path limit encountered

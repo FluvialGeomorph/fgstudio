@@ -30,7 +30,13 @@
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto">
 <li class="nav-item"><a class="nav-link" href="../articles/fgstudio.html">Project overview</a></li>
-<li class="nav-item"><a class="nav-link" href="../articles/guide-study-workflow.html">Analyst guide</a></li>
+<li class="nav-item dropdown">
+  <button class="nav-link dropdown-toggle" type="button" id="dropdown-analyst-guides" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Analyst guides</button>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-analyst-guides">
+<li><a class="dropdown-item" href="../articles/guide-study-workflow.html">Working with a Study Area</a></li>
+    <li><a class="dropdown-item" href="../articles/guide-connected-centerlines.html">Connected centerlines - method and review</a></li>
+  </ul>
+</li>
 <li class="active nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
@@ -106,8 +112,34 @@ eligible. On 2026-11-19 the owner accepts method v11 as an “80%
 solution,” sufficiently performant and good for now. The geometric
 development increment is closed; residual shape optimization is parked.
 It retains the accepted method-v10 channel-pruning recipe and defaults.
-The project plan owns the next planning gate: the XS 268 question about
-the basis for Study Area linear referencing.</p>
+ADR-0027 selects RAS-style centerline referencing for new work/rework
+and simple Flowline referencing for legacy use. Method v12 adds the
+first Reach-local RAS implementation without changing those geometric
+objectives. Connected Study Area stationing and comparison-event
+calibration remain unfinished and are not implied by local draft
+acceptance.</p>
+<p>The layout worker explicitly requests
+<code>station_reference="channel_centerline"</code>. Preparation still
+uses Flowline. Once prepared regions are validated, layout selects the
+single channel centerline and samples physical metres beginning at
+half-spacing. Missing, ambiguous or partial-skeleton reference routes
+fail rather than falling back to Flowline. Existing backend callers
+retain the default v11 Flowline sampling.
+<code>check_cross_section_reference()</code> validates the new identity,
+family, anchor coordinates and metre distances independently of line
+geometry checks. Editing preserves generated station anchors; detached
+channel segments receive <code>REVIEW_REQUIRED</code> rather than silent
+repositioning.</p>
+<p>Schema-10 draft publication adds the exact
+<code>station_reference</code> LINESTRING and
+<code>reference_positions</code> POINT layer, typed feature metadata and
+layout-table reference context. Full GeoPackage hashes and method/input
+fingerprints protect reopening. Local content-qualified IDs are not FGDB
+identity or calibration. See
+<code>FGDB/dev/schemas/cross-section-reference-binding.md</code> for the
+implemented subset and normalized target. The gold Station reference and
+Reference stations map layers show which geometry/distance generated
+each section.</p>
 <ol style="list-style-type: decimal">
 <li>
 <code>mod_study_server()</code> mounts
@@ -162,27 +194,29 @@ span fraction, with no fragment joining. Douglas-Peucker/Chaikin
 proposals are retained only when simple and contained in their own
 component. Failures and rejected smoothing are explicit.</li>
 <li>
-<code>cross_section_layout()</code> samples the saved measured
-Flowline, uses local tangents from the three polygon centerlines and
-constructs channel, LOB and ROB XS segments. An overbank uses the
-component touching its bank. A bank already on the outer boundary with
-no adjacent overbank is a zero-width floodplain side, distinct from
-missing/ambiguous direction evidence. A bank-to-centerline connector
-that leaves its polygon is replaced by the closest tested visible
-segment projection, preserving the source line and recording the
-adjustment. If the centerline is hidden around a bend, a cached
-constrained triangulation supplies a contained geodesic association,
-explicitly marked as inferred. A contained path to the outer boundary
-can seed an ordered target when no direct outward ray reaches it.
-Channel segments begin perpendicular to the local channel-centerline
-tangent. <code>cross_section_channel_deconflict()</code> jointly
-searches angular alternatives for contacting or bank-order-conflicted
-channel windows, including those with mapped overbanks, preserving full
-width, stations and strict bank rank/nonintersection. Cyclic boundary
-measures prune a bounded constraint search; actual bank arcs and GEOS
-contacts audit the result. A 2.5-degree grid, 30-degree search bound and
-separate provisional 15-degree review threshold retain larger departures
-as warnings. Window/node limits and unavailable solutions leave original
+<code>cross_section_layout()</code> samples the selected station
+reference (the prepared channel centerline in the app’s v12 profile;
+Flowline for existing v11 calls), uses local tangents from the three
+polygon centerlines and constructs channel, LOB and ROB XS segments. An
+overbank uses the component touching its bank. A bank already on the
+outer boundary with no adjacent overbank is a zero-width floodplain
+side, distinct from missing/ambiguous direction evidence. A
+bank-to-centerline connector that leaves its polygon is replaced by the
+closest tested visible segment projection, preserving the source line
+and recording the adjustment. If the centerline is hidden around a bend,
+a cached constrained triangulation supplies a contained geodesic
+association, explicitly marked as inferred. A contained path to the
+outer boundary can seed an ordered target when no direct outward ray
+reaches it. Channel segments begin perpendicular to the local
+channel-centerline tangent.
+<code>cross_section_channel_deconflict()</code> jointly searches angular
+alternatives for contacting or bank-order-conflicted channel windows,
+including those with mapped overbanks, preserving full width, stations
+and strict bank rank/nonintersection. Cyclic boundary measures prune a
+bounded constraint search; actual bank arcs and GEOS contacts audit the
+result. A 2.5-degree grid, 30-degree search bound and separate
+provisional 15-degree review threshold retain larger departures as
+warnings. Window/node limits and unavailable solutions leave original
 flagged geometry. Width minimization is excluded. Selected banks then
 freeze. One-sided GEOS rays propose full-coverage floodplain endpoints
 within the angular bound; tentative alternatives reduce contacts and
@@ -237,8 +271,17 @@ default. Advanced settings and manual correction are collapsed. Boundary
 spacing, Chaikin passes and local tangent distance are distinct
 parameters. Direction review points identify shortened tangent windows,
 raw-centerline use and unavailable direction evidence separately from
-incomplete geometry. A session cache reuses skeletons and centerlines
-when only cross-section spacing or tangent distance changes.</li>
+incomplete geometry. <code>cross_section_candidate_request/job()</code>
+checksum-reopens generated previews across sessions. Independent
+persistent region artifacts reuse skeletons and centerlines when only
+cross-section spacing or tangent distance changes. These computation
+caches do not save edits or replace an explicit draft; exact matching
+drafts take precedence. The draft store retains four parsed records and
+views per session, after checking current source/output hashes on each
+read. Reuse avoids native geometry validation and layer parsing for the
+same verified bytes. Opening messages remain distinct from actual
+calculation phases. Stream tabs match Flowline Points, with Reach
+selection within the active Stream.</li>
 <li>Map clicks move an armed vertex after transformation from display to
 analysis CRS. <code>cross_section_layout_review()</code> refreshes
 orientation, endpoint fields, all-pair touches/crossings,
@@ -255,15 +298,15 @@ banks and optional bends. Add/Remove floodplain bend changes the
 selected side, keeping banks/endpoints fixed and refreshing bank
 indices. Manual additions start at the leg midpoint.</li>
 <li>Save draft re-resolves upstream evidence and
-<code>study_cross_section_store()</code> publishes an immutable schema-9
-/ method-v11 GeoPackage revision with PENDING protection, exact
-input/output hashes, and RDS/JSON indexes. Reopening restores controls
-and corrections only for matching inputs and method. Incompatible drafts
-are never silently reused. Explicit lifecycle cleanup may retire
-obsolete automatic drafts after checking edits and retaining the
-accepted baseline. Changing controls can also reuse a saved draft for
-that exact settings set; readers verify the same lineage/output hashes
-before bypassing computation.</li>
+<code>study_cross_section_store()</code> publishes an immutable
+schema-10 / method-v12 GeoPackage revision with PENDING protection,
+exact input/output hashes, and RDS/JSON indexes. Reopening restores
+controls and corrections only for matching inputs and method.
+Incompatible drafts are never silently reused. Explicit lifecycle
+cleanup may retire obsolete automatic drafts after checking edits and
+retaining the accepted baseline. Changing controls can also reuse a
+saved draft for that exact settings set; readers verify the same
+lineage/output hashes before bypassing computation.</li>
 </ol>
 <p>Raw input changes clear candidates before the 400 ms debounce
 expires. Workers receive file paths and serializable inputs, validate
@@ -273,8 +316,184 @@ review. The analyst preview uses a fresh R process and the isolated
 development backend library.</p>
 </div>
 <div class="section level2">
+<h2 id="whole-study-support-and-topology-review">Whole-Study support and topology review<a class="anchor" aria-label="anchor" href="#whole-study-support-and-topology-review"></a>
+</h2>
+<p>Start with the <a href="guide-connected-centerlines.html">illustrated
+method and review guide</a> for scientific intent, construction
+diagrams, worked Spencer examples and review criteria. That article and
+the app’s <strong>Centerline method and review guide</strong> include
+the same maintained HTML fragment from
+<code>inst/guides/connected-centerlines.html</code>.</p>
+<p><code>channel_reference_review_cases()</code> reads every retained
+seam in <code>reach_evidence</code> and every tributary operation in
+<code>topology$junctions</code>. It pairs exact original and reconciled
+geometry with the operation’s shared polygon, cut/junction,
+alternatives, diagnostics and recorded settings.
+<code>channel_reference_review_server()</code> presents Previous/Next
+selection and two independent Leaflet maps at the same initial extent.
+The display clips geometry to shared evidence plus 30 m; Reset both maps
+restores that common extent. An alternative-difference focus uses 5 m
+padding. These are display distances, not scientific routing parameters.
+The After map can overlay originals and individual retained
+alternatives. Stage captions distinguish pre-tributary Reach seams from
+the specific Stream junction operation. Final ownership remains on the
+main Study map. No computation worker, source writer, cache identity or
+acceptance state changes when navigating these comparisons. The viewer
+works without shared Flowline Points or an active Reach XS layout.
+Coverage tables are collapsed below it so they do not conceal the
+comparison.</p>
+<p>The explicit <strong>Study reference support</strong> action
+dispatches <code>channel_study_reference_request/job()</code>
+independently of XS layout. The proposal preserves current unsaved
+section edits. Only XS inputs changed during a support job trigger
+deferred layout work after that job completes; polling/completion does
+not reopen or replace an unchanged edited layout. The proposal uses
+saved support distances, or the documented 400/200 m starting values for
+a legacy Event; inspecting it does not save an Event revision. The
+worker calls <code>event_processing_support(profile=...)</code> and
+<code>channel_reference_support()</code> to measure requested/valid
+cells across whole Stream domains and terminal windows. Source terminal
+windows include the additional source margin. Retained route context is
+measured separately. These diagnostics neither infer a missing owned
+core from fringe coverage nor establish universal sufficiency.</p>
+<p>For a supported Event, reference source sampling is independent of
+shared Flowline stationing.
+<code>channel_reference_source_request/job()</code> binds the exact
+Hydro and canonical context Flowline bytes, prepares finite
+interpolation sources and explicit fringe exclusions, and
+checksum-reopens their own GeoPackage cache.
+<code>stream_flowline_parentage()</code> applies the existing
+saved-corridor membership rule without inferring confluence measures.
+This permits the explicit Study review before shared Flowline Points
+exist. Reach XS generation still requires its saved points; the
+source-only cache does not masquerade as an owned point edition.</p>
+<p>Supported method <code>supported-channel-reference-v3</code> selects
+the unique connected channel component containing both owned endpoints,
+then requires its complete native reference to span their context-route
+measures. The Flowline is the REM/direction guide; internal polygon
+excursions are retained as <code>guide_outside_channel</code> geometry
+and metre diagnostics. Partial skeleton fallbacks remain forbidden.
+Guide review has a Stream/Reach selector and map zoom to its longest
+excursion. This is an owner-authorized review candidate, not an accepted
+frame or a change to ordinary XS generation.</p>
+<p>Seam v2 tests equally nearest contained attachments as complete
+native paths. One unique shortest geometry resolves a local node tie;
+competing complete equal-cost geometries fail by default. The explicit
+<strong>Keep equal-cost seam alternatives for human review</strong>
+option binds a separate request identity. It retains all tied geometries
+and a review flag while displaying one candidate by stable geometry-hash
+order, without declaring scientific preference. <strong>Zoom to seam
+alternatives</strong> focuses their differing linework. An accepted
+frame cannot be inferred from this display. Between end transitions,
+assembly uses the verified unchanged canonical interior, excluding
+incidental crossings inside the reconstructed neighborhoods.</p>
+<p>Only a matching supported Event can feed expanded references into
+<code>reconcile_channel_reach_sequence()</code> and
+<code>connect_channel_reference_network()</code>. Each Reach uses its
+current reviewed channel settings, then a matching saved draft, then the
+existing starting defaults for an unvisited Reach. The recorded settings
+origin distinguishes defaults from reviewed choices. Floodplain and XS
+layout controls are excluded from this reference request. The first
+preserves both incident Reach cuts through unchanged common interior
+linework. The second follows exact saved Stream parentage and native
+shared-channel junctions, removes duplicated tributary parent tails, and
+derives physical-metre mouth offsets from the reconciled centerlines. It
+never copies Flowline offsets, pools Hydro sources or imposes a common
+level. Overlapping junction neighborhoods require a joint derivation and
+fail explicitly instead of silently applying two binary operations.
+Candidate lines/junctions have separate map layers. Coverage,
+original/reconciled geometry, seam/junction evidence and new measures
+persist as a checksummed Study review cache, independently of draft
+GeoPackages. A failed topology retains the coverage report; no accepted
+frame or station changes follow.</p>
+<p>Native precomputation uses
+<code>survey_event_processing_context()</code> just like the live Event
+selector. Complete context identity belongs to the request: an
+abbreviated audit-only list does not reproduce the app’s cache key. The
+shared constructor keeps persisted date/vertical-reference metadata and
+field ordering consistent without adding transient display state.</p>
+<p>Reach preparation failures are collected across Streams before
+topology is attempted, so one failed Reach does not conceal independent
+input problems. An explicit retry retains the prior failed report and
+reuses unchanged coverage, source points, REMs and successful reference
+preparations. It retries failed geometry; simply reopening a report does
+not rerun it. <code>channel_reference_core_support()</code> counts
+terrain, REM and complete focal neighborhoods on the retained reference
+cells separately from buffer coverage. After Stream junction
+reconciliation, <code>channel_reference_reach_ownership()</code>
+projects ordered internal construction boundaries to the final canonical
+line and partitions its physical length exactly once. Tributary
+downstream context is retained until the physical junction is resolved;
+neither a saved ownership cap nor a legacy Flowline mouth offset
+supplies that junction.</p>
+<p>Final Reach partitioning carries the already reconciled channel cuts
+forward as controls, retaining the original construction points
+separately. This avoids reintroducing an ambiguous Flowline-to-channel
+projection after a cut was resolved. Junction v2 uses the tributary’s
+unique upstream shared-channel exit; earlier intersections of disposable
+downstream context are counted and retained as source evidence. The
+parent still crosses one continuous shared interval. Discarded
+downstream context and net owned-length change are reported
+separately.</p>
+</div>
+<div class="section level2">
 <h2 id="data-objects-and-storage">Data objects and storage<a class="anchor" aria-label="anchor" href="#data-objects-and-storage"></a>
 </h2>
+<p>Adjacent Reach reference connections are a separate transient
+preview. <code>channel_reference_record()</code> retains the exact
+channel reference/footprint, Reach/Stream linkage, channel level and
+preparation settings. It excludes floodplain and XS spacing.
+<code>channel_reference_connection_requests()</code> follows saved Reach
+order and exact construction-Flowline boundaries;
+<code>channel_reference_connections_job()</code> runs the backend
+reconciliation through callr. Reach-specific levels remain independent,
+with unsaved choices retained per Reach in the current Event session and
+durable choices in explicit drafts.</p>
+<p><code><a href="https://fluvialgeomorph.github.io/fluvgeo/reference/reconcile_channel_references.html" class="external-link">fluvgeo::reconcile_channel_references()</a></code> preserves
+already continuous shared linework; when reconstruction is needed, it
+clips a native Voronoi skeleton to the intersection of the two channel
+footprints, attaches contained entry/exit anchors, replaces overlapping
+reference tails, and partitions the transition at the unique projection
+of the saved ownership boundary. Exact original evidence is retained.
+The app maps the magenta transition/shared cut, shared channel evidence
+and neighboring original references. The boundary selector and local
+zoom hide section clutter for inspection. Green and orange distinguish
+downstream/upstream references; the saved boundary remains a black ring.
+Whole-Reach reset restores the section overview. Display controls do not
+accept alignment; Save draft continues to save cross sections only.
+Cross Sections uses SVG vector rendering to avoid stale Canvas redraw
+callbacks when Reach maps are replaced. Both focus actions bring the map
+into view. Errors expose unsupported or ambiguous geometry; there is no
+endpoint gap-snap fallback. Event changes discard session candidates;
+channel preparation changes invalidate incident connections. Background
+jobs are cancelled before replacement and at session end. These
+artifacts remain transient; neither the local draft writer nor an FGDB
+frame/seam writer consumes them yet. Computational support remains
+unqualified, and section stations remain local.</p>
+<p>Events with processing overlap use <code>detrend_supported()</code>
+and complete relevant Stream context points. REM preparation retains
+<code>reference-rem.tif</code> over the expanded reference mask;
+<code>rem.tif</code>/display remain restricted to the owned Reach for
+the current local XS consumer. This prevents neighboring context from
+becoming owned section stations. Both analytical products are
+fingerprinted on reuse. Supported Events use this expanded asset for
+reference preparation independently of XS generation and floodplain
+controls. <code>channel_reference_candidate()</code> selects the unique
+component spanning both owned endpoints and requires a complete
+reference spanning the construction interval, retaining fringe
+components and raw/prepared geometry as evidence. The fixed-context
+reference checksum-reopens from a separate GeoPackage preparation cache.
+The supported reconciliation profile uses explicit owned Flowline
+endpoints and the exact shared boundary to remove context before
+partitioning one transition. Exact contiguous overlay pieces are merged.
+Fragmented overlays use the canonical interior between the two incident
+transition anchors, excluding incidental crossings inside reconstructed
+ends. Both seam results must cover that entire unchanged interval within
+one micrometre before joining at a canonical vertex; physical divergence
+and ambiguous projections fail. Connection results remain transient and
+unqualified for frame publication. Reference postprocessing and
+whole-route qualification remain unfinished. No accepted XS routing or
+pruning method is replaced.</p>
 <table class="table">
 <colgroup>
 <col width="33%">
@@ -288,12 +507,41 @@ development backend library.</p>
 </tr></thead>
 <tbody>
 <tr class="odd">
+<td>Generated previews and regions</td>
+<td>Reusable unedited computation</td>
+<td>
+<code>cross_section_candidate_request/job()</code> and the layout
+worker retain Study-local RDS caches keyed by exact
+source/REM/line/settings/software; matching explicit draft GeoPackages
+take precedence</td>
+</tr>
+<tr class="even">
+<td>Study support/topology review</td>
+<td>Proposal coverage and unqualified reference network</td>
+<td>
+<code>channel_study_reference_request/job()</code> retains
+native-grid coverage GeoTIFFs and checksummed RDS/JSON evidence; the
+backend derives exact Reach cuts, Stream junctions, owned lengths and
+new metre offsets, without accepted frame identities or Event edits</td>
+</tr>
+<tr class="odd">
+<td>Reference-only interpolation sources</td>
+<td>Independent per-Stream preparation, before common Flowline
+stationing</td>
+<td>
+<code>channel_reference_source_request/job()</code> writes
+<code>channel-source-points/&lt;hash&gt;/source-points.gpkg</code>,
+support/exclusion layers and checksummed RDS/JSON; exact Hydro/Flowline
+hashes and parentage bind consumers; no owned Flowline Points edition is
+published</td>
+</tr>
+<tr class="even">
 <td>Flowline, Flowline Points, Hydro DEM</td>
 <td>Exact saved Event/Reach inputs</td>
 <td>Existing GeoPackage candidates and shared Stream GeoTIFF; resolved
 through the app store</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Analytical/display REM</td>
 <td>Persistent local preparation</td>
 <td>Study-local cross-section-preparation/<input-recipe-hash>/rem.tif
@@ -301,12 +549,33 @@ and display.tif; preparation.json/RDS retain source and output hashes;
 prepared by cross_section_rem_artifact, read by Cross Sections</input-recipe-hash>
 </td>
 </tr>
+<tr class="even">
+<td>Expanded channel reference</td>
+<td>Fixed-context local preparation for supported Events</td>
+<td>
+<code>channel_reference_preparation_job()</code> reads
+<code>reference-rem.tif</code> and calls
+<code>channel_reference_candidate()</code>; separate Study-scoped
+<code>channel-references/&lt;hash&gt;/reference.gpkg</code> retains
+reference/raw reference, channel/source components and owned/context
+routes, with hash-checked RDS/JSON and PENDING protection</td>
+</tr>
 <tr class="odd">
+<td>Supported Reach connection</td>
+<td>Transient review candidate</td>
+<td>
+<code>channel_reference_connections_job()</code> consumes those
+preparations and explicit owned construction intervals;
+original/reconciled lines, shared transition/cut and length accounting
+remain session-owned, without changing draft positions or creating a
+governed frame</td>
+</tr>
+<tr class="even">
 <td>Inundation and outer footprints</td>
 <td>Selected levels and layout evidence</td>
 <td>sf during review; saved source/outer polygon layers with draft</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Three hydraulic regions</td>
 <td>Channel, left and right floodplain parent polygons</td>
 <td>
@@ -314,13 +583,23 @@ prepared by cross_section_rem_artifact, read by Cross Sections</input-recipe-has
 explicitly empty sides; <code>region_components</code> retains
 disconnected parts and local region_id</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Skeletons and raw/smoothed centerlines</td>
 <td>Independent polygon geometry and direction evidence</td>
 <td>
 <code>centerline_skeleton</code>, <code>centerline_raw</code>,
 <code>centerline</code>; each row links to its source component and
 region role</td>
+</tr>
+<tr class="odd">
+<td>RAS station reference and anchors</td>
+<td>Exact line and generated positions</td>
+<td>
+<code>station_reference</code> LINESTRING and
+<code>reference_positions</code> POINTs; content-qualified local
+identity and candidate keys link to type/family, local metre distances
+and anchor-status fields on <code>cross_section</code>; no governed
+frame or calibration is fabricated</td>
 </tr>
 <tr class="even">
 <td>Cross-section polylines and samples</td>
@@ -372,6 +651,18 @@ legacy export remain open.</p>
 <div class="section level2">
 <h2 id="verification">Verification<a class="anchor" aria-label="anchor" href="#verification"></a>
 </h2>
+<p><code>dev/scripts/audit-reference-support.R</code> is separate opt-in
+real-data qualification tooling. It reads an exact saved Study/Event and
+writes a new audit directory; modes inventory sources, test finite REM
+halos, compare retained Reach-boundary cores and construct
+shared-skeleton tributary junction witnesses. It records input/software
+fingerprints. These experiments do not publish a frame, alter current
+app drafts, or adopt their diagnostic postprocessing as production
+behavior. Separate support masks are implemented through the explicit
+Event profile and local asset-chain binding. Measured evidence and
+remaining producer gaps are in
+<code>dev/performance/cross-sections.md</code>; the owning direction is
+<code>FGDB/dev/schemas/reference-computational-support.md</code>.</p>
 <p>Sibling <code>test_cross_section_regions.R</code>,
 <code>test_cross_section_layout.R</code> and
 <code>test_cross_section_bend.R</code> cover geometry, area/nonoverlap,

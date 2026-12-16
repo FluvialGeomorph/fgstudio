@@ -6,11 +6,14 @@ test_that("optional overbanks round-trip mixed two, three and four vertex cross 
   context <- list(key="study",path=study,group_id="event",group_path=event)
   points <- list(path=directory,files=list(geopackage="points.gpkg"),inputs=list(hydro="sha"))
   store <- study_cross_section_store(function(key)study,function(key,event)context$group_path)
+  legacy_rem<-store$cross_section_rem_request(context,points,"r1")
+  expect_identical(legacy_rem$key,as.character(openssl::sha256(
+    serialize(list(legacy_rem$inputs,legacy_rem$recipe),NULL,version=3))))
   f <- cross_section_review_fixture()
   line <- sf::st_sf(ReachName="R1",geometry=sf::st_sfc(sf::st_linestring(rbind(c(0,0),c(200,0))),crs=26915))
   fp <- sf::st_sf(geometry=sf::st_sfc(sf::st_polygon(list(rbind(
     c(0,-5),c(40,-5),c(40,-30),c(200,-30),c(200,30),c(80,30),c(80,5),c(0,5),c(0,-5)))),crs=26915))
-  z <- fluvgeo::cross_section_layout(line,f$footprints$channel_outer,fp)
+  z <- fluvgeo::cross_section_layout(line,f$footprints$channel_outer,fp,station_reference="channel_centerline")
   settings <- list(channel=103,floodplain=109,spacing_m=20,tangent_distance_m=20,
     centerline_spacing_m=2,smoothing_refinements=2L,overbank_angle_limit_deg=30,allow_overbank_bends=TRUE)
   saved <- store$cross_section_publish(context,points,"r1",settings,z,
@@ -25,7 +28,7 @@ test_that("optional overbanks round-trip mixed two, three and four vertex cross 
   expect_true(all(reopened$sections$layout_channel_angle_limit_deg==30))
   expect_true(all(reopened$sections$layout_channel_rotation_review_deg==15))
   expect_identical(reopened$sections$channel_deconfliction_status,z$sections$channel_deconfliction_status)
-  expect_identical(saved$schema,"FGSTUDIO_CROSS_SECTION_DRAFT_9")
+  expect_identical(saved$schema,"FGSTUDIO_CROSS_SECTION_DRAFT_10")
   expect_true(all(c("channel_outer_raw","channel_reference_centerline","channel_branch_review") %in%
     sf::st_layers(file.path(saved$path,"cross-sections.gpkg"))$name))
   expect_identical(sf::st_as_binary(sf::st_geometry(reopened$source_channel)),
@@ -38,6 +41,18 @@ test_that("optional overbanks round-trip mixed two, three and four vertex cross 
   expect_identical(reopened$channel_branches$cleanup_status,z$channel_branches$cleanup_status)
   expect_identical(reopened$region_diagnostics$route_fragment_fallback,z$region_diagnostics$route_fragment_fallback)
   expect_identical(reopened$region_diagnostics$route_span_fraction,z$region_diagnostics$route_span_fraction)
+  # Repeated views reuse parsed layers; callers cannot edit the stored view.
+  again <- store$cross_section_read(context,points,"r1",settings)
+  testthat::local_mocked_bindings(st_read=function(...)stop("unexpected layer read"),.package="sf")
+  expect_identical(store$cross_section_read(context,points,"r1",settings),again)
+  expect_identical(store$cross_section_reopen(again),reopened)
+  edited <- reopened;edited$sections$Seq[1] <- -1L
+  expect_identical(store$cross_section_reopen(again)$sections$Seq,reopened$sections$Seq)
+  # A cached record must never conceal a changed output or changed source.
+  cat("changed",file=file.path(saved$path,"cross-sections.gpkg"),append=TRUE)
+  expect_error(store$cross_section_read(context,points,"r1",settings),"incomplete or changed")
+  writeLines("changed points",file.path(directory,"points.gpkg"))
+  expect_null(store$cross_section_read(context,points,"r1",settings))
 })
 
 test_that("standard cross_section drafts round-trip metadata and retain corrected identity", {
@@ -63,6 +78,20 @@ test_that("standard cross_section drafts round-trip metadata and retain correcte
   expect_true(fluvgeo::check_cross_section_layout(sf::st_read(path,"cross_section",quiet=TRUE),"candidate_table"))
   metadata <- sf::st_read(path,"layout_metadata",quiet=TRUE)
   expect_identical(metadata$review_state,"draft")
+  expect_identical(metadata$cross_section_type,"RAS_STYLE")
+  expect_identical(metadata$reference_scope,"REACH_LOCAL")
+  expect_identical(metadata$bankfull_evidence_status,"ASSUMED_REM_THRESHOLD")
+  expect_true(all(saved$sections$bankfull_evidence_status=="ASSUMED_REM_THRESHOLD"))
+  expect_true(all(c("station_reference","reference_positions") %in% sf::st_layers(path)$name))
+  reference <- sf::st_read(path,"station_reference",quiet=TRUE)
+  anchors <- sf::st_read(path,"reference_positions",quiet=TRUE)
+  expect_identical(sf::st_as_binary(sf::st_geometry(reference)),
+    sf::st_as_binary(sf::st_geometry(f$layout$station_reference)))
+  expect_true(fluvgeo::check_cross_section_reference(saved$sections,reference,anchors))
+  bad <- f$layout;bad$sections$reference_geometry_id <- "another-reference"
+  expect_error(store$cross_section_publish(context,points,"r1",settings,bad,f$footprints,inputs),"identity/family")
+  bad <- f$layout;bad$parameters$method <- "polygon-centerline-v11"
+  expect_error(store$cross_section_publish(context,points,"r1",settings,bad,f$footprints,inputs),"Layout method")
   expect_match(metadata$settings_json,"spacing_m")
   reopened <- store$cross_section_read(context,points,"r1",settings)
   expect_identical(reopened$sections$candidate_id,f$layout$sections$candidate_id)
@@ -77,6 +106,7 @@ test_that("standard cross_section drafts round-trip metadata and retain correcte
   expect_identical(reopened$sections$left_short_tangent,f$layout$sections$left_short_tangent)
   expect_equal(sf::st_coordinates(reopened$sections),sf::st_coordinates(f$layout$sections),ignore_attr=TRUE)
   candidate <- store$cross_section_reopen(reopened)
+  expect_identical(candidate$station_reference$reference_geometry_id,reference$reference_geometry_id)
   bent <- candidate
   xy <- sf::st_coordinates(bent$sections[1,])[,1:2]
   sf::st_geometry(bent$sections)[[1]] <- sf::st_linestring(rbind(xy[1,],
@@ -117,7 +147,12 @@ test_that("standard cross_section drafts round-trip metadata and retain correcte
   expect_true(file.exists(file.path(previous_directory,"result.rds")))
   previous$inputs$method <- "polygon-centerline-v10"
   saveRDS(previous,file.path(previous_directory,"result.rds"))
-  expect_identical(inputs$method,"polygon-centerline-v11")
+  expect_identical(inputs$method,"polygon-centerline-v12")
+  expect_false(identical(store$cross_section_read(context,points,"r1")$path,previous_directory))
+  expect_true(file.exists(file.path(previous_directory,"result.rds")))
+  previous$inputs$schema <- "FGSTUDIO_CROSS_SECTION_INPUTS_9"
+  previous$inputs$method <- "polygon-centerline-v11"
+  saveRDS(previous,file.path(previous_directory,"result.rds"))
   expect_false(identical(store$cross_section_read(context,points,"r1")$path,previous_directory))
   expect_true(file.exists(file.path(previous_directory,"result.rds")))
   different <- settings;different$channel <- 104

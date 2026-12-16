@@ -29,12 +29,15 @@ load_flowline_points_review <- function(store,context) {
     stream <- context$streams[i,,drop=FALSE]
     selection <- list(key=context$key,event=context$group_id,
       stream=stream$stream_id[[1]],path=context$path,group=context$group_path,
+      processing_support=context$processing_support,
+      boundary=stream,
       reaches=context$reaches[context$reaches$stream_id==stream$stream_id[[1]],,
         drop=FALSE])
     record <- store$hydro_read(selection$key,selection$event,selection$stream,NULL)
     if(is.null(record) || is.null(record$result))
       stop(paste0("Apply and save the Hydro DEM for ",stream$stream_name[[1]],
         " in Hydro Modify first."))
+    check_supported_hydro_source(store,selection,record)
     segments <- store$stream_segments(selection$key,selection$stream,selection$path)
     flowline <- store$flowline_read(record,selection,segments)
     if(is.null(flowline))

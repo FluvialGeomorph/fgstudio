@@ -30,7 +30,13 @@
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto">
 <li class="nav-item"><a class="nav-link" href="../articles/fgstudio.html">Project overview</a></li>
-<li class="nav-item"><a class="nav-link" href="../articles/guide-study-workflow.html">Analyst guide</a></li>
+<li class="nav-item dropdown">
+  <button class="nav-link dropdown-toggle" type="button" id="dropdown-analyst-guides" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Analyst guides</button>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-analyst-guides">
+<li><a class="dropdown-item" href="../articles/guide-study-workflow.html">Working with a Study Area</a></li>
+    <li><a class="dropdown-item" href="../articles/guide-connected-centerlines.html">Connected centerlines - method and review</a></li>
+  </ul>
+</li>
 <li class="active nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
@@ -234,6 +240,29 @@ and</li>
 <code>provenance.json</code>, the human-readable input and result
 record.</li>
 </ul>
+<p>Supported Events additionally save
+<code>flowline_support_points</code>, sampled from the complete retained
+Stream route before ownership trimming. These points keep
+<code>POINT_X</code>, <code>POINT_Y</code>, kilometre
+<code>POINT_M</code> and foot <code>Z</code>, with
+<code>stream_id</code> and <code>support_role=INTERPOLATION_ONLY</code>.
+Their context-origin measures are not Study mouth positions. Owned
+<code>flowline_points</code> and its established fields/units remain
+separate. The point input record retains each Stream’s
+support/mask/Hydro lineage. <code>flowline_support_points()</code>
+retains all finite context samples. Non-finite samples outside the
+conservative executed REM dependency are stored separately as
+<code>flowline_support_exclusions</code>; missing relevant samples still
+fail. Their original context positions and missing elevations remain
+evidence. Owned points retain their strict finite-elevation contract.
+The support-point method participates in the input fingerprint. REM
+preparation uses only the relevant complete Stream support pool, rather
+than clipping interpolation inputs to a Reach or pooling unrelated
+nearby Streams. <code>detrend_supported()</code> reads the Reach
+reference mask, computes the full focal halo, then trims; its
+preparation record saves output and neighborhood counts. The legacy
+Event path continues to call <code>detrend()</code> with its established
+inputs.</p>
 <p>Study-scoped placement is intentional. The Hydro, Stream Network, and
 Flowline stores already create a deep immutable lineage, and nesting
 another revision there exceeds the 260-character path limit encountered

@@ -28,6 +28,18 @@ and source-index runs with their original alignment and interpolation halo.
 Single-grid metadata retains its existing spacing/halo fields. Source paths remain provenance; a saved
 DEM can be displayed without development fixture options.
 
+Supported Events add `processing_support` (`FGSTUDIO_PROCESSING_SUPPORT_1`) to
+the trial and recipe: Event/profile revision, immutable mask edition, separate
+source/reference masks and hashes, owned mask, requested qualification and the
+executed REM margin requirement. The worker selects the source mask and adds
+requested/available/missing source-cell counts after native conversion. A bounded
+development portion naturally has incomplete full-domain coverage; it never
+claims a complete Stream source. Earlier editions without this association keep
+their original meaning and cannot match a support-enabled recipe.
+Hydro results and network/point provenance retain this lineage. Exact local and
+future enterprise boundaries are in the
+[FGDB support contract](../../../FGDB/dev/schemas/reference-computational-support.md).
+
 Newly calculated trials retain `execution` with schema `FGSTUDIO_DEM_EXECUTION_1`:
 completion time, `native_same_crs` implementation, source/output WKT, horizontal
 and elevation-conversion methods, datum-operation declaration, and fluvgeo,

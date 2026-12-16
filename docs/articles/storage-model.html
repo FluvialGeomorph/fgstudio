@@ -30,7 +30,13 @@
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto">
 <li class="nav-item"><a class="nav-link" href="../articles/fgstudio.html">Project overview</a></li>
-<li class="nav-item"><a class="nav-link" href="../articles/guide-study-workflow.html">Analyst guide</a></li>
+<li class="nav-item dropdown">
+  <button class="nav-link dropdown-toggle" type="button" id="dropdown-analyst-guides" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Analyst guides</button>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-analyst-guides">
+<li><a class="dropdown-item" href="../articles/guide-study-workflow.html">Working with a Study Area</a></li>
+    <li><a class="dropdown-item" href="../articles/guide-connected-centerlines.html">Connected centerlines - method and review</a></li>
+  </ul>
+</li>
 <li class="active nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
@@ -92,6 +98,14 @@
 
     
     
+<p>The <a href="guide-connected-centerlines.html">connected-centerline
+review guide</a> explains the distinction between polygon-derived local
+layers, the saved Study review network and the future governed
+<code>bankfull_centerline</code> feature class. The app’s before/after
+viewer reads <code>reach_evidence$seams</code> and
+<code>topology$junctions</code> from
+<code>channel-study-references/&lt;hash&gt;/result.rds</code>; display
+clipping creates no edition, approval record or revised stationing.</p>
 <p>FluvialGeomorph is local-first: its feature classes and related
 tables are held in a local geodatabase, with analytical rasters stored
 as external GeoTIFFs. In the open-source workflow the vector/table
@@ -273,6 +287,17 @@ the relevant boundary.</p>
 <div class="section level2">
 <h2 id="preparation-assets-and-their-relation-to-governed-objects">Preparation assets and their relation to governed objects<a class="anchor" aria-label="anchor" href="#preparation-assets-and-their-relation-to-governed-objects"></a>
 </h2>
+<p>Cross Sections reuses exact generated previews and region artifacts
+in Study-local RDS caches through
+<code>cross_section_candidate_request/job()</code> and the existing
+layout worker. They retain computation across browser sessions without
+saving analyst edits or becoming a portable draft. Explicit matching
+draft GeoPackages take precedence.
+<code>channel_study_reference_request/job()</code> separately retains
+file-backed whole-route/terminal coverage rasters and checksummed
+support/topology evidence. The backend assembles Reach cuts and declared
+Stream junctions with new centerline measures; it does not create
+accepted FGDB frames or repurpose legacy offsets.</p>
 <p>Local preparation is durable when needed for reproducibility without
 becoming a new FGDB domain entity. Preserve the distinction in both code
 and documentation.</p>
@@ -413,6 +438,30 @@ or Dataset Edition</td>
 </tr>
 </tbody>
 </table>
+<p>Ownership masks intersect their parent Study/Stream ownership
+domains. Events with saved processing-overlap settings additionally
+produce separate reference and source masks under
+<code>processing_support</code> /
+<code>PROCESSING_SUPPORT_MASKS_1</code> in the manifest, using external
+<code>support-NNNN.tif</code> Byte One/NoData GeoTIFFs.
+<code>event_processing_support()</code> buffers children and unions
+parent support without clipping to ownership.
+<code>terrain_dem_request()</code> selects the source mask; DEM, Hydro,
+network and point lineage retain its profile, revision, hashes and
+coverage. <code>flowline_support_points</code> in the points GeoPackage
+supplies complete Stream interpolation samples, separate from owned
+<code>flowline_points</code> kilometer measures.
+<code>detrend_supported()</code> reads those samples and a Reach
+reference mask, applies the full smoothing halo, then writes REM and
+neighborhood evidence. These preparations retain expanded
+<code>reference-rem.tif</code> separately from the owned-Reach
+<code>rem.tif</code> consumed by current local cross sections. Both
+participate in reuse. These bindings do not establish a qualified
+reference frame or complete the portable FGDB registry. See
+<code>FGDB/dev/schemas/reference-computational-support.md</code>. Audit
+GeoPackages/GeoTIFFs and topology witnesses written under an explicit
+developer output directory are qualification artifacts, not saved Study
+masks, governed references or deliveries.</p>
 <p>Study/Stream terrain may support several Reach Events. FGDB’s folder
 requirements allow explicitly associated shared project assets; they do
 not require copying or clipping a raster merely to fit a folder
@@ -553,7 +602,7 @@ display recipe. Interactive views reuse these when present and otherwise
 prepare only temporary viewport rasters; opening a DEM does not require
 building a full cache. These caches accelerate inspection and are not
 analytical terrain editions or portable FGDB products.</p>
-<p>The accepted Cross Sections layout MVP reads the selected Survey
+<p>The RAS-style Cross Sections workflow reads the selected Survey
 Event’s saved Reach Flowline, Flowline Points and Stream Hydro DEM. It
 derives precomputed analytical/display REM GeoTIFFs and transient
 channel/floodplain footprints. <code>cross_section_rem_artifact()</code>
@@ -567,11 +616,58 @@ loading, and background layout reports inundation, centerline and
 deconfliction phases. Regional geometry caches remain session-owned.
 <code>cross_section_layout()</code> adds candidate polylines, three
 polygon regions, independent polygon centerlines and direction support.
-Method v10 / draft schema 9 retains perpendicular-first channel segments
-and ordered, fixed-target floodplain routing, with explicit bank
-indices, multiple-bend flags, leg status, rotation bounds/angles and
-separate short-tangent/raw-route flags. Channel-only contact windows use
-bounded joint angular deconfliction before banks freeze for overbank
+Method v12 / draft schema 10 samples centers along the single prepared
+channel centerline, while retaining Flowline for preparation and REM
+creation. Its <code>station_reference</code> LINESTRING and
+<code>reference_positions</code> POINT layer retain exact reference
+identity and generated anchor evidence. Type/family, Reach-local metre
+distance, anchor coordinates and position-review status are explicit
+metadata. These distances are not calibrated Study Area measures. The
+owning FGDB contract is
+<code>dev/schemas/cross-section-reference-binding.md</code>; normalized
+alignment/base/calibration/position relations remain a target, not
+implemented enterprise storage. Earlier v11/schema-9 drafts remain
+unchanged. Adjacent reference-connection previews are session-owned
+transient sf evidence, not GeoPackage <code>reference_seam</code>
+records or accepted frames.</input-recipe-hash></p>
+<p>Whole-Study supported reference preparation can precede common
+Flowline Points. <code>channel_reference_source_request/job()</code>
+binds each Stream’s Hydro and full canonical Flowline bytes to an
+immutable <code>channel-source-points/&lt;hash&gt;</code> cache. Its
+<code>source-points.gpkg</code> contains interpolation-only support
+points and, when present, explicit nonfinite samples outside the finite
+REM dependency. RDS/JSON records hold hashes, sampling diagnostics and
+declared Stream parentage; these are local preparation assets, not owned
+point editions or governed FGDB identities.
+<code>channel_study_reference_job()</code> consumes this cache, records
+native retained-cell coverage and partitions final post-junction
+canonical lines into new physical Reach intervals. It preserves original
+construction measures and section stations.
+<code>channel_reference_record()</code> reads exact local
+reference/channel geometry and Reach-specific channel settings; saved
+adjacent RAS drafts or completed session layouts supply legacy inputs.
+Supported Events instead use
+<code>channel_reference_preparation_request/job()</code> with the exact
+expanded REM, context route and owned construction interval. Backend
+<code>channel_reference_candidate()</code> retains channel/fringe
+evidence in the separate Study-scoped
+<code>channel-references/&lt;hash&gt;/reference.gpkg</code> cache, with
+<code>result.rds</code>/<code>provenance.json</code>, input/output
+hashes and a PENDING write guard. It creates local preparation assets,
+not governed alignments.
+<code>channel_reference_connections_job()</code> calls
+<code>reconcile_channel_references()</code> in a background worker.
+Original/reconciled lines, shared overlap, transition and shared/source
+boundaries plus metric diagnostics are returned for map review. No saved
+Reach boundary, draft or section position is changed. In the supported
+profile, explicit owned construction endpoints trim processing context
+before reconciliation. Shared cuts partition the connected candidate
+without duplicate length. Computational support remains explicitly
+unqualified. The accepted routing retains perpendicular-first channel
+segments and ordered, fixed-target floodplain routing, with explicit
+bank indices, multiple-bend flags, leg status, rotation bounds/angles
+and separate short-tangent/raw-route flags. Channel-only contact windows
+use bounded joint angular deconfliction before banks freeze for overbank
 routing. Generated deconfliction status, actual rotation and separate
 search/review bounds in degree-valued columns retain policy and
 diagnostics in cross_section. Failed/exhausted windows remain flagged.
@@ -605,7 +701,7 @@ and revisions do not create governed cross-section, Survey Event or
 Dataset Edition identities. Original inundation holes remain in source
 inundation layers when available; saved outer footprints document the
 geometry used for layout. Legacy export and enterprise binding remain
-open.</input-recipe-hash></p>
+open.</p>
 <p>Mainstem preparation retains <code>channel_outer_raw</code>,
 <code>channel_reference_centerline</code> and
 <code>channel_branch_review</code> beside prepared

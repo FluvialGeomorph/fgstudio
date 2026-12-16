@@ -5,6 +5,14 @@ DEM acquisition intent. The USGS source-directory adapter reads complete catalog
 paging and preserves literal file identifiers, reported sizes, resolution and
 bounds. Unknown metadata stays unknown. Unsupported sources remain explicit.
 
+The source-search context control buffers the owned Stream by an explicit metre
+distance in the saved analysis CRS. The query also unions applicable saved Event
+source-support domains, including child Reach support. The worker returns the
+original owned `stream` separately from `acquisition_area`; selections retain that
+additional GeoPackage layer without repurposing Stream geometry. Existing file
+receipts remain asset evidence and can be reused. Reported tile bounds remain
+candidate coverage, not valid terrain support; DEM processing records actual cells.
+
 Analysts review and save file choices, then acquire the saved selection. Changed
 catalog evidence requires a fresh saved snapshot even if file IDs are unchanged.
 The worker streams files sequentially, reports progress/outcomes and supports

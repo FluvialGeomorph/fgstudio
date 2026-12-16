@@ -39,6 +39,23 @@ flowline_review_fixture <- function(directory) {
     segment_reads=function()segment_reads,publications=function()publications)
 }
 
+test_that("supported Flowline preparation excludes context tails from owned Reach measures", {
+  f <- flowline_review_fixture(withr::local_tempdir())
+  selection <- list(key="study",event="event",stream="s1",path=f$study,group=f$group,
+    reaches=data.frame(reach_id="r1",stream_id="s1",reach_name="Owned Reach"))
+  value <- load_flowline_review(f$store,selection)
+  value$record$result$processing_support <- list(profile=list(reference_context_m=400,source_margin_m=200))
+  value$selection$boundary <- sf::st_sf(geometry=sf::st_as_sfc(
+    sf::st_bbox(c(xmin=.5,ymin=0,xmax=2.5,ymax=2),crs=26915)))
+  value$result$smoothing_candidates <- list();value$result$reach_candidates <- list()
+  out <- prepare_flowline_bandwidth(value,2)
+  owned <- out$result$reach_candidates[["2"]]$flowlines
+  expect_equal(owned$length_m,2)
+  expect_equal(owned$from_measure,0)
+  expect_equal(owned$to_measure,.002)
+  expect_equal(as.numeric(sf::st_length(out$result$smoothing_candidates[["2"]])),3)
+})
+
 test_that("Flowline review automatically selects, smooths and displays one path",{
   fixture <- flowline_review_fixture(withr::local_tempdir())
   active_state <- shiny::reactiveVal(TRUE)

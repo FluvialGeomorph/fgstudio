@@ -21,6 +21,14 @@ output cell size. The main Overview uses this same persisted reactive
 state; it does not open DEMs, create masks or introduce another saved
 representation.
 
+`survey_event_processing_context()` constructs the same complete ordered
+Event context for the live selector and native precomputation. Reuse it
+when preparing saved downstream results; an abbreviated audit context
+has a different request identity even when its terrain and Flowlines are
+identical. The context includes the persisted date/vertical reference,
+selected hierarchy and support revision; it excludes transient display
+state.
+
 “Acquisition group” remains an internal legacy API/storage name only. It
 must not be presented as a separate analyst concept. Saving the local
 Survey Event definition does not create FGDB Reach Event records. Saving

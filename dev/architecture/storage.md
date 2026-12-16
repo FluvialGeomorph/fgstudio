@@ -1,9 +1,32 @@
 # Storage documentation
 
+The read-only connection viewer (`channel_reference_review.R`) consumes saved
+`reach_evidence$seams` and `topology$junctions` inside the Study result RDS. It
+creates display-only clips for two maps and neither writes an edition nor records
+approval. The shared method guide is bundled in `inst/guides/connected-centerlines.html`
+and included by the app and `vignettes/guide-connected-centerlines.Rmd`.
+
 The human storage crosswalk is `vignettes/storage-model.Rmd`. It starts with FGDB
 objects and their ownership, then relates functions to GeoPackage feature layers/
 tables and external GeoTIFF products. The numbered articles' Data objects and
 storage tables give operation-level inputs, outputs and persistence effects.
+
+Cross Sections has separate Study-local generated-preview and region RDS caches,
+read/written by `cross_section_candidate_request/job()` and the native layout
+worker. Exact input/REM/line/settings/software identities permit reuse across
+browser sessions without creating a draft. Explicit matching GeoPackage drafts
+take precedence. `channel_study_reference_request/job()` persists whole-route/
+terminal coverage rasters and support/topology review evidence independently of
+section drafts. Proposal inspection never revises the saved Event. The backend
+assembles Reach seams and reconciles declared Stream topology into an unqualified
+candidate with new centerline measures; no accepted FGDB frame is created.
+Study review schema 2 retains core cell counts and final Reach-owned geometry.
+Supported REM diagnostics are checksummed inputs to that inspection. The
+Flowline Points adapter stores finite context samples in `flowline_support_points`
+and any non-finite samples proven outside the finite REM dependency in the
+separate `flowline_support_exclusions` evidence layer. Required samples and owned
+Flowline Points still reject missing elevations. The support-point method is an
+explicit reuse-key component; no elevation is filled or taken from another Stream.
 
 FGDB owns the conceptual model, feature catalog, kernel relations, platform
 crosswalk and folder-delivery contract. Distinguish accepted invariants from
@@ -138,3 +161,40 @@ declare feature-CRS measure_units. Logical per-side geodesic_direction/group_rou
 fields and side_support direction_status retain generated method evidence; run
 parameters carry lobe, clearance and group-budget policies. These additions do
 not create governed channel/branch identities or accepted hydraulic flow paths.
+
+Supported connection previews use a separate fixed-context reference preparation
+under the Study's `channel-references/<hash>` directory. `channel_reference_preparation_job()`
+reads the expanded REM and exact Event/route/owned-interval inputs, calls
+`fluvgeo::channel_reference_candidate()`, and publishes hash-checked
+`reference.gpkg`, `result.rds` and `provenance.json`. PENDING protects incomplete
+writes and records the worker for abandoned-cache recovery. The schema owns the
+layer/fingerprint details; `vignettes/storage-model.Rmd` maps the function/data
+boundary. Reconciliation trims explicit owned intervals and returns transient
+connection evidence; it creates no FGDB frame, changes no draft anchors and does
+not count processing context as owned Reach length.
+
+Supported whole-Study references do not require a common Flowline Points edition.
+`channel_reference_source_request/job()` binds exact per-Stream Hydro/canonical
+Flowline bytes, context and Event to `channel-source-points/<hash>/source-points.gpkg`.
+Support points are interpolation-only; nonfinite fringe exclusions, finite kernel
+dependency evidence and declared Stream parentage are retained in layers and
+checksummed RDS/JSON. It neither pools Streams nor assigns owned common measures.
+`channel_study_reference_job()` consumes these sources, stores native whole-route/
+terminal coverage, successful reference preparations and per-Reach failures,
+including native component-selection geometry for mapped review. A failed report
+reopens without recalculation. Explicit retry preserves the prior report, reuses
+unchanged coverage and retries geometry. Final retained-cell coverage and physical
+Reach ownership are only available once the relevant assembly succeeds; context
+preparations are not substituted for those owned results.
+
+Channel-reference v3 GeoPackages additionally retain `construction_endpoints`
+and `guide_outside_channel`; the Study review RDS retains each guide's channel
+and excursion length for example zoom. Reference selection and owned publication
+remain distinct: a permitted guide excursion is human-review evidence, not a
+changed channel level, accepted frame or adjusted cross section.
+
+Final Reach ownership retains original construction points, pre-junction canonical
+cut controls and projected final cuts separately. Additive control projection
+distances distinguish junction changes from construction-to-channel offsets.
+Junction v2 records discarded downstream tributary overlap parts while using the
+unique upstream exit; original context geometry remains in the review RDS.

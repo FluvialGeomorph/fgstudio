@@ -1,0 +1,1888 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Developer source: audit-reference-support.R – fgstudio specification</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<link href="./catalogue.html" rel="next">
+<link href="./artifact-dev-decisions-template-md-6fa85850446a.html" rel="prev">
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-f37043fca5f9b6498928b04d5d352ac5.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="presentation.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item">Reference</li><li class="breadcrumb-item"><a href="./part-reference.html">Templates &amp; tools</a></li><li class="breadcrumb-item"><a href="./artifact-dev-scripts-audit-reference-support-r-ed60321e23ae.html">Other documents</a></li><li class="breadcrumb-item"><a href="./artifact-dev-scripts-audit-reference-support-r-ed60321e23ae.html">Developer source: audit-reference-support.R</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Site"><div class="quarto-sidebar-header"><div class="sidebar-header-item">
+<p><a class="spec-package-site" href="../index.html">Package site</a></p>
+</div></div>
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">fgstudio specification</a> 
+    </div>
+      </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Start here</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">fgstudio — specification and engineering record</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./review.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Reviewing intent, contracts, and evidence</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-readme-md-e14025c0fa40.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">The artifact framework</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Specification</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Purpose &amp; requirements</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./part-intent.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Project documents</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-goals-project-plan-md-56f9d4e9d7c1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Project plan</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-features-cross-section-layout-md-e03af515f133.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Cross-section layout MVP</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-features-crs-discovery-design-md-8e6b35e4fcfa.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Guided CRS discovery</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-features-dem-download-proposal-md-f4f2eb0cfb9e.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Source DEM acquisition contract</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-features-dem-inspection-md-bd27f918e879.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Source DEM inspection</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-features-dem-mosaic-design-md-b3e1f960bbef.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Stream DEM mosaic design</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-features-developer-documentation-md-65be2afc671e.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Developer documentation and navigation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-features-documentation-audiences-md-7917ed54b0f1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Documentation audiences</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-features-drainage-exploration-md-213df30072ac.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Drainage exploration and Stream construction</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-features-flowline-points-md-b74984b6307a.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Flowline Points capability qualification and FG Studio integration</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-features-hierarchy-editing-md-8f199fcbb58d.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Hierarchy names and downstream-to-upstream candidate order</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-features-reach-selection-md-afdf83780a51.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Reaches from saved Stream segments</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-features-reach-splitting-md-c3798c828ef1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Split an existing Reach</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-features-stream-dem-files-md-79d7b7dafefa.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Source DEM files</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-features-study-analysis-crs-md-a7b589d71e18.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Study Area analysis CRS</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-features-study-area-draft-md-a6fde2a4312b.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Study Area definition</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-features-study-streams-md-eb4edf75cea7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Stream inventory</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-features-survey-collections-md-cf181115ada8.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Survey Collections</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-features-terrain-gis-remediation-md-f0612dd7234f.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Terrain execution qualification</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-features-vertical-reference-design-md-7a1c10b1da16.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Vertical reference and epoch specification</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-goals-cross-section-implementation-plan-md-2a71b41ec5c2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Implement the two cross-section methods</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-goals-xs-268-reference-analysis-md-18fc4ef2db8e.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">XS 268: Study Area linear-reference stay-or-go analysis</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Mixed documents</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-goals-readme-md-5c92c8f0c939.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">goals artifact conventions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-features-readme-md-45d4670c379d.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">features artifact conventions</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Architecture &amp; contracts</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./part-architecture.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-7-label">Project documents</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-architecture-design-md-fb707c67aa50.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Application architecture</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-agentic-context-yml-d4d514f37240.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Installed scaffold manifest</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-architecture-agent-routes-md-4628e23f662a.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Agent entry routes (FG Studio scope)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-architecture-call-network-json-e50e1cc6eb11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">call-network</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-architecture-reviewed-call-bridges-json-855a371158c3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">reviewed-call-bridges</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-architecture-storage-md-0ee55bf3548d.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Storage documentation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-schemas-boundary-selection-md-df10dbc88b82.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Boundary selection evidence (app-local version 1)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-schemas-cross-section-drafts-md-a01d0d92e095.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Local cross-section drafts</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-schemas-stream-selection-md-de4ca956ef0e.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Stream selection evidence</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-schemas-survey-event-dem-md-706609779cfc.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Local Survey Event DEM editions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-schemas-synthetic-stream-network-md-6e655c408177.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Synthetic stream candidate schema</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-schemas-terrain-source-review-md-c0a9180e48c3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Analyst terrain source reviews (FGSTUDIO_TERRAIN_REVIEW_1)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-schemas-terrain-transform-plan-md-21ed572370b7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Local terrain transformation plans</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-8" aria-controls="quarto-sidebar-section-8" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-8-label">Mixed documents</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-8" aria-labelledby="quarto-sidebar-section-8-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-architecture-readme-md-231d927c71d3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">architecture artifact conventions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-schemas-readme-md-443593e1f6cc.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">schemas artifact conventions</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-9" aria-controls="quarto-sidebar-section-9" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-9-label">Framework</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-9" aria-labelledby="quarto-sidebar-section-9-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-schemas-checkpoint-md-121f6ecbca53.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Checkpoint schema</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" aria-controls="quarto-sidebar-section-10" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-10-label">Decisions &amp; rationale</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-10" aria-labelledby="quarto-sidebar-section-10-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./part-decisions.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" aria-controls="quarto-sidebar-section-11" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-11-label">Project documents</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-11" aria-labelledby="quarto-sidebar-section-11-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-decisions-adr-0001-independent-local-first-studio-md-cec200930fa9.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">ADR-0001: Independent, local-first FG Studio</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-decisions-adr-0002-geospatial-tools-and-boundary-inputs-md-e6f7bbbf8c76.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">ADR-0002: Geospatial tool selection and boundary entry</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-decisions-adr-0003-reach-segments-and-inherited-buffers-md-36d74c36842c.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">ADR 0003: Reach segments and inherited Stream buffers</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-decisions-adr-0004-multi-segment-reach-selection-md-245bb4e4fe7e.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">ADR 0004: Multi-segment Reach creation and saved-Reach combinations</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-decisions-adr-0005-custom-segment-editing-md-da591e267fa3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">ADR 0005: One segment model, editing before or after assembly</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-decisions-adr-0006-dual-mode-developer-documentation-md-f73e1ea3a04e.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">ADR 0006: Human and agent development must remain interchangeable</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-decisions-adr-0007-iterative-terrain-acquisition-md-39bcf5ba0e87.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">ADR 0007: Iterative terrain acquisition and Survey Event assembly</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-decisions-adr-0008-study-analysis-crs-and-terrain-masks-md-823612eddc1d.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">ADR 0008: Study Area analysis CRS and terrain masks</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-decisions-adr-0009-nsrs-modernization-and-explicit-vertical-operations-md-47b8ddc17917.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">ADR 0009: NSRS modernization and explicit elevation operations</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" aria-controls="quarto-sidebar-section-12" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-12-label">Mixed documents</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-12" aria-labelledby="quarto-sidebar-section-12-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-decisions-readme-md-7b9b778edd39.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">decisions artifact conventions</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-13" aria-controls="quarto-sidebar-section-13" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-13-label">Governance &amp; workflows</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-13" aria-labelledby="quarto-sidebar-section-13-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./part-governance.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-14" aria-controls="quarto-sidebar-section-14" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-14-label">Project documents</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-14" aria-labelledby="quarto-sidebar-section-14-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-governance-documentation-review-2026-09-18-md-266667b33513.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Local hierarchy verification evidence</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-governance-documentation-review-2026-09-20-md-27da3d676496.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Reference persistence verification evidence</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-governance-legacy-derived-feature-audit-md-dc27558336c6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Legacy-derived feature compatibility audit</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-governance-navigation-pilot-2026-09-19-md-f2958be7ad99.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Agent navigation pilot <u+2014> 2026-09-19</u+2014></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-governance-verification-cleanup-2026-09-20-md-1e76e0cddd08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Verification evidence: 2026-09-20</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-workflows-developer-documentation-md-6f779d43cf8d.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Developer documentation: paired human and agent maintenance</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-workflows-legacy-derived-feature-compatibility-md-7458588a9cc4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Legacy-derived feature compatibility</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-workflows-r-spatial-md-a0a05fe1b353.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">R spatial processing</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-15" aria-controls="quarto-sidebar-section-15" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-15-label">Mixed documents</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-15" aria-labelledby="quarto-sidebar-section-15-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-agents-md-a54ff182c7e8.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Agent instructions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-governance-readme-md-9459f8a4e75b.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">governance artifact conventions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-governance-artifact-lifecycle-md-edba5d2742e2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Agentic-context artifact authority and lifecycle</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-workflows-readme-md-2d675b8734f3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">workflows artifact conventions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-workflows-complete-development-task-md-7ca505f3f194.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Complete a development task</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-workflows-r-package-development-md-335aaa6bd4bb.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">R package development</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-16" aria-controls="quarto-sidebar-section-16" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-16-label">Framework</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-16" aria-labelledby="quarto-sidebar-section-16-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-workflows-conversational-onboarding-md-f30e3fe77e05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Document requirements through conversation before implementation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-workflows-maintain-specification-consistency-md-b27daf0db3e7.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Consolidate decisions and keep the specification consistent</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-workflows-update-agentic-context-md-3f01b13bf438.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Update an existing reproducibleai scaffold</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-17" aria-controls="quarto-sidebar-section-17" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-17-label">Reference</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-17" aria-labelledby="quarto-sidebar-section-17-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-18" aria-controls="quarto-sidebar-section-18" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-18-label">Work in progress</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-18" aria-labelledby="quarto-sidebar-section-18-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./part-continuity.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-19" aria-controls="quarto-sidebar-section-19" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-19-label">Project documents</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-19" aria-labelledby="quarto-sidebar-section-19-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-checkpoints-archive-terrain-acquisition-before-downloads-2026-09-19-md-a7773789d5d3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Closed terrain checkpoint</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-checkpoints-archive-terrain-inspection-before-mosaic-design-2026-09-19-md-13c7f8f958c5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Closed terrain checkpoint</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-20" aria-controls="quarto-sidebar-section-20" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-20-label">Mixed documents</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-20" aria-labelledby="quarto-sidebar-section-20-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-checkpoints-current-readme-md-0ba8fcb98135.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">current artifact conventions</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-21" aria-controls="quarto-sidebar-section-21" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-21-label">Framework</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-21" aria-labelledby="quarto-sidebar-section-21-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-checkpoints-readme-md-15edbe0b5757.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">checkpoints artifact conventions</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-checkpoints-archive-readme-md-e71897fa1783.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">archive artifact conventions</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-22" aria-controls="quarto-sidebar-section-22" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-22-label">Other documents</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-22" aria-labelledby="quarto-sidebar-section-22-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-checkpoints-current-resume-connected-reference-md-4bab467a2afb.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Accepted checkpoint: connected-reference implementation</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-23" aria-controls="quarto-sidebar-section-23" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-23-label">Templates &amp; tools</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-23" aria-labelledby="quarto-sidebar-section-23-label" class="collapse list-unstyled sidebar-section depth2 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./part-reference.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Overview</span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-24" aria-controls="quarto-sidebar-section-24" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-24-label">Project documents</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-24" aria-labelledby="quarto-sidebar-section-24-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-performance-cross-sections-md-aa13d1d287e5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Cross-section qualification, performance and retained evidence</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-scripts-audit-cross-sections-r-a37cd6afb27d.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Developer source: audit-cross-sections.R</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-scripts-build-code-map-r-e731cec6011f.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Developer source: build-code-map.R</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-scripts-build-docs-r-159a198f3a05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Developer source: build-docs.R</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-scripts-build-docs-ps1-ebffdc864b5f.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Local build only. Does not publish GitHub Pages or change the analyst runtime.</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-scripts-capture-doc-screenshots-r-203915552a42.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Developer source: capture-doc-screenshots.R</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-scripts-check-code-map-r-680b8b5f6e9c.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Developer source: check-code-map.R</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-scripts-check-dem-download-live-r-10c98511dc67.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Developer source: check-dem-download-live.R</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-scripts-check-dem-inspection-local-r-a8294666b090.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Developer source: check-dem-inspection-local.R</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-scripts-check-docs-r-95deef4582e5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Developer source: check-docs.R</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-scripts-check-drainage-services-live-r-a5dc67414175.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Developer source: check-drainage-services-live.R</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-scripts-check-package-ps1-37379fa12360.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Run from fgstudio. Direct R invocation avoids this workstation’s processx pipe issue.</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-scripts-check-polygon-selection-live-r-61c41fe51659.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Developer source: check-polygon-selection-live.R</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-scripts-check-reach-local-r-2a4d82be9212.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Developer source: check-reach-local.R</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-scripts-check-reach-split-local-r-f82b3f8be698.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Developer source: check-reach-split-local.R</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-scripts-check-saved-boundary-corridor-r-696a96e00115.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Developer source: check-saved-boundary-corridor.R</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-scripts-check-stream-dem-files-live-r-afda2d70fc77.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Developer source: check-stream-dem-files-live.R</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-scripts-check-stream-services-live-r-aa89c59281ca.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Developer source: check-stream-services-live.R</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-scripts-check-survey-collections-live-r-508f29cf12b1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Developer source: check-survey-collections-live.R</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-scripts-check-tests-r-0c1fbb26b5b5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Developer source: check-tests.R</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-scripts-code-map-utils-r-f395af79a89c.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Developer source: code-map-utils.R</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-scripts-prepare-dev-r-f2406b0951cb.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Developer source: prepare-dev.R</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-scripts-query-code-map-r-64b4b49ea7c8.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Developer source: query-code-map.R</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-scripts-run-dev-r-83dc6d8d4a6f.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Developer source: run-dev.R</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-scripts-run-dev-ps1-dc8d04d0684f.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Always launch the analyst preview in a fresh R process, never a test session.</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-25" aria-controls="quarto-sidebar-section-25" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-25-label">Mixed documents</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-25" aria-labelledby="quarto-sidebar-section-25-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-scripts-readme-md-8a962f64929a.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">scripts artifact conventions</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-26" aria-controls="quarto-sidebar-section-26" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-26-label">Framework</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-26" aria-labelledby="quarto-sidebar-section-26-label" class="collapse list-unstyled sidebar-section depth3 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-checkpoints-template-md-ce7760ab80c5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Checkpoint: Short task name</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-decisions-template-md-6fa85850446a.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">ADR-NNNN: Title</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-27" aria-controls="quarto-sidebar-section-27" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-27-label">Other documents</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-27" aria-labelledby="quarto-sidebar-section-27-label" class="collapse list-unstyled sidebar-section depth3 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-scripts-audit-reference-support-r-ed60321e23ae.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Developer source: audit-reference-support.R</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./catalogue.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Find</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+        
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item">Reference</li><li class="breadcrumb-item"><a href="./part-reference.html">Templates &amp; tools</a></li><li class="breadcrumb-item"><a href="./artifact-dev-scripts-audit-reference-support-r-ed60321e23ae.html">Other documents</a></li><li class="breadcrumb-item"><a href="./artifact-dev-scripts-audit-reference-support-r-ed60321e23ae.html">Developer source: audit-reference-support.R</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Developer source: audit-reference-support.R</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="spec-book-guidance callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Book guidance
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Reading group (declared):</strong> Other documents. This organizes reading; it does not establish origin or acceptance. <strong>Declared reading role:</strong> Consult the source’s explicit status; inclusion implies no acceptance or conformance</p>
+<p>This document is read within the templates &amp; tools part. The source below is reproduced in full; its explicit status and authority remain decisive. Source displayed as reference text; not executed.</p>
+<p><strong>Source:</strong> <a href="sources/dev/scripts/audit-reference-support.R">dev/scripts/audit-reference-support.R</a></p>
+<p>Source provenance unclassified; not recorded as seeded. All source remains project-owned. Provenance does not establish acceptance, implementation, or overwrite permission.</p>
+<details class="spec-book-details">
+<summary>
+Source details
+</summary>
+<p>Base commit: 98b5ace2b315df099faf7e95701c7c22afcc5a94. Working-tree change: yes.</p>
+<p>Source SHA-256: <code>aa271d11cd6adfee8c65002c2a4a240ed8dfcfa773febdc3b961af1dae5ea804</code>.</p>
+<p>Current baseline comparison: unassessed. Recorded disposition: unclassified.</p>
+</details>
+</div>
+</div>
+<div class="spec-source-reference">
+<div class="spec-source-label">
+<p>Source content</p>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Opt-in, read-only qualification of the current metre-grid REM/reference recipe.</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Run from fgstudio: Rscript dev/scripts/audit-reference-support.R STORE STUDY EVENT OUTPUT MODE</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co"># MODE: inventory, kernel, reach, junctions, all. OUTPUT must be a new directory.</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Native diagnostics only: no Study publication, accepted frame or production</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co"># source priority is established. Parent/child priority runs are sensitivity cases.</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Geometry helpers use the package's native Voronoi/weighted-path method;</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co"># these are qualification witnesses, not an alternate application producer.</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Native finite-neighborhood qualification recipe; not an app producer.</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>audit_supported_rem <span class="ot">&lt;-</span> <span class="cf">function</span>(dem,pool,area,halo,prefix) {</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>  target<span class="ot">&lt;-</span>terra<span class="sc">::</span><span class="fu">crop</span>(dem,area,<span class="at">snap=</span><span class="st">'out'</span>,<span class="at">extend=</span><span class="cn">TRUE</span>)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>  e<span class="ot">&lt;-</span>terra<span class="sc">::</span><span class="fu">ext</span>(target);h<span class="ot">&lt;-</span>halo<span class="sc">*</span>terra<span class="sc">::</span><span class="fu">res</span>(target)</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>  e<span class="ot">&lt;-</span>terra<span class="sc">::</span><span class="fu">ext</span>(terra<span class="sc">::</span><span class="fu">xmin</span>(e)<span class="sc">-</span>h[<span class="dv">1</span>],terra<span class="sc">::</span><span class="fu">xmax</span>(e)<span class="sc">+</span>h[<span class="dv">1</span>],terra<span class="sc">::</span><span class="fu">ymin</span>(e)<span class="sc">-</span>h[<span class="dv">2</span>],terra<span class="sc">::</span><span class="fu">ymax</span>(e)<span class="sc">+</span>h[<span class="dv">2</span>])</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>  grid<span class="ot">&lt;-</span>terra<span class="sc">::</span><span class="fu">rast</span>(<span class="at">nrows=</span><span class="fu">nrow</span>(target)<span class="sc">+</span><span class="dv">2</span><span class="sc">*</span>halo,<span class="at">ncols=</span><span class="fu">ncol</span>(target)<span class="sc">+</span><span class="dv">2</span><span class="sc">*</span>halo,<span class="at">ext=</span>e,<span class="at">crs=</span>terra<span class="sc">::</span><span class="fu">crs</span>(dem))</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>  support<span class="ot">&lt;-</span>sf<span class="sc">::</span><span class="fu">st_as_sfc</span>(sf<span class="sc">::</span><span class="fu">st_bbox</span>(<span class="fu">c</span>(<span class="at">xmin=</span>terra<span class="sc">::</span><span class="fu">xmin</span>(e)<span class="sc">-</span><span class="dv">150</span>,<span class="at">ymin=</span>terra<span class="sc">::</span><span class="fu">ymin</span>(e)<span class="sc">-</span><span class="dv">150</span>,</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">xmax=</span>terra<span class="sc">::</span><span class="fu">xmax</span>(e)<span class="sc">+</span><span class="dv">150</span>,<span class="at">ymax=</span>terra<span class="sc">::</span><span class="fu">ymax</span>(e)<span class="sc">+</span><span class="dv">150</span>),<span class="at">crs=</span>sf<span class="sc">::</span><span class="fu">st_crs</span>(dem)))</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>  points<span class="ot">&lt;-</span>pool[<span class="fu">lengths</span>(sf<span class="sc">::</span><span class="fu">st_intersects</span>(pool,support))<span class="sc">&gt;</span><span class="dv">0</span>,]</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stopifnot</span>(<span class="fu">nrow</span>(points)<span class="sc">&gt;</span><span class="dv">0</span>,<span class="fu">all</span>(<span class="fu">is.finite</span>(points<span class="sc">$</span>Z)))</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>  raw<span class="ot">&lt;-</span>terra<span class="sc">::</span><span class="fu">interpIDW</span>(grid,<span class="fu">as.matrix</span>(sf<span class="sc">::</span><span class="fu">st_drop_geometry</span>(points)[,<span class="fu">c</span>(<span class="st">'POINT_X'</span>,<span class="st">'POINT_Y'</span>,<span class="st">'Z'</span>)]),</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>    <span class="at">radius=</span><span class="dv">150</span>,<span class="at">filename=</span><span class="fu">paste0</span>(prefix,<span class="st">'-idw.tif'</span>),<span class="at">overwrite=</span><span class="cn">TRUE</span>)</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>  trend<span class="ot">&lt;-</span>terra<span class="sc">::</span><span class="fu">focal</span>(raw,<span class="dv">55</span>,<span class="at">fun=</span><span class="st">'mean'</span>,<span class="at">na.rm=</span><span class="cn">TRUE</span>,</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>    <span class="at">filename=</span><span class="fu">paste0</span>(prefix,<span class="st">'-trend.tif'</span>),<span class="at">overwrite=</span><span class="cn">TRUE</span>)</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>  terra<span class="sc">::</span><span class="fu">writeRaster</span>(target<span class="sc">-</span>terra<span class="sc">::</span><span class="fu">crop</span>(trend,target)<span class="sc">+</span><span class="dv">100</span>,<span class="fu">paste0</span>(prefix,<span class="st">'-rem.tif'</span>),<span class="at">overwrite=</span><span class="cn">TRUE</span>)</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>audit_orient <span class="ot">&lt;-</span> <span class="cf">function</span>(line,start) {</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>  xy<span class="ot">&lt;-</span>sf<span class="sc">::</span><span class="fu">st_coordinates</span>(line)[,<span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>,drop<span class="ot">=</span><span class="cn">FALSE</span>];p<span class="ot">&lt;-</span>sf<span class="sc">::</span><span class="fu">st_coordinates</span>(start)[<span class="dv">1</span>,<span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>]</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span>(<span class="fu">sum</span>((xy[<span class="dv">1</span>,]<span class="sc">-</span>p)<span class="sc">^</span><span class="dv">2</span>)<span class="sc">&gt;</span><span class="fu">sum</span>((<span class="fu">tail</span>(xy,<span class="dv">1</span>)<span class="sc">-</span>p)<span class="sc">^</span><span class="dv">2</span>))line<span class="ot">&lt;-</span>sf<span class="sc">::</span><span class="fu">st_reverse</span>(line)</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>  line</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>audit_junction <span class="ot">&lt;-</span> <span class="cf">function</span>(polygon,anchors,<span class="at">spacing=</span><span class="dv">2</span>) {</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>  crs<span class="ot">&lt;-</span>sf<span class="sc">::</span><span class="fu">st_crs</span>(polygon);xy<span class="ot">&lt;-</span><span class="cf">function</span>(x)sf<span class="sc">::</span><span class="fu">st_coordinates</span>(x)[,<span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>,drop<span class="ot">=</span><span class="cn">FALSE</span>]</span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>  components<span class="ot">&lt;-</span><span class="fu">suppressWarnings</span>(sf<span class="sc">::</span><span class="fu">st_cast</span>(sf<span class="sc">::</span><span class="fu">st_union</span>(sf<span class="sc">::</span><span class="fu">st_geometry</span>(polygon)),<span class="st">'POLYGON'</span>))</span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>  keep<span class="ot">&lt;-</span><span class="fu">vapply</span>(<span class="fu">seq_along</span>(components),<span class="cf">function</span>(i)<span class="fu">all</span>(<span class="fu">lengths</span>(sf<span class="sc">::</span><span class="fu">st_covered_by</span>(anchors,components[i]))<span class="sc">&gt;</span><span class="dv">0</span>),<span class="fu">logical</span>(<span class="dv">1</span>))</span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span>(<span class="fu">sum</span>(keep)<span class="sc">!=</span><span class="dv">1</span>L)<span class="fu">stop</span>(<span class="st">'No unique channel component covers all three branch controls.'</span>)</span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>  polygon<span class="ot">&lt;-</span>components[keep]</span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>  sk<span class="ot">&lt;-</span>centerline<span class="sc">::</span><span class="fu">cnt_skeleton</span>(sf<span class="sc">::</span><span class="fu">st_segmentize</span>(polygon,spacing),<span class="at">keep=</span><span class="dv">1</span>)</span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>  sk<span class="ot">&lt;-</span><span class="fu">suppressWarnings</span>(sf<span class="sc">::</span><span class="fu">st_intersection</span>(sk,polygon))</span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a>  sk<span class="ot">&lt;-</span><span class="fu">suppressWarnings</span>(sf<span class="sc">::</span><span class="fu">st_cast</span>(sf<span class="sc">::</span><span class="fu">st_collection_extract</span>(sk,<span class="st">'LINESTRING'</span>),<span class="st">'LINESTRING'</span>))</span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>  sk<span class="ot">&lt;-</span>sk[<span class="sc">!</span>sf<span class="sc">::</span><span class="fu">st_is_empty</span>(sk)<span class="sc">&amp;</span><span class="fu">as.numeric</span>(sf<span class="sc">::</span><span class="fu">st_length</span>(sk))<span class="sc">&gt;</span><span class="dv">0</span>]</span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>  sk<span class="ot">&lt;-</span><span class="fu">suppressWarnings</span>(sf<span class="sc">::</span><span class="fu">st_cast</span>(sf<span class="sc">::</span><span class="fu">st_union</span>(sk),<span class="st">'LINESTRING'</span>))</span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>  parent<span class="ot">&lt;-</span><span class="fu">audit_orient</span>(centerline<span class="sc">::</span><span class="fu">cnt_path</span>(sk,anchors[<span class="dv">1</span>],anchors[<span class="dv">2</span>]),anchors[<span class="dv">1</span>])</span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>  route<span class="ot">&lt;-</span><span class="fu">audit_orient</span>(centerline<span class="sc">::</span><span class="fu">cnt_path</span>(sk,anchors[<span class="dv">1</span>],anchors[<span class="dv">3</span>]),anchors[<span class="dv">1</span>])</span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>  common<span class="ot">&lt;-</span><span class="fu">suppressWarnings</span>(sf<span class="sc">::</span><span class="fu">st_intersection</span>(parent,route))</span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span>(sf<span class="sc">::</span><span class="fu">st_geometry_type</span>(common)<span class="sc">==</span><span class="st">'MULTILINESTRING'</span>)common<span class="ot">&lt;-</span>sf<span class="sc">::</span><span class="fu">st_line_merge</span>(common)</span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span>(<span class="fu">length</span>(common)<span class="sc">!=</span><span class="dv">1</span><span class="sc">||</span>sf<span class="sc">::</span><span class="fu">st_geometry_type</span>(common)<span class="sc">!=</span><span class="st">'LINESTRING'</span>)<span class="fu">stop</span>(<span class="st">'Shared branch path is ambiguous.'</span>)</span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a>  common<span class="ot">&lt;-</span><span class="fu">audit_orient</span>(common,anchors[<span class="dv">1</span>]);node<span class="ot">&lt;-</span>sf<span class="sc">::</span><span class="fu">st_sfc</span>(sf<span class="sc">::</span><span class="fu">st_point</span>(<span class="fu">as.numeric</span>(<span class="fu">tail</span>(<span class="fu">xy</span>(common),<span class="dv">1</span>))),<span class="at">crs=</span>crs)</span>
+<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a>  <span class="co"># The point is an existing shared skeleton vertex, not a nearest-line snap.</span></span>
+<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a>  arm<span class="ot">&lt;-</span><span class="cf">function</span>(line,from_node) {</span>
+<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a>    d<span class="ot">&lt;-</span><span class="fu">sqrt</span>(<span class="fu">rowSums</span>((<span class="fu">xy</span>(line)<span class="sc">-</span><span class="fu">matrix</span>(<span class="fu">as.numeric</span>(<span class="fu">xy</span>(node)),<span class="fu">nrow</span>(<span class="fu">xy</span>(line)),<span class="dv">2</span>,<span class="at">byrow=</span><span class="cn">TRUE</span>))<span class="sc">^</span><span class="dv">2</span>))</span>
+<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a>    index<span class="ot">&lt;-</span><span class="fu">which</span>(d<span class="sc">&lt;=</span><span class="fl">1e-7</span>)</span>
+<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span>(<span class="fu">length</span>(index)<span class="sc">!=</span><span class="dv">1</span>)<span class="fu">stop</span>(<span class="st">'The shared skeleton node is not an exact unique route vertex.'</span>)</span>
+<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a>    coords<span class="ot">&lt;-</span><span class="cf">if</span>(from_node)<span class="fu">xy</span>(line)[index<span class="sc">:</span><span class="fu">nrow</span>(<span class="fu">xy</span>(line)),,drop<span class="ot">=</span><span class="cn">FALSE</span>] <span class="cf">else</span> <span class="fu">xy</span>(line)[<span class="dv">1</span><span class="sc">:</span>index,,drop<span class="ot">=</span><span class="cn">FALSE</span>]</span>
+<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span>(<span class="fu">nrow</span>(coords)<span class="sc">&lt;</span><span class="dv">2</span>)<span class="fu">stop</span>(<span class="st">'A junction arm collapsed.'</span>)</span>
+<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a>    sf<span class="sc">::</span><span class="fu">st_sfc</span>(sf<span class="sc">::</span><span class="fu">st_linestring</span>(coords),<span class="at">crs=</span>crs)</span>
+<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a>  arms<span class="ot">&lt;-</span>sf<span class="sc">::</span><span class="fu">st_sf</span>(<span class="at">role=</span><span class="fu">c</span>(<span class="st">'parent_downstream'</span>,<span class="st">'parent_upstream'</span>,<span class="st">'tributary'</span>),</span>
+<span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a>    <span class="at">geometry=</span><span class="fu">c</span>(<span class="fu">arm</span>(parent,<span class="cn">FALSE</span>),<span class="fu">arm</span>(parent,<span class="cn">TRUE</span>),<span class="fu">arm</span>(route,<span class="cn">TRUE</span>)))</span>
+<span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span>(<span class="sc">!</span><span class="fu">all</span>(sf<span class="sc">::</span><span class="fu">st_is_simple</span>(arms)) <span class="sc">||</span> <span class="fu">any</span>(<span class="fu">lengths</span>(sf<span class="sc">::</span><span class="fu">st_covered_by</span>(arms,sf<span class="sc">::</span><span class="fu">st_buffer</span>(polygon,<span class="fl">1e-6</span>)))<span class="sc">==</span><span class="dv">0</span>))</span>
+<span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a>    <span class="fu">stop</span>(<span class="st">'Junction paths are not simple and contained.'</span>)</span>
+<span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1"></a>  length_sum<span class="ot">&lt;-</span><span class="fu">sum</span>(<span class="fu">as.numeric</span>(sf<span class="sc">::</span><span class="fu">st_length</span>(arms)))</span>
+<span id="cb1-63"><a href="#cb1-63" aria-hidden="true" tabindex="-1"></a>  unique_length<span class="ot">&lt;-</span><span class="fu">as.numeric</span>(sf<span class="sc">::</span><span class="fu">st_length</span>(sf<span class="sc">::</span><span class="fu">st_union</span>(sf<span class="sc">::</span><span class="fu">st_geometry</span>(arms))))</span>
+<span id="cb1-64"><a href="#cb1-64" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span>(<span class="fu">abs</span>(length_sum<span class="sc">-</span>unique_length)<span class="sc">&gt;</span><span class="fl">1e-6</span>)<span class="fu">stop</span>(<span class="st">'Owned junction paths duplicate length.'</span>)</span>
+<span id="cb1-65"><a href="#cb1-65" aria-hidden="true" tabindex="-1"></a>  <span class="fu">list</span>(<span class="at">arms=</span>arms,<span class="at">node=</span>sf<span class="sc">::</span><span class="fu">st_sf</span>(<span class="at">geometry=</span>node),<span class="at">polygon=</span>sf<span class="sc">::</span><span class="fu">st_sf</span>(<span class="at">geometry=</span>polygon),</span>
+<span id="cb1-66"><a href="#cb1-66" aria-hidden="true" tabindex="-1"></a>    <span class="at">anchors=</span>sf<span class="sc">::</span><span class="fu">st_sf</span>(<span class="at">role=</span><span class="fu">c</span>(<span class="st">'parent_downstream'</span>,<span class="st">'parent_upstream'</span>,<span class="st">'tributary'</span>),<span class="at">geometry=</span>anchors),</span>
+<span id="cb1-67"><a href="#cb1-67" aria-hidden="true" tabindex="-1"></a>    <span class="at">diagnostics=</span><span class="fu">data.frame</span>(<span class="at">connected_arms=</span><span class="dv">3</span>L,<span class="at">duplicate_length_m=</span>length_sum<span class="sc">-</span>unique_length,</span>
+<span id="cb1-68"><a href="#cb1-68" aria-hidden="true" tabindex="-1"></a>      <span class="at">total_length_m=</span>length_sum,<span class="at">status=</span><span class="st">'LOCAL_TOPOLOGY_CANDIDATE'</span>))</span>
+<span id="cb1-69"><a href="#cb1-69" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-70"><a href="#cb1-70" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-71"><a href="#cb1-71" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-72"><a href="#cb1-72" aria-hidden="true" tabindex="-1"></a>audit_reference_reaches <span class="ot">&lt;-</span> <span class="cf">function</span>(s,out) {</span>
+<span id="cb1-73"><a href="#cb1-73" aria-hidden="true" tabindex="-1"></a>  rows<span class="ot">&lt;-</span><span class="fu">list</span>();cases<span class="ot">&lt;-</span><span class="fu">list</span>()</span>
+<span id="cb1-74"><a href="#cb1-74" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span>(id <span class="cf">in</span> <span class="fu">names</span>(s<span class="sc">$</span>bundle)) {</span>
+<span id="cb1-75"><a href="#cb1-75" aria-hidden="true" tabindex="-1"></a>    bundle<span class="ot">&lt;-</span>s<span class="sc">$</span>bundle[[id]];lines<span class="ot">&lt;-</span>bundle<span class="sc">$</span>flowline<span class="sc">$</span>flowlines[<span class="fu">order</span>(bundle<span class="sc">$</span>flowline<span class="sc">$</span>flowlines<span class="sc">$</span>reach_order),]</span>
+<span id="cb1-76"><a href="#cb1-76" aria-hidden="true" tabindex="-1"></a>    dem<span class="ot">&lt;-</span><span class="fu">rast</span>(bundle<span class="sc">$</span>dem);crs<span class="ot">&lt;-</span><span class="fu">st_crs</span>(lines);pool<span class="ot">&lt;-</span>s<span class="sc">$</span>points[s<span class="sc">$</span>points<span class="sc">$</span>stream_id<span class="sc">==</span>id,]</span>
+<span id="cb1-77"><a href="#cb1-77" aria-hidden="true" tabindex="-1"></a>    path<span class="ot">&lt;-</span><span class="fu">st_sfc</span>(<span class="fu">st_linestring</span>(fluvgeo<span class="sc">:::</span><span class="fu">ordered_flowline_coordinates</span>(lines)),<span class="at">crs=</span>crs)</span>
+<span id="cb1-78"><a href="#cb1-78" aria-hidden="true" tabindex="-1"></a>    total<span class="ot">&lt;-</span><span class="fu">as.numeric</span>(<span class="fu">st_length</span>(path))</span>
+<span id="cb1-79"><a href="#cb1-79" aria-hidden="true" tabindex="-1"></a>    segment<span class="ot">&lt;-</span><span class="cf">function</span>(a,b)<span class="fu">st_sf</span>(<span class="at">geometry=</span>lwgeom<span class="sc">::</span><span class="fu">st_linesubstring</span>(path,a<span class="sc">/</span>total,b<span class="sc">/</span>total))</span>
+<span id="cb1-80"><a href="#cb1-80" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span>(j <span class="cf">in</span> <span class="fu">seq_len</span>(<span class="fu">nrow</span>(lines)<span class="sc">-</span><span class="dv">1</span>L)) {</span>
+<span id="cb1-81"><a href="#cb1-81" aria-hidden="true" tabindex="-1"></a>      m<span class="ot">&lt;-</span><span class="fu">sum</span>(lines<span class="sc">$</span>length_m[<span class="fu">seq_len</span>(j)]);boundary<span class="ot">&lt;-</span><span class="fu">st_line_interpolate</span>(path,m)</span>
+<span id="cb1-82"><a href="#cb1-82" aria-hidden="true" tabindex="-1"></a>      key<span class="ot">&lt;-</span><span class="fu">paste</span>(id,j,<span class="at">sep=</span><span class="st">'-'</span>);prefix<span class="ot">&lt;-</span><span class="fu">file.path</span>(out,<span class="fu">paste0</span>(<span class="st">'boundary-'</span>,key))</span>
+<span id="cb1-83"><a href="#cb1-83" aria-hidden="true" tabindex="-1"></a>      domain<span class="ot">&lt;-</span><span class="fu">st_buffer</span>(<span class="fu">segment</span>(m<span class="dv">-550</span>,m<span class="sc">+</span><span class="dv">550</span>),<span class="dv">160</span>,<span class="at">endCapStyle=</span><span class="st">'FLAT'</span>)</span>
+<span id="cb1-84"><a href="#cb1-84" aria-hidden="true" tabindex="-1"></a>      rem<span class="ot">&lt;-</span><span class="fu">audit_supported_rem</span>(dem,pool,domain,<span class="dv">27</span>,prefix)</span>
+<span id="cb1-85"><a href="#cb1-85" aria-hidden="true" tabindex="-1"></a>      valid_count<span class="ot">&lt;-</span><span class="fu">focal</span>(<span class="sc">!</span><span class="fu">is.na</span>(<span class="fu">rast</span>(<span class="fu">paste0</span>(prefix,<span class="st">'-idw.tif'</span>))),<span class="dv">55</span>,<span class="at">fun=</span><span class="st">'sum'</span>,<span class="at">na.rm=</span><span class="cn">TRUE</span>,</span>
+<span id="cb1-86"><a href="#cb1-86" aria-hidden="true" tabindex="-1"></a>        <span class="at">filename=</span><span class="fu">paste0</span>(prefix,<span class="st">'-counts.tif'</span>),<span class="at">overwrite=</span><span class="cn">TRUE</span>)</span>
+<span id="cb1-87"><a href="#cb1-87" aria-hidden="true" tabindex="-1"></a>      <span class="cf">for</span>(extension <span class="cf">in</span> <span class="fu">c</span>(<span class="dv">200</span>,<span class="dv">400</span>)) {</span>
+<span id="cb1-88"><a href="#cb1-88" aria-hidden="true" tabindex="-1"></a>        refs<span class="ot">&lt;-</span>channels<span class="ot">&lt;-</span><span class="fu">list</span>();reason<span class="ot">&lt;-</span><span class="st">''</span></span>
+<span id="cb1-89"><a href="#cb1-89" aria-hidden="true" tabindex="-1"></a>        result<span class="ot">&lt;-</span><span class="fu">tryCatch</span>({</span>
+<span id="cb1-90"><a href="#cb1-90" aria-hidden="true" tabindex="-1"></a>          <span class="cf">for</span>(side <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>) {</span>
+<span id="cb1-91"><a href="#cb1-91" aria-hidden="true" tabindex="-1"></a>            a<span class="ot">&lt;-</span><span class="cf">if</span>(side<span class="sc">==</span><span class="dv">1</span>)m<span class="dv">-100</span><span class="sc">-</span>extension <span class="cf">else</span> m<span class="sc">-</span>extension</span>
+<span id="cb1-92"><a href="#cb1-92" aria-hidden="true" tabindex="-1"></a>            b<span class="ot">&lt;-</span><span class="cf">if</span>(side<span class="sc">==</span><span class="dv">1</span>)m<span class="sc">+</span>extension <span class="cf">else</span> m<span class="sc">+</span><span class="dv">100</span><span class="sc">+</span>extension</span>
+<span id="cb1-93"><a href="#cb1-93" aria-hidden="true" tabindex="-1"></a>            l<span class="ot">&lt;-</span><span class="fu">segment</span>(a,b);mask<span class="ot">&lt;-</span><span class="fu">st_buffer</span>(l,<span class="dv">160</span>,<span class="at">endCapStyle=</span><span class="st">'FLAT'</span>)</span>
+<span id="cb1-94"><a href="#cb1-94" aria-hidden="true" tabindex="-1"></a>          foot<span class="ot">&lt;-</span>fluvgeo<span class="sc">::</span><span class="fu">water_surface_extents</span>(<span class="fu">crop</span>(rem,<span class="fu">vect</span>(mask),<span class="at">mask=</span><span class="cn">TRUE</span>),l,<span class="dv">103</span>,<span class="dv">109</span>)</span>
+<span id="cb1-95"><a href="#cb1-95" aria-hidden="true" tabindex="-1"></a>          region<span class="ot">&lt;-</span>fluvgeo<span class="sc">::</span><span class="fu">cross_section_regions</span>(l,foot<span class="sc">$</span>channel_outer,foot<span class="sc">$</span>channel_outer,<span class="dv">2</span>,<span class="dv">2</span>)</span>
+<span id="cb1-96"><a href="#cb1-96" aria-hidden="true" tabindex="-1"></a>            ref<span class="ot">&lt;-</span>region<span class="sc">$</span>centerlines[region<span class="sc">$</span>centerlines<span class="sc">$</span>region<span class="sc">==</span><span class="st">'channel'</span>,]</span>
+<span id="cb1-97"><a href="#cb1-97" aria-hidden="true" tabindex="-1"></a>          <span class="cf">if</span>(<span class="fu">nrow</span>(ref)<span class="sc">!=</span><span class="dv">1</span> <span class="sc">||</span> <span class="fu">any</span>(region<span class="sc">$</span>diagnostics<span class="sc">$</span>route_fragment_fallback[region<span class="sc">$</span>diagnostics<span class="sc">$</span>region<span class="sc">==</span><span class="st">'channel'</span>])) {</span>
+<span id="cb1-98"><a href="#cb1-98" aria-hidden="true" tabindex="-1"></a>            <span class="fu">saveRDS</span>(<span class="fu">list</span>(<span class="at">line=</span>l,<span class="at">footprints=</span>foot,<span class="at">regions=</span>region),</span>
+<span id="cb1-99"><a href="#cb1-99" aria-hidden="true" tabindex="-1"></a>              <span class="fu">paste0</span>(prefix,<span class="st">'-'</span>,extension,<span class="st">'-side-'</span>,side,<span class="st">'-context-diagnostic.rds'</span>))</span>
+<span id="cb1-100"><a href="#cb1-100" aria-hidden="true" tabindex="-1"></a>            <span class="fu">stop</span>(<span class="st">'Processing context has no single complete channel route; inspect owned-core/component evidence.'</span>)</span>
+<span id="cb1-101"><a href="#cb1-101" aria-hidden="true" tabindex="-1"></a>          }</span>
+<span id="cb1-102"><a href="#cb1-102" aria-hidden="true" tabindex="-1"></a>            refs[[side]]<span class="ot">&lt;-</span>ref;channels[[side]]<span class="ot">&lt;-</span>region<span class="sc">$</span>channel_footprint</span>
+<span id="cb1-103"><a href="#cb1-103" aria-hidden="true" tabindex="-1"></a>          }</span>
+<span id="cb1-104"><a href="#cb1-104" aria-hidden="true" tabindex="-1"></a>          controls<span class="ot">&lt;-</span><span class="fu">st_line_interpolate</span>(path,m<span class="sc">+</span><span class="fu">c</span>(<span class="sc">-</span><span class="dv">50</span>,<span class="dv">50</span>))</span>
+<span id="cb1-105"><a href="#cb1-105" aria-hidden="true" tabindex="-1"></a>          core<span class="ot">&lt;-</span><span class="fu">lapply</span>(refs,<span class="cf">function</span>(ref) {</span>
+<span id="cb1-106"><a href="#cb1-106" aria-hidden="true" tabindex="-1"></a>            f<span class="ot">&lt;-</span><span class="fu">as.numeric</span>(<span class="fu">st_line_project</span>(<span class="fu">st_geometry</span>(ref),controls))<span class="sc">/</span><span class="fu">as.numeric</span>(<span class="fu">st_length</span>(ref))</span>
+<span id="cb1-107"><a href="#cb1-107" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span>(f[<span class="dv">1</span>]<span class="sc">&gt;=</span>f[<span class="dv">2</span>])<span class="fu">stop</span>(<span class="st">'Ambiguous or reversed central reference interval.'</span>)</span>
+<span id="cb1-108"><a href="#cb1-108" aria-hidden="true" tabindex="-1"></a>            lwgeom<span class="sc">::</span><span class="fu">st_linesubstring</span>(<span class="fu">st_geometry</span>(ref),f[<span class="dv">1</span>],f[<span class="dv">2</span>])</span>
+<span id="cb1-109"><a href="#cb1-109" aria-hidden="true" tabindex="-1"></a>          })</span>
+<span id="cb1-110"><a href="#cb1-110" aria-hidden="true" tabindex="-1"></a>          samples<span class="ot">&lt;-</span><span class="fu">lapply</span>(core,<span class="cf">function</span>(x)<span class="fu">st_cast</span>(<span class="fu">st_line_sample</span>(x,<span class="at">n=</span><span class="dv">101</span>),<span class="st">'POINT'</span>))</span>
+<span id="cb1-111"><a href="#cb1-111" aria-hidden="true" tabindex="-1"></a>          offset<span class="ot">&lt;-</span><span class="fu">c</span>(<span class="fu">as.numeric</span>(<span class="fu">st_distance</span>(samples[[<span class="dv">1</span>]],core[[<span class="dv">2</span>]])),<span class="fu">as.numeric</span>(<span class="fu">st_distance</span>(samples[[<span class="dv">2</span>]],core[[<span class="dv">1</span>]])))</span>
+<span id="cb1-112"><a href="#cb1-112" aria-hidden="true" tabindex="-1"></a>          cuts<span class="ot">&lt;-</span><span class="fu">lapply</span>(refs,<span class="cf">function</span>(x)<span class="fu">st_line_interpolate</span>(<span class="fu">st_geometry</span>(x),<span class="fu">as.numeric</span>(<span class="fu">st_line_project</span>(<span class="fu">st_geometry</span>(x),boundary))))</span>
+<span id="cb1-113"><a href="#cb1-113" aria-hidden="true" tabindex="-1"></a>          counts<span class="ot">&lt;-</span><span class="fu">unlist</span>(<span class="fu">lapply</span>(samples,<span class="cf">function</span>(x)terra<span class="sc">::</span><span class="fu">extract</span>(valid_count,<span class="fu">vect</span>(x))[,<span class="dv">2</span>]))</span>
+<span id="cb1-114"><a href="#cb1-114" aria-hidden="true" tabindex="-1"></a>          values<span class="ot">&lt;-</span><span class="fu">unlist</span>(<span class="fu">lapply</span>(samples,<span class="cf">function</span>(x)terra<span class="sc">::</span><span class="fu">extract</span>(dem,<span class="fu">vect</span>(x))[,<span class="dv">2</span>]))</span>
+<span id="cb1-115"><a href="#cb1-115" aria-hidden="true" tabindex="-1"></a>          <span class="fu">list</span>(<span class="at">refs=</span>refs,<span class="at">channels=</span>channels,<span class="at">cores=</span>core,<span class="at">cuts=</span>cuts,</span>
+<span id="cb1-116"><a href="#cb1-116" aria-hidden="true" tabindex="-1"></a>            <span class="at">gap=</span><span class="fu">as.numeric</span>(<span class="fu">st_distance</span>(cuts[[<span class="dv">1</span>]],cuts[[<span class="dv">2</span>]])),<span class="at">median=</span><span class="fu">median</span>(offset),<span class="at">max=</span><span class="fu">max</span>(offset),</span>
+<span id="cb1-117"><a href="#cb1-117" aria-hidden="true" tabindex="-1"></a>            <span class="at">length_difference=</span><span class="fu">abs</span>(<span class="fu">diff</span>(<span class="fu">vapply</span>(core,<span class="cf">function</span>(x)<span class="fu">as.numeric</span>(<span class="fu">st_length</span>(x)),<span class="fu">numeric</span>(<span class="dv">1</span>)))),</span>
+<span id="cb1-118"><a href="#cb1-118" aria-hidden="true" tabindex="-1"></a>            <span class="at">focal_min=</span><span class="fu">min</span>(counts,<span class="at">na.rm=</span><span class="cn">TRUE</span>),<span class="at">missing_samples=</span><span class="fu">sum</span>(<span class="sc">!</span><span class="fu">is.finite</span>(values)<span class="sc">|!</span><span class="fu">is.finite</span>(counts)))</span>
+<span id="cb1-119"><a href="#cb1-119" aria-hidden="true" tabindex="-1"></a>        },<span class="at">error=</span><span class="cf">function</span>(e)e)</span>
+<span id="cb1-120"><a href="#cb1-120" aria-hidden="true" tabindex="-1"></a>        tag<span class="ot">&lt;-</span><span class="fu">paste</span>(key,extension,<span class="at">sep=</span><span class="st">'-'</span>);ok<span class="ot">&lt;-</span><span class="sc">!</span><span class="fu">inherits</span>(result,<span class="st">'error'</span>)</span>
+<span id="cb1-121"><a href="#cb1-121" aria-hidden="true" tabindex="-1"></a>        rows[[tag]]<span class="ot">&lt;-</span><span class="fu">data.frame</span>(<span class="at">stream=</span>bundle<span class="sc">$</span>stream_name,<span class="at">downstream=</span>lines<span class="sc">$</span>ReachName[j],<span class="at">upstream=</span>lines<span class="sc">$</span>ReachName[j<span class="sc">+</span><span class="dv">1</span>],</span>
+<span id="cb1-122"><a href="#cb1-122" aria-hidden="true" tabindex="-1"></a>          <span class="at">extension_m=</span>extension,<span class="at">success=</span>ok,<span class="at">reason=</span><span class="cf">if</span>(ok)<span class="st">''</span> <span class="cf">else</span> <span class="fu">conditionMessage</span>(result),</span>
+<span id="cb1-123"><a href="#cb1-123" aria-hidden="true" tabindex="-1"></a>          <span class="at">boundary_gap_m=</span><span class="cf">if</span>(ok)result<span class="sc">$</span>gap <span class="cf">else</span> <span class="cn">NA_real_</span>,<span class="at">median_100m_core_offset_m=</span><span class="cf">if</span>(ok)result<span class="sc">$</span>median <span class="cf">else</span> <span class="cn">NA_real_</span>,</span>
+<span id="cb1-124"><a href="#cb1-124" aria-hidden="true" tabindex="-1"></a>          <span class="at">max_100m_core_offset_m=</span><span class="cf">if</span>(ok)result<span class="sc">$</span>max <span class="cf">else</span> <span class="cn">NA_real_</span>,<span class="at">core_length_difference_m=</span><span class="cf">if</span>(ok)result<span class="sc">$</span>length_difference <span class="cf">else</span> <span class="cn">NA_real_</span>,</span>
+<span id="cb1-125"><a href="#cb1-125" aria-hidden="true" tabindex="-1"></a>          <span class="at">minimum_focal_valid_count=</span><span class="cf">if</span>(ok)result<span class="sc">$</span>focal_min <span class="cf">else</span> <span class="cn">NA_real_</span>,<span class="at">missing_samples=</span><span class="cf">if</span>(ok)result<span class="sc">$</span>missing_samples <span class="cf">else</span> <span class="cn">NA_integer_</span>)</span>
+<span id="cb1-126"><a href="#cb1-126" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span>(ok)cases[[tag]]<span class="ot">&lt;-</span>result</span>
+<span id="cb1-127"><a href="#cb1-127" aria-hidden="true" tabindex="-1"></a>        <span class="fu">write.csv</span>(<span class="fu">do.call</span>(rbind,rows),<span class="fu">file.path</span>(out,<span class="st">'all-boundary-qualification.csv'</span>),<span class="at">row.names=</span><span class="cn">FALSE</span>)</span>
+<span id="cb1-128"><a href="#cb1-128" aria-hidden="true" tabindex="-1"></a>        <span class="fu">saveRDS</span>(cases,<span class="fu">file.path</span>(out,<span class="st">'all-boundary-candidates.rds'</span>))</span>
+<span id="cb1-129"><a href="#cb1-129" aria-hidden="true" tabindex="-1"></a>        <span class="fu">cat</span>(bundle<span class="sc">$</span>stream_name,j,extension,<span class="cf">if</span>(ok)<span class="st">'complete'</span> <span class="cf">else</span> <span class="fu">conditionMessage</span>(result),<span class="st">'</span><span class="sc">\n</span><span class="st">'</span>);<span class="fu">flush.console</span>()</span>
+<span id="cb1-130"><a href="#cb1-130" aria-hidden="true" tabindex="-1"></a>      }</span>
+<span id="cb1-131"><a href="#cb1-131" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb1-132"><a href="#cb1-132" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb1-133"><a href="#cb1-133" aria-hidden="true" tabindex="-1"></a>  <span class="fu">print</span>(<span class="fu">do.call</span>(rbind,rows))</span>
+<span id="cb1-134"><a href="#cb1-134" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-135"><a href="#cb1-135" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-136"><a href="#cb1-136" aria-hidden="true" tabindex="-1"></a>audit_reference_junctions <span class="ot">&lt;-</span> <span class="cf">function</span>(s,out,<span class="at">wide=</span><span class="cn">FALSE</span>) {</span>
+<span id="cb1-137"><a href="#cb1-137" aria-hidden="true" tabindex="-1"></a>  suffix<span class="ot">&lt;-</span><span class="cf">if</span>(wide)<span class="st">'-wide'</span> <span class="cf">else</span> <span class="st">''</span></span>
+<span id="cb1-138"><a href="#cb1-138" aria-hidden="true" tabindex="-1"></a>  results<span class="ot">&lt;-</span><span class="fu">list</span>();summary<span class="ot">&lt;-</span><span class="fu">list</span>();pools<span class="ot">&lt;-</span><span class="fu">list</span>()</span>
+<span id="cb1-139"><a href="#cb1-139" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span>(i <span class="cf">in</span> <span class="fu">which</span>(<span class="sc">!</span>s<span class="sc">$</span>connections<span class="sc">$</span>is_study_outlet)) {</span>
+<span id="cb1-140"><a href="#cb1-140" aria-hidden="true" tabindex="-1"></a>    con<span class="ot">&lt;-</span>s<span class="sc">$</span>connections[i,];pid<span class="ot">&lt;-</span>con<span class="sc">$</span>downstream_stream_id;cid<span class="ot">&lt;-</span>con<span class="sc">$</span>stream_id</span>
+<span id="cb1-141"><a href="#cb1-141" aria-hidden="true" tabindex="-1"></a>    parent<span class="ot">&lt;-</span>s<span class="sc">$</span>bundle[[pid]];child<span class="ot">&lt;-</span>s<span class="sc">$</span>bundle[[cid]];crs<span class="ot">&lt;-</span><span class="fu">st_crs</span>(s<span class="sc">$</span>points)</span>
+<span id="cb1-142"><a href="#cb1-142" aria-hidden="true" tabindex="-1"></a>    parent_path<span class="ot">&lt;-</span><span class="fu">st_sfc</span>(<span class="fu">st_linestring</span>(fluvgeo<span class="sc">:::</span><span class="fu">ordered_flowline_coordinates</span>(parent<span class="sc">$</span>flowline<span class="sc">$</span>flowlines)),<span class="at">crs=</span>crs)</span>
+<span id="cb1-143"><a href="#cb1-143" aria-hidden="true" tabindex="-1"></a>    child_path<span class="ot">&lt;-</span><span class="fu">st_sfc</span>(<span class="fu">st_linestring</span>(fluvgeo<span class="sc">:::</span><span class="fu">ordered_flowline_coordinates</span>(child<span class="sc">$</span>flowline<span class="sc">$</span>flowlines)),<span class="at">crs=</span>crs)</span>
+<span id="cb1-144"><a href="#cb1-144" aria-hidden="true" tabindex="-1"></a>    parent_m<span class="ot">&lt;-</span><span class="fu">as.numeric</span>(<span class="fu">st_line_project</span>(parent_path,<span class="fu">st_geometry</span>(con)))</span>
+<span id="cb1-145"><a href="#cb1-145" aria-hidden="true" tabindex="-1"></a>    parent_length<span class="ot">&lt;-</span><span class="fu">as.numeric</span>(<span class="fu">st_length</span>(parent_path));child_length<span class="ot">&lt;-</span><span class="fu">as.numeric</span>(<span class="fu">st_length</span>(child_path))</span>
+<span id="cb1-146"><a href="#cb1-146" aria-hidden="true" tabindex="-1"></a>    segments<span class="ot">&lt;-</span><span class="cf">function</span>(size) {</span>
+<span id="cb1-147"><a href="#cb1-147" aria-hidden="true" tabindex="-1"></a>      a<span class="ot">&lt;-</span><span class="fu">st_sf</span>(<span class="at">geometry=</span>lwgeom<span class="sc">::</span><span class="fu">st_linesubstring</span>(parent_path,(parent_m<span class="sc">-</span>size)<span class="sc">/</span>parent_length,(parent_m<span class="sc">+</span>size)<span class="sc">/</span>parent_length))</span>
+<span id="cb1-148"><a href="#cb1-148" aria-hidden="true" tabindex="-1"></a>      b<span class="ot">&lt;-</span><span class="fu">st_sf</span>(<span class="at">geometry=</span>lwgeom<span class="sc">::</span><span class="fu">st_linesubstring</span>(child_path,<span class="dv">0</span>,size<span class="sc">/</span>child_length))</span>
+<span id="cb1-149"><a href="#cb1-149" aria-hidden="true" tabindex="-1"></a>      <span class="fu">rbind</span>(a,b)</span>
+<span id="cb1-150"><a href="#cb1-150" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb1-151"><a href="#cb1-151" aria-hidden="true" tabindex="-1"></a>    full<span class="ot">&lt;-</span><span class="fu">segments</span>(<span class="cf">if</span>(wide)<span class="dv">850</span> <span class="cf">else</span> <span class="dv">450</span>);domain<span class="ot">&lt;-</span><span class="fu">st_union</span>(<span class="fu">st_buffer</span>(full,<span class="dv">160</span>,<span class="at">endCapStyle=</span><span class="st">'FLAT'</span>))</span>
+<span id="cb1-152"><a href="#cb1-152" aria-hidden="true" tabindex="-1"></a>    e<span class="ot">&lt;-</span><span class="fu">ext</span>(<span class="fu">vect</span>(<span class="fu">st_buffer</span>(domain,<span class="dv">200</span>)))</span>
+<span id="cb1-153"><a href="#cb1-153" aria-hidden="true" tabindex="-1"></a>    a<span class="ot">&lt;-</span><span class="fu">crop</span>(<span class="fu">rast</span>(parent<span class="sc">$</span>dem),e,<span class="at">snap=</span><span class="st">'out'</span>,<span class="at">extend=</span><span class="cn">TRUE</span>)</span>
+<span id="cb1-154"><a href="#cb1-154" aria-hidden="true" tabindex="-1"></a>    b<span class="ot">&lt;-</span><span class="fu">crop</span>(<span class="fu">rast</span>(child<span class="sc">$</span>dem),e,<span class="at">snap=</span><span class="st">'out'</span>,<span class="at">extend=</span><span class="cn">TRUE</span>)</span>
+<span id="cb1-155"><a href="#cb1-155" aria-hidden="true" tabindex="-1"></a>    <span class="fu">stopifnot</span>(<span class="fu">compareGeom</span>(a,b))</span>
+<span id="cb1-156"><a href="#cb1-156" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span>(priority <span class="cf">in</span> <span class="cf">if</span>(wide)<span class="st">'parent'</span> <span class="cf">else</span> <span class="fu">c</span>(<span class="st">'parent'</span>,<span class="st">'child'</span>)) {</span>
+<span id="cb1-157"><a href="#cb1-157" aria-hidden="true" tabindex="-1"></a>      prefix<span class="ot">&lt;-</span><span class="fu">file.path</span>(out,<span class="fu">paste0</span>(<span class="st">'junction-'</span>,i,<span class="st">'-'</span>,priority,suffix))</span>
+<span id="cb1-158"><a href="#cb1-158" aria-hidden="true" tabindex="-1"></a>      <span class="co"># Explicit sensitivity cases, not an adopted cross-Stream source priority.</span></span>
+<span id="cb1-159"><a href="#cb1-159" aria-hidden="true" tabindex="-1"></a>      dem<span class="ot">&lt;-</span><span class="cf">if</span>(priority<span class="sc">==</span><span class="st">'parent'</span>)<span class="fu">cover</span>(a,b,<span class="at">filename=</span><span class="fu">paste0</span>(prefix,<span class="st">'-dem.tif'</span>),<span class="at">overwrite=</span><span class="cn">TRUE</span>) <span class="cf">else</span></span>
+<span id="cb1-160"><a href="#cb1-160" aria-hidden="true" tabindex="-1"></a>        <span class="fu">cover</span>(b,a,<span class="at">filename=</span><span class="fu">paste0</span>(prefix,<span class="st">'-dem.tif'</span>),<span class="at">overwrite=</span><span class="cn">TRUE</span>)</span>
+<span id="cb1-161"><a href="#cb1-161" aria-hidden="true" tabindex="-1"></a>      pool<span class="ot">&lt;-</span>s<span class="sc">$</span>points[s<span class="sc">$</span>points<span class="sc">$</span>stream_id <span class="sc">%in%</span> <span class="fu">c</span>(pid,cid),]</span>
+<span id="cb1-162"><a href="#cb1-162" aria-hidden="true" tabindex="-1"></a>      pool<span class="ot">&lt;-</span>pool[<span class="fu">lengths</span>(<span class="fu">st_intersects</span>(pool,<span class="fu">st_as_sfc</span>(<span class="fu">st_bbox</span>(dem))))<span class="sc">&gt;</span><span class="dv">0</span>,]</span>
+<span id="cb1-163"><a href="#cb1-163" aria-hidden="true" tabindex="-1"></a>      z<span class="ot">&lt;-</span>terra<span class="sc">::</span><span class="fu">extract</span>(dem,<span class="fu">vect</span>(pool))[,<span class="dv">2</span>];<span class="fu">stopifnot</span>(<span class="fu">all</span>(<span class="fu">is.finite</span>(z)))</span>
+<span id="cb1-164"><a href="#cb1-164" aria-hidden="true" tabindex="-1"></a>      pools[[<span class="fu">paste</span>(i,priority)]]<span class="ot">&lt;-</span><span class="fu">data.frame</span>(<span class="at">junction=</span>i,<span class="at">priority=</span>priority,<span class="at">points=</span><span class="fu">nrow</span>(pool),</span>
+<span id="cb1-165"><a href="#cb1-165" aria-hidden="true" tabindex="-1"></a>        <span class="at">changed_z=</span><span class="fu">sum</span>(<span class="fu">abs</span>(z<span class="sc">-</span>pool<span class="sc">$</span>Z)<span class="sc">&gt;</span><span class="fl">1e-5</span>),<span class="at">max_z_change_ft=</span><span class="fu">max</span>(<span class="fu">abs</span>(z<span class="sc">-</span>pool<span class="sc">$</span>Z)))</span>
+<span id="cb1-166"><a href="#cb1-166" aria-hidden="true" tabindex="-1"></a>      pool<span class="sc">$</span>Z<span class="ot">&lt;-</span>z</span>
+<span id="cb1-167"><a href="#cb1-167" aria-hidden="true" tabindex="-1"></a>      rem<span class="ot">&lt;-</span><span class="fu">audit_supported_rem</span>(dem,pool,domain,<span class="dv">27</span>,prefix)</span>
+<span id="cb1-168"><a href="#cb1-168" aria-hidden="true" tabindex="-1"></a>      sizes<span class="ot">&lt;-</span><span class="cf">if</span>(wide)<span class="dv">800</span> <span class="cf">else</span> <span class="cf">if</span>(priority<span class="sc">==</span><span class="st">'parent'</span>)<span class="fu">c</span>(<span class="dv">50</span>,<span class="dv">100</span>,<span class="dv">200</span>,<span class="dv">400</span>) <span class="cf">else</span> <span class="dv">400</span></span>
+<span id="cb1-169"><a href="#cb1-169" aria-hidden="true" tabindex="-1"></a>      <span class="cf">for</span>(size <span class="cf">in</span> sizes)<span class="cf">for</span>(level <span class="cf">in</span> <span class="cf">if</span>(size<span class="sc">==</span><span class="dv">400</span>)<span class="fu">c</span>(<span class="fl">102.9</span>,<span class="dv">103</span>) <span class="cf">else</span> <span class="dv">103</span>) {</span>
+<span id="cb1-170"><a href="#cb1-170" aria-hidden="true" tabindex="-1"></a>        seg<span class="ot">&lt;-</span><span class="fu">segments</span>(size);mask<span class="ot">&lt;-</span><span class="fu">st_union</span>(<span class="fu">st_buffer</span>(seg,<span class="dv">160</span>,<span class="at">endCapStyle=</span><span class="st">'FLAT'</span>))</span>
+<span id="cb1-171"><a href="#cb1-171" aria-hidden="true" tabindex="-1"></a>        clipped<span class="ot">&lt;-</span><span class="fu">crop</span>(rem,<span class="fu">vect</span>(mask),<span class="at">mask=</span><span class="cn">TRUE</span>)</span>
+<span id="cb1-172"><a href="#cb1-172" aria-hidden="true" tabindex="-1"></a>        anchors<span class="ot">&lt;-</span><span class="fu">c</span>(<span class="fu">st_line_interpolate</span>(parent_path,parent_m<span class="fl">-.8</span><span class="sc">*</span>size),</span>
+<span id="cb1-173"><a href="#cb1-173" aria-hidden="true" tabindex="-1"></a>          <span class="fu">st_line_interpolate</span>(parent_path,parent_m<span class="fl">+.8</span><span class="sc">*</span>size),<span class="fu">st_line_interpolate</span>(child_path,.<span class="dv">8</span><span class="sc">*</span>size))</span>
+<span id="cb1-174"><a href="#cb1-174" aria-hidden="true" tabindex="-1"></a>        key<span class="ot">&lt;-</span><span class="fu">paste</span>(i,priority,size,level,<span class="at">sep=</span><span class="st">'-'</span>)</span>
+<span id="cb1-175"><a href="#cb1-175" aria-hidden="true" tabindex="-1"></a>        result<span class="ot">&lt;-</span><span class="fu">tryCatch</span>({</span>
+<span id="cb1-176"><a href="#cb1-176" aria-hidden="true" tabindex="-1"></a>        foot<span class="ot">&lt;-</span>fluvgeo<span class="sc">::</span><span class="fu">water_surface_extents</span>(clipped,seg,level,<span class="dv">109</span>)</span>
+<span id="cb1-177"><a href="#cb1-177" aria-hidden="true" tabindex="-1"></a>          <span class="fu">audit_junction</span>(foot<span class="sc">$</span>channel_outer,anchors)</span>
+<span id="cb1-178"><a href="#cb1-178" aria-hidden="true" tabindex="-1"></a>        },<span class="at">error=</span><span class="cf">function</span>(e)e)</span>
+<span id="cb1-179"><a href="#cb1-179" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span>(<span class="fu">inherits</span>(result,<span class="st">'error'</span>)) {</span>
+<span id="cb1-180"><a href="#cb1-180" aria-hidden="true" tabindex="-1"></a>          summary[[key]]<span class="ot">&lt;-</span><span class="fu">data.frame</span>(<span class="at">junction=</span>i,<span class="at">child=</span>child<span class="sc">$</span>stream_name,<span class="at">priority=</span>priority,<span class="at">context_m=</span>size,</span>
+<span id="cb1-181"><a href="#cb1-181" aria-hidden="true" tabindex="-1"></a>            <span class="at">common_channel_ft=</span>level,<span class="at">success=</span><span class="cn">FALSE</span>,<span class="at">reason=</span><span class="fu">conditionMessage</span>(result),</span>
+<span id="cb1-182"><a href="#cb1-182" aria-hidden="true" tabindex="-1"></a>            <span class="at">duplicate_length_m=</span><span class="cn">NA_real_</span>,<span class="at">junction_to_flowline_m=</span><span class="cn">NA_real_</span>,<span class="at">x=</span><span class="cn">NA_real_</span>,<span class="at">y=</span><span class="cn">NA_real_</span>)</span>
+<span id="cb1-183"><a href="#cb1-183" aria-hidden="true" tabindex="-1"></a>        } <span class="cf">else</span> {</span>
+<span id="cb1-184"><a href="#cb1-184" aria-hidden="true" tabindex="-1"></a>          results[[key]]<span class="ot">&lt;-</span>result</span>
+<span id="cb1-185"><a href="#cb1-185" aria-hidden="true" tabindex="-1"></a>          xy<span class="ot">&lt;-</span><span class="fu">st_coordinates</span>(result<span class="sc">$</span>node)[<span class="dv">1</span>,<span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>]</span>
+<span id="cb1-186"><a href="#cb1-186" aria-hidden="true" tabindex="-1"></a>          summary[[key]]<span class="ot">&lt;-</span><span class="fu">data.frame</span>(<span class="at">junction=</span>i,<span class="at">child=</span>child<span class="sc">$</span>stream_name,<span class="at">priority=</span>priority,<span class="at">context_m=</span>size,</span>
+<span id="cb1-187"><a href="#cb1-187" aria-hidden="true" tabindex="-1"></a>            <span class="at">common_channel_ft=</span>level,<span class="at">success=</span><span class="cn">TRUE</span>,<span class="at">reason=</span><span class="st">''</span>,<span class="at">duplicate_length_m=</span>result<span class="sc">$</span>diagnostics<span class="sc">$</span>duplicate_length_m,</span>
+<span id="cb1-188"><a href="#cb1-188" aria-hidden="true" tabindex="-1"></a>            <span class="at">junction_to_flowline_m=</span><span class="fu">as.numeric</span>(<span class="fu">st_distance</span>(result<span class="sc">$</span>node,con)),<span class="at">x=</span>xy[<span class="dv">1</span>],<span class="at">y=</span>xy[<span class="dv">2</span>])</span>
+<span id="cb1-189"><a href="#cb1-189" aria-hidden="true" tabindex="-1"></a>          gpkg<span class="ot">&lt;-</span><span class="fu">paste0</span>(prefix,<span class="st">'-'</span>,size,<span class="st">'-'</span>,<span class="fu">round</span>(level<span class="sc">*</span><span class="dv">10</span>),<span class="st">'.gpkg'</span>)</span>
+<span id="cb1-190"><a href="#cb1-190" aria-hidden="true" tabindex="-1"></a>          <span class="cf">for</span>(layer <span class="cf">in</span> <span class="fu">c</span>(<span class="st">'arms'</span>,<span class="st">'node'</span>,<span class="st">'polygon'</span>,<span class="st">'anchors'</span>))<span class="fu">st_write</span>(result[[layer]],gpkg,layer,<span class="at">quiet=</span><span class="cn">TRUE</span>,<span class="at">delete_layer=</span><span class="cn">TRUE</span>)</span>
+<span id="cb1-191"><a href="#cb1-191" aria-hidden="true" tabindex="-1"></a>        }</span>
+<span id="cb1-192"><a href="#cb1-192" aria-hidden="true" tabindex="-1"></a>        <span class="fu">cat</span>(key,<span class="cf">if</span>(<span class="fu">inherits</span>(result,<span class="st">'error'</span>))<span class="fu">conditionMessage</span>(result) <span class="cf">else</span> <span class="st">'connected'</span>,<span class="st">'</span><span class="sc">\n</span><span class="st">'</span>);<span class="fu">flush.console</span>()</span>
+<span id="cb1-193"><a href="#cb1-193" aria-hidden="true" tabindex="-1"></a>        <span class="fu">write.csv</span>(<span class="fu">do.call</span>(rbind,summary),<span class="fu">file.path</span>(out,<span class="fu">paste0</span>(<span class="st">'tributary-connectivity'</span>,suffix,<span class="st">'.csv'</span>)),<span class="at">row.names=</span><span class="cn">FALSE</span>)</span>
+<span id="cb1-194"><a href="#cb1-194" aria-hidden="true" tabindex="-1"></a>        <span class="fu">saveRDS</span>(results,<span class="fu">file.path</span>(out,<span class="fu">paste0</span>(<span class="st">'tributary-candidates'</span>,suffix,<span class="st">'.rds'</span>)))</span>
+<span id="cb1-195"><a href="#cb1-195" aria-hidden="true" tabindex="-1"></a>      }</span>
+<span id="cb1-196"><a href="#cb1-196" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb1-197"><a href="#cb1-197" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb1-198"><a href="#cb1-198" aria-hidden="true" tabindex="-1"></a>  <span class="fu">write.csv</span>(<span class="fu">do.call</span>(rbind,pools),<span class="fu">file.path</span>(out,<span class="fu">paste0</span>(<span class="st">'shared-pool-elevations'</span>,suffix,<span class="st">'.csv'</span>)),<span class="at">row.names=</span><span class="cn">FALSE</span>)</span>
+<span id="cb1-199"><a href="#cb1-199" aria-hidden="true" tabindex="-1"></a>  <span class="fu">print</span>(<span class="fu">do.call</span>(rbind,summary))</span>
+<span id="cb1-200"><a href="#cb1-200" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-201"><a href="#cb1-201" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-202"><a href="#cb1-202" aria-hidden="true" tabindex="-1"></a>audit_reference_kernel <span class="ot">&lt;-</span> <span class="cf">function</span>(s,out) {</span>
+<span id="cb1-203"><a href="#cb1-203" aria-hidden="true" tabindex="-1"></a>  ids<span class="ot">&lt;-</span><span class="fu">names</span>(s<span class="sc">$</span>bundle)[<span class="fu">vapply</span>(s<span class="sc">$</span>bundle,<span class="cf">function</span>(b)<span class="fu">nrow</span>(b<span class="sc">$</span>flowline<span class="sc">$</span>flowlines)<span class="sc">&gt;</span><span class="dv">1</span>L,<span class="fu">logical</span>(<span class="dv">1</span>))]</span>
+<span id="cb1-204"><a href="#cb1-204" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span>(<span class="sc">!</span><span class="fu">length</span>(ids))<span class="fu">stop</span>(<span class="st">'The kernel trial needs an existing internal Reach boundary.'</span>)</span>
+<span id="cb1-205"><a href="#cb1-205" aria-hidden="true" tabindex="-1"></a>  b<span class="ot">&lt;-</span>s<span class="sc">$</span>bundle[[ids[<span class="dv">1</span>]]];lines<span class="ot">&lt;-</span>b<span class="sc">$</span>flowline<span class="sc">$</span>flowlines[<span class="fu">order</span>(b<span class="sc">$</span>flowline<span class="sc">$</span>flowlines<span class="sc">$</span>reach_order),]</span>
+<span id="cb1-206"><a href="#cb1-206" aria-hidden="true" tabindex="-1"></a>  path<span class="ot">&lt;-</span>sf<span class="sc">::</span><span class="fu">st_sfc</span>(sf<span class="sc">::</span><span class="fu">st_linestring</span>(fluvgeo<span class="sc">:::</span><span class="fu">ordered_flowline_coordinates</span>(lines)),<span class="at">crs=</span>sf<span class="sc">::</span><span class="fu">st_crs</span>(lines))</span>
+<span id="cb1-207"><a href="#cb1-207" aria-hidden="true" tabindex="-1"></a>  point<span class="ot">&lt;-</span>sf<span class="sc">::</span><span class="fu">st_line_interpolate</span>(path,lines<span class="sc">$</span>length_m[<span class="dv">1</span>]);xy<span class="ot">&lt;-</span>sf<span class="sc">::</span><span class="fu">st_coordinates</span>(point)[<span class="dv">1</span>,<span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>]</span>
+<span id="cb1-208"><a href="#cb1-208" aria-hidden="true" tabindex="-1"></a>  area<span class="ot">&lt;-</span>terra<span class="sc">::</span><span class="fu">ext</span>(xy[<span class="dv">1</span>]<span class="sc">-</span><span class="dv">50</span>,xy[<span class="dv">1</span>]<span class="sc">+</span><span class="dv">50</span>,xy[<span class="dv">2</span>]<span class="sc">-</span><span class="dv">50</span>,xy[<span class="dv">2</span>]<span class="sc">+</span><span class="dv">50</span>)</span>
+<span id="cb1-209"><a href="#cb1-209" aria-hidden="true" tabindex="-1"></a>  pool<span class="ot">&lt;-</span>s<span class="sc">$</span>points[s<span class="sc">$</span>points<span class="sc">$</span>stream_id<span class="sc">==</span>ids[<span class="dv">1</span>],];dem<span class="ot">&lt;-</span>terra<span class="sc">::</span><span class="fu">rast</span>(b<span class="sc">$</span>dem)</span>
+<span id="cb1-210"><a href="#cb1-210" aria-hidden="true" tabindex="-1"></a>  reference<span class="ot">&lt;-</span><span class="fu">audit_supported_rem</span>(dem,pool,area,<span class="dv">54</span>,<span class="fu">file.path</span>(out,<span class="st">'kernel-reference'</span>))</span>
+<span id="cb1-211"><a href="#cb1-211" aria-hidden="true" tabindex="-1"></a>  rows<span class="ot">&lt;-</span><span class="fu">lapply</span>(<span class="fu">c</span>(<span class="dv">0</span>,<span class="dv">10</span>,<span class="dv">27</span>),<span class="cf">function</span>(h) {</span>
+<span id="cb1-212"><a href="#cb1-212" aria-hidden="true" tabindex="-1"></a>    r<span class="ot">&lt;-</span><span class="fu">audit_supported_rem</span>(dem,pool,area,h,<span class="fu">file.path</span>(out,<span class="fu">paste0</span>(<span class="st">'kernel-'</span>,h)))</span>
+<span id="cb1-213"><a href="#cb1-213" aria-hidden="true" tabindex="-1"></a>    delta<span class="ot">&lt;-</span><span class="fu">abs</span>(r<span class="sc">-</span>reference);v<span class="ot">&lt;-</span>terra<span class="sc">::</span><span class="fu">global</span>(delta,<span class="fu">c</span>(<span class="st">'mean'</span>,<span class="st">'max'</span>),<span class="at">na.rm=</span><span class="cn">TRUE</span>)</span>
+<span id="cb1-214"><a href="#cb1-214" aria-hidden="true" tabindex="-1"></a>    <span class="fu">data.frame</span>(<span class="at">halo_cells=</span>h,<span class="at">mean_abs_ft=</span>v[<span class="dv">1</span>,<span class="st">'mean'</span>],<span class="at">max_abs_ft=</span>v[<span class="dv">1</span>,<span class="st">'max'</span>],</span>
+<span id="cb1-215"><a href="#cb1-215" aria-hidden="true" tabindex="-1"></a>      <span class="at">compared_cells=</span>terra<span class="sc">::</span><span class="fu">global</span>(<span class="sc">!</span><span class="fu">is.na</span>(delta),<span class="st">'sum'</span>)[<span class="dv">1</span>,<span class="dv">1</span>])</span>
+<span id="cb1-216"><a href="#cb1-216" aria-hidden="true" tabindex="-1"></a>  })</span>
+<span id="cb1-217"><a href="#cb1-217" aria-hidden="true" tabindex="-1"></a>  utils<span class="sc">::</span><span class="fu">write.csv</span>(<span class="fu">do.call</span>(rbind,rows),<span class="fu">file.path</span>(out,<span class="st">'kernel-support.csv'</span>),<span class="at">row.names=</span><span class="cn">FALSE</span>)</span>
+<span id="cb1-218"><a href="#cb1-218" aria-hidden="true" tabindex="-1"></a>  <span class="fu">print</span>(<span class="fu">do.call</span>(rbind,rows))</span>
+<span id="cb1-219"><a href="#cb1-219" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-220"><a href="#cb1-220" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-221"><a href="#cb1-221" aria-hidden="true" tabindex="-1"></a>audit_reference_support <span class="ot">&lt;-</span> <span class="cf">function</span>(<span class="at">args=</span><span class="fu">commandArgs</span>(<span class="at">trailingOnly=</span><span class="cn">TRUE</span>)) {</span>
+<span id="cb1-222"><a href="#cb1-222" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span>(<span class="fu">length</span>(args)<span class="sc">!=</span><span class="dv">5</span>L <span class="sc">||</span> <span class="sc">!</span>args[<span class="dv">5</span>] <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">'inventory'</span>,<span class="st">'kernel'</span>,<span class="st">'reach'</span>,<span class="st">'junctions'</span>,<span class="st">'all'</span>))</span>
+<span id="cb1-223"><a href="#cb1-223" aria-hidden="true" tabindex="-1"></a>    <span class="fu">stop</span>(<span class="st">'Supply STORE STUDY_KEY EVENT_ID NEW_OUTPUT MODE (inventory, kernel, reach, junctions, all).'</span>)</span>
+<span id="cb1-224"><a href="#cb1-224" aria-hidden="true" tabindex="-1"></a>  <span class="fu">.libPaths</span>(<span class="fu">c</span>(<span class="fu">normalizePath</span>(<span class="st">'dev/local-library'</span>,<span class="at">mustWork=</span><span class="cn">TRUE</span>),<span class="fu">.libPaths</span>()))</span>
+<span id="cb1-225"><a href="#cb1-225" aria-hidden="true" tabindex="-1"></a>  <span class="fu">library</span>(sf);<span class="fu">library</span>(terra)</span>
+<span id="cb1-226"><a href="#cb1-226" aria-hidden="true" tabindex="-1"></a>  pkgload<span class="sc">::</span><span class="fu">load_all</span>(<span class="st">'.'</span>,<span class="at">quiet=</span><span class="cn">TRUE</span>)</span>
+<span id="cb1-227"><a href="#cb1-227" aria-hidden="true" tabindex="-1"></a>  store<span class="ot">&lt;-</span>fgstudio<span class="sc">:::</span><span class="fu">local_study_store</span>(args[<span class="dv">1</span>]);study<span class="ot">&lt;-</span>store<span class="sc">$</span><span class="fu">read</span>(args[<span class="dv">2</span>])</span>
+<span id="cb1-228"><a href="#cb1-228" aria-hidden="true" tabindex="-1"></a>  groups<span class="ot">&lt;-</span>store<span class="sc">$</span><span class="fu">acquisition_groups</span>(args[<span class="dv">2</span>])<span class="sc">$</span>groups</span>
+<span id="cb1-229"><a href="#cb1-229" aria-hidden="true" tabindex="-1"></a>  matches<span class="ot">&lt;-</span><span class="fu">which</span>(<span class="fu">vapply</span>(groups,<span class="cf">function</span>(g)<span class="fu">identical</span>(g<span class="sc">$</span>settings<span class="sc">$</span>group_id,args[<span class="dv">3</span>]),<span class="fu">logical</span>(<span class="dv">1</span>)))</span>
+<span id="cb1-230"><a href="#cb1-230" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span>(<span class="fu">length</span>(matches)<span class="sc">!=</span><span class="dv">1</span>L)<span class="fu">stop</span>(<span class="st">'Select one existing Survey Event ID.'</span>)</span>
+<span id="cb1-231"><a href="#cb1-231" aria-hidden="true" tabindex="-1"></a>  g<span class="ot">&lt;-</span>groups[[matches]]</span>
+<span id="cb1-232"><a href="#cb1-232" aria-hidden="true" tabindex="-1"></a>  ctx<span class="ot">&lt;-</span><span class="fu">list</span>(<span class="at">key=</span>args[<span class="dv">2</span>],<span class="at">path=</span>study<span class="sc">$</span>path,<span class="at">group_id=</span>args[<span class="dv">3</span>],<span class="at">group_path=</span>g<span class="sc">$</span>path,</span>
+<span id="cb1-233"><a href="#cb1-233" aria-hidden="true" tabindex="-1"></a>    <span class="at">vertical_reference=</span>study<span class="sc">$</span>vertical_reference,</span>
+<span id="cb1-234"><a href="#cb1-234" aria-hidden="true" tabindex="-1"></a>    <span class="at">streams=</span>study<span class="sc">$</span>stream_inventory[study<span class="sc">$</span>stream_inventory<span class="sc">$</span>stream_id <span class="sc">%in%</span> g<span class="sc">$</span>streams<span class="sc">$</span>stream_id,],</span>
+<span id="cb1-235"><a href="#cb1-235" aria-hidden="true" tabindex="-1"></a>    <span class="at">reaches=</span>study<span class="sc">$</span>reach_inventory[study<span class="sc">$</span>reach_inventory<span class="sc">$</span>stream_id <span class="sc">%in%</span> g<span class="sc">$</span>streams<span class="sc">$</span>stream_id,])</span>
+<span id="cb1-236"><a href="#cb1-236" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span>(<span class="fu">file.exists</span>(args[<span class="dv">4</span>]))<span class="fu">stop</span>(<span class="st">'OUTPUT must be a new audit directory, not a Study or previous run.'</span>)</span>
+<span id="cb1-237"><a href="#cb1-237" aria-hidden="true" tabindex="-1"></a>  <span class="fu">dir.create</span>(args[<span class="dv">4</span>],<span class="at">recursive=</span><span class="cn">TRUE</span>);out<span class="ot">&lt;-</span><span class="fu">normalizePath</span>(args[<span class="dv">4</span>],<span class="at">mustWork=</span><span class="cn">TRUE</span>)</span>
+<span id="cb1-238"><a href="#cb1-238" aria-hidden="true" tabindex="-1"></a>  v<span class="ot">&lt;-</span>fgstudio<span class="sc">:::</span><span class="fu">load_flowline_points_review</span>(store,ctx)</span>
+<span id="cb1-239"><a href="#cb1-239" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span>(<span class="fu">is.null</span>(v<span class="sc">$</span>saved))<span class="fu">stop</span>(<span class="st">'Save the current Flowline Points candidate first.'</span>)</span>
+<span id="cb1-240"><a href="#cb1-240" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span>(<span class="fu">isTRUE</span>(sf<span class="sc">::</span><span class="fu">st_is_longlat</span>(v<span class="sc">$</span>saved<span class="sc">$</span>points)) <span class="sc">||</span></span>
+<span id="cb1-241"><a href="#cb1-241" aria-hidden="true" tabindex="-1"></a>      <span class="fu">abs</span>(<span class="fu">as.numeric</span>(units<span class="sc">::</span><span class="fu">set_units</span>(sf<span class="sc">::</span><span class="fu">st_crs</span>(v<span class="sc">$</span>saved<span class="sc">$</span>points)<span class="sc">$</span>ud_unit,<span class="st">'m'</span>))<span class="sc">-</span><span class="dv">1</span>)<span class="sc">&gt;</span><span class="fl">1e-10</span>)</span>
+<span id="cb1-242"><a href="#cb1-242" aria-hidden="true" tabindex="-1"></a>    <span class="fu">stop</span>(<span class="st">'This audit profile uses projected metre coordinates; other units need an explicit qualification profile.'</span>)</span>
+<span id="cb1-243"><a href="#cb1-243" aria-hidden="true" tabindex="-1"></a>  s<span class="ot">&lt;-</span><span class="fu">list</span>(<span class="at">bundle=</span>v<span class="sc">$</span>bundle,<span class="at">points=</span>v<span class="sc">$</span>saved<span class="sc">$</span>points,<span class="at">connections=</span>v<span class="sc">$</span>saved<span class="sc">$</span>connections,<span class="at">context=</span>ctx,</span>
+<span id="cb1-244"><a href="#cb1-244" aria-hidden="true" tabindex="-1"></a>    <span class="at">source_inputs=</span>v<span class="sc">$</span>saved<span class="sc">$</span>inputs)</span>
+<span id="cb1-245"><a href="#cb1-245" aria-hidden="true" tabindex="-1"></a>  <span class="fu">saveRDS</span>(s,<span class="fu">file.path</span>(out,<span class="st">'state.rds'</span>))</span>
+<span id="cb1-246"><a href="#cb1-246" aria-hidden="true" tabindex="-1"></a>  hash<span class="ot">&lt;-</span><span class="cf">function</span>(x)<span class="fu">unclass</span>(<span class="fu">as.character</span>(openssl<span class="sc">::</span><span class="fu">sha256</span>(<span class="fu">serialize</span>(x,<span class="cn">NULL</span>,<span class="at">version=</span><span class="dv">2</span>))))</span>
+<span id="cb1-247"><a href="#cb1-247" aria-hidden="true" tabindex="-1"></a>  manifest<span class="ot">&lt;-</span><span class="fu">list</span>(<span class="at">schema=</span><span class="st">'REFERENCE_SUPPORT_AUDIT_1'</span>,<span class="at">role=</span><span class="st">'QUALIFICATION_ONLY'</span>,<span class="at">status=</span><span class="st">'RUNNING'</span>,</span>
+<span id="cb1-248"><a href="#cb1-248" aria-hidden="true" tabindex="-1"></a>    <span class="at">study=</span>args[<span class="dv">2</span>],<span class="at">event=</span>args[<span class="dv">3</span>],<span class="at">mode=</span>args[<span class="dv">5</span>],<span class="at">source_fingerprint=</span><span class="fu">hash</span>(v<span class="sc">$</span>saved<span class="sc">$</span>inputs),</span>
+<span id="cb1-249"><a href="#cb1-249" aria-hidden="true" tabindex="-1"></a>    <span class="at">inputs=</span><span class="fu">lapply</span>(v<span class="sc">$</span>bundle,<span class="cf">function</span>(b)<span class="fu">list</span>(<span class="at">stream_id=</span>b<span class="sc">$</span>stream_id,<span class="at">hydro_revision=</span>b<span class="sc">$</span>record<span class="sc">$</span>id,</span>
+<span id="cb1-250"><a href="#cb1-250" aria-hidden="true" tabindex="-1"></a>      <span class="at">hydro_sha256=</span><span class="fu">unclass</span>(<span class="fu">as.character</span>(b<span class="sc">$</span>record<span class="sc">$</span>result<span class="sc">$</span>output_sha256)),<span class="at">flowline_revision=</span><span class="fu">basename</span>(b<span class="sc">$</span>flowline<span class="sc">$</span>path))),</span>
+<span id="cb1-251"><a href="#cb1-251" aria-hidden="true" tabindex="-1"></a>    <span class="at">recipe=</span><span class="fu">list</span>(<span class="at">horizontal_units=</span><span class="st">'m'</span>,<span class="at">vertical_units=</span><span class="st">'ft'</span>,<span class="at">idw_radius=</span><span class="dv">150</span>,<span class="at">focal_square_cells=</span><span class="dv">55</span>,</span>
+<span id="cb1-252"><a href="#cb1-252" aria-hidden="true" tabindex="-1"></a>      <span class="at">boundary_sampling_m=</span><span class="dv">2</span>,<span class="at">chaikin_passes=</span><span class="dv">2</span>,<span class="at">channel_threshold_ft=</span><span class="dv">103</span>,<span class="at">reference_level_ft=</span><span class="dv">100</span>,</span>
+<span id="cb1-253"><a href="#cb1-253" aria-hidden="true" tabindex="-1"></a>      <span class="at">nominal_extensions_m=</span><span class="fu">c</span>(<span class="dv">200</span>,<span class="dv">400</span>),<span class="at">junction_contexts_m=</span><span class="fu">c</span>(<span class="dv">50</span>,<span class="dv">100</span>,<span class="dv">200</span>,<span class="dv">400</span>,<span class="dv">800</span>),</span>
+<span id="cb1-254"><a href="#cb1-254" aria-hidden="true" tabindex="-1"></a>      <span class="at">source_priorities=</span><span class="st">'parent-first and child-first are sensitivity cases, not adopted authority'</span>),</span>
+<span id="cb1-255"><a href="#cb1-255" aria-hidden="true" tabindex="-1"></a>    <span class="at">software=</span><span class="fu">list</span>(<span class="at">R=</span>R.version.string,<span class="at">fluvgeo=</span><span class="fu">as.character</span>(utils<span class="sc">::</span><span class="fu">packageVersion</span>(<span class="st">'fluvgeo'</span>)),</span>
+<span id="cb1-256"><a href="#cb1-256" aria-hidden="true" tabindex="-1"></a>      <span class="at">terra=</span><span class="fu">as.character</span>(utils<span class="sc">::</span><span class="fu">packageVersion</span>(<span class="st">'terra'</span>)),<span class="at">sf=</span><span class="fu">as.character</span>(utils<span class="sc">::</span><span class="fu">packageVersion</span>(<span class="st">'sf'</span>)),</span>
+<span id="cb1-257"><a href="#cb1-257" aria-hidden="true" tabindex="-1"></a>      <span class="at">centerline=</span><span class="fu">as.character</span>(utils<span class="sc">::</span><span class="fu">packageVersion</span>(<span class="st">'centerline'</span>)),<span class="at">native=</span><span class="fu">as.list</span>(sf<span class="sc">::</span><span class="fu">sf_extSoftVersion</span>())),</span>
+<span id="cb1-258"><a href="#cb1-258" aria-hidden="true" tabindex="-1"></a>    <span class="at">backend_body_hash=</span><span class="fu">lapply</span>(<span class="fu">c</span>(<span class="st">'detrend'</span>,<span class="st">'cross_section_regions'</span>),<span class="cf">function</span>(name)</span>
+<span id="cb1-259"><a href="#cb1-259" aria-hidden="true" tabindex="-1"></a>      <span class="fu">hash</span>(<span class="fu">paste</span>(<span class="fu">deparse</span>(<span class="fu">body</span>(<span class="fu">getExportedValue</span>(<span class="st">'fluvgeo'</span>,name))),<span class="at">collapse=</span><span class="st">'</span><span class="sc">\n</span><span class="st">'</span>))))</span>
+<span id="cb1-260"><a href="#cb1-260" aria-hidden="true" tabindex="-1"></a>  jsonlite<span class="sc">::</span><span class="fu">write_json</span>(manifest,<span class="fu">file.path</span>(out,<span class="st">'audit-manifest.json'</span>),<span class="at">auto_unbox=</span><span class="cn">TRUE</span>,<span class="at">pretty=</span><span class="cn">TRUE</span>)</span>
+<span id="cb1-261"><a href="#cb1-261" aria-hidden="true" tabindex="-1"></a>  inventory<span class="ot">&lt;-</span><span class="fu">do.call</span>(rbind,<span class="fu">lapply</span>(v<span class="sc">$</span>bundle,<span class="cf">function</span>(b)<span class="fu">data.frame</span>(<span class="at">stream_id=</span>b<span class="sc">$</span>stream_id,</span>
+<span id="cb1-262"><a href="#cb1-262" aria-hidden="true" tabindex="-1"></a>    <span class="at">stream_name=</span>b<span class="sc">$</span>stream_name,<span class="at">reaches=</span><span class="fu">nrow</span>(b<span class="sc">$</span>flowline<span class="sc">$</span>flowlines),<span class="at">points=</span><span class="fu">sum</span>(s<span class="sc">$</span>points<span class="sc">$</span>stream_id<span class="sc">==</span>b<span class="sc">$</span>stream_id),</span>
+<span id="cb1-263"><a href="#cb1-263" aria-hidden="true" tabindex="-1"></a>    <span class="at">res_x=</span>terra<span class="sc">::</span><span class="fu">res</span>(terra<span class="sc">::</span><span class="fu">rast</span>(b<span class="sc">$</span>dem))[<span class="dv">1</span>],<span class="at">res_y=</span>terra<span class="sc">::</span><span class="fu">res</span>(terra<span class="sc">::</span><span class="fu">rast</span>(b<span class="sc">$</span>dem))[<span class="dv">2</span>])))</span>
+<span id="cb1-264"><a href="#cb1-264" aria-hidden="true" tabindex="-1"></a>  utils<span class="sc">::</span><span class="fu">write.csv</span>(inventory,<span class="fu">file.path</span>(out,<span class="st">'inventory.csv'</span>),<span class="at">row.names=</span><span class="cn">FALSE</span>)</span>
+<span id="cb1-265"><a href="#cb1-265" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span>(args[<span class="dv">5</span>] <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">'kernel'</span>,<span class="st">'all'</span>))<span class="fu">audit_reference_kernel</span>(s,out)</span>
+<span id="cb1-266"><a href="#cb1-266" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span>(args[<span class="dv">5</span>] <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">'reach'</span>,<span class="st">'all'</span>))<span class="fu">audit_reference_reaches</span>(s,out)</span>
+<span id="cb1-267"><a href="#cb1-267" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span>(args[<span class="dv">5</span>] <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">'junctions'</span>,<span class="st">'all'</span>)) {</span>
+<span id="cb1-268"><a href="#cb1-268" aria-hidden="true" tabindex="-1"></a>    <span class="fu">audit_reference_junctions</span>(s,out)</span>
+<span id="cb1-269"><a href="#cb1-269" aria-hidden="true" tabindex="-1"></a>    <span class="fu">audit_reference_junctions</span>(s,out,<span class="at">wide=</span><span class="cn">TRUE</span>)</span>
+<span id="cb1-270"><a href="#cb1-270" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb1-271"><a href="#cb1-271" aria-hidden="true" tabindex="-1"></a>  manifest<span class="sc">$</span>status<span class="ot">&lt;-</span><span class="st">'RUN_COMPLETE'</span></span>
+<span id="cb1-272"><a href="#cb1-272" aria-hidden="true" tabindex="-1"></a>  jsonlite<span class="sc">::</span><span class="fu">write_json</span>(manifest,<span class="fu">file.path</span>(out,<span class="st">'audit-manifest.json'</span>),<span class="at">auto_unbox=</span><span class="cn">TRUE</span>,<span class="at">pretty=</span><span class="cn">TRUE</span>)</span>
+<span id="cb1-273"><a href="#cb1-273" aria-hidden="true" tabindex="-1"></a>  <span class="fu">cat</span>(<span class="st">'Audit complete. Outputs are qualification evidence, not accepted frames.</span><span class="sc">\n</span><span class="st">'</span>)</span>
+<span id="cb1-274"><a href="#cb1-274" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-275"><a href="#cb1-275" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-276"><a href="#cb1-276" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span>(<span class="fu">sys.nframe</span>()<span class="sc">==</span><span class="dv">0</span>L)<span class="fu">audit_reference_support</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+
+
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="./artifact-dev-decisions-template-md-6fa85850446a.html" class="pagination-link" aria-label="ADR-NNNN: Title">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">ADR-NNNN: Title</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./catalogue.html" class="pagination-link" aria-label="Find">
+        <span class="nav-page-text">Find</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Working specification; source documents govern; consult each artifact status</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

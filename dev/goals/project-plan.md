@@ -1,6 +1,6 @@
 # Project plan
 
-Current position (2026-11-19): method-v11 cross-section tooling is an accepted,
+Current position (2026-11-20): method-v11 cross-section tooling is an accepted,
 sufficiently performant "80% solution" and good for now. Further geometric
 optimization is parked. The owner/team resolved the
 [XS 268 stay-or-go gate](#near-term-decision-gate-the-xs-268-issue), before
@@ -9,24 +9,58 @@ for all new work/rework; simple sections retain Flowline referencing for legacy
 compatibility. FGDB must distinguish the two methods. The remaining roadmap is
 context, not authorization to resume completed cross-section experiments.
 
-The [western-junction Hydro qualification](cross-section-implementation-plan.md#western-junction-hydro-source-qualification)
-is closed as a dedicated reproducibleai drift-review experiment (2026-12-11).
-Compact measurements are preserved; the source-authority decision remains a
-separate FG Studio question requiring review before production changes. The
-exercise investigated a known input question and did not demonstrate more
-efficient discovery of specification drift. No follow-on pilot or additional
-report is planned. Do not resume this investigation automatically. Ordinary
-work retains the existing specification-consistency obligations.
-
 Next-session entry point: read this plan, then the
 [two-method implementation plan](cross-section-implementation-plan.md) and
 [FGDB ADR-0027](../../../FGDB/dev/decisions/adr-0027-two-cross-section-methods-and-reference-families.md).
-The owner authorizes moving forward. Complete the minimum shared method/reference
-contract and deliver centerline-referenced RAS-style generation/save/reopen, then
-the open-source simple legacy layout and multi-event/delivery qualification in
-the documented dependency order. The recommended storage is one `cross_section`
+The first implementation binds controlled method/reference metadata and delivers
+Reach-local centerline-referenced RAS-style generation/save/reopen (v12/schema 10).
+The owner reaffirmed channel-scale Study Area referencing on 2026-11-20:
+reduced churn and limited sensitivity to small bankfull-level choices are the
+rationale to qualify. Address overlapping Reach support, centerline connectivity,
+nonduplicated seam lengths and confluence measures in the connected frame.
+The approved workflow preserves Reach-specific REM levels: derive locally,
+reconcile shared boundaries and maintain the connected reference. The app
+previews conservative shared-channel transition candidates between reviewed
+adjacent Reaches; these do not yet qualify computational support or change stations.
+The next investigation qualified the finite REM halo and local tributary topology
+on Spencer 2019-12 inputs. Overlapping support is the approved default across
+Reach, Stream and Study Area boundaries, including upstream masks/acquisition.
+Read the [support qualification](../performance/cross-sections.md#rem-support-and-tributary-qualification)
+and [FGDB support contract](../../../FGDB/dev/schemas/reference-computational-support.md)
+for the implemented local support asset chain. New/reworked Events can save
+separate reference/source masks; source discovery, terrain, Hydro/routing,
+context Flowline points and halo-aware REM preparation carry those bindings.
+Existing Events retain legacy processing until explicitly revised. Requested
+support and valid terrain coverage remain distinct. Supported connection previews
+now consume fixed-context expanded reference preparations, retain fringe evidence
+and trim explicit owned construction intervals before one shared cut. Original
+section stations remain unchanged. Explicit whole-route/terminal coverage review
+and a declared-topology candidate path are implemented. Spencer's expanded-domain
+inspection retains missing requested fringe terrain. A separate Study copy now
+has native expanded upstream products for all three Streams, leaving the original
+Event and saved drafts unchanged. The owner authorized a complete-channel-span
+review candidate after the all-Reach pass exposed excessive guide-line
+containment constraints on connected channel polygons; the
+[implementation plan](cross-section-implementation-plan.md#immediate-next-implementation-action)
+owns the concrete example review and continuation. The native Spencer candidate
+now verifies exact junctions, nonduplicated ownership and all eleven final Reach
+partitions, with complete retained-cell terrain/REM/focal availability. Three
+terminal ends have less than the proposed route context; terminal trend behavior
+and nonlocal reference postprocessing remain unqualified before frame publication.
+The owner accepted the implemented connected-reference increment, its illustrated
+method guide and junction-by-junction reviewer on 2026-12-16. This is a clean
+development checkpoint, retaining the frozen candidate and its review flags;
+it does not establish an accepted scientific frame or resolve terminal support.
+Further connected-reference work is parked while the owner pivots to a fluvgeo
+bugfix. Resume this work only on an explicit request, using the
+[checkpoint](../checkpoints/current/resume-connected-reference.md).
+Local metadata/UI qualify the bankfull assumption; existing Flowline common
+stationing remains unchanged during implementation. Complete the connected-frame
+design, the open-source simple legacy layout
+and multi-event/delivery qualification in the documented dependency order.
+The selected shared-class design uses one `cross_section`
 class with controlled method type plus edition/reference records; the exact
-binding remains to be finalized. Flowline remains required for REM creation.
+enterprise binding remains to be implemented. Flowline remains required for REM creation.
 No optional geometry optimization or wholesale historical reprocessing is implied.
 
 ## Goal and design authority
@@ -305,12 +339,15 @@ use Flowline referencing and remain the legacy backward-compatible method.
 Both geometries remain; Flowline still supports REM creation. FGDB stores method
 and exact reference-frame/geometry/calibration metadata, as specified in the
 [two-method contract](../../../FGDB/dev/schemas/cross-section-feature-contract.md#accepted-two-method-direction).
-The adoption gate is resolved. Physical schema and producer integration are
-unfinished; existing v11 drafts remain Flowline-stationed preparation evidence,
+The adoption gate is resolved. V12/schema 10 implements Reach-local RAS
+generation/save/reopen with exact reference geometry and anchors. Connected
+frames/calibration, simple-generator replacement and normalized enterprise
+storage remain unfinished; existing v11 drafts remain Flowline-stationed evidence,
 not completed implementations of the new RAS-style reference contract.
 The [implementation plan](cross-section-implementation-plan.md) owns work order,
 source findings, dependencies, acceptance and the next cohesive delivery. Its
-phase 0 decision is recorded; code and physical schema phases remain unfinished.
+phase 0 decision is recorded; the initial local slice is implemented and the
+remaining code/enterprise phases remain explicit.
 
 The [evidence assessment](xs-268-reference-analysis.md) contains the
 scientific benefits, FGDB coexistence proposal, read-only Copperas archive sample,

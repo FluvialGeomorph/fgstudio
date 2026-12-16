@@ -23,6 +23,16 @@ explanation. Pause stops unfinished work while retaining completed results;
 Resume retries unfinished Streams. Waiting and Ready are internal queue states.
 The analyst guide describes the controls; this chapter describes their execution.
 
+Events with processing overlap select their separate **source** mask in
+`terrain_dem_request()`. Its hash, mask edition, reference/ownership association
+and profile enter the recipe and saved trial, so a clipped historical DEM cannot
+satisfy the new request. Source-file discovery can search beyond the Stream and
+includes saved applicable Event source domains. The owned Stream polygon remains
+unchanged. After the file-backed mosaic/mask/unit-conversion worker finishes,
+native summaries record requested and available source cells; incomplete terrain
+coverage remains explicit and the completion message directs users to Collections.
+NoData is retained. A complete source grid still does not qualify a reference.
+
 ## Transformation planning
 
 The DEMs card groups status, queue controls and Stream tabs in one card body with

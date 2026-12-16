@@ -14,7 +14,29 @@ No descriptive variables are encoded in feature-class names.
 
 ## Version and geometry
 
-Draft/input schema 9 uses polygon-centerline-v11. Incompatible earlier methods
+Draft/input schema 10 uses polygon-centerline-v12 with RAS-style centerline
+stationing. The exact single channel reference is stored in `station_reference`;
+`reference_positions` retains original layout-anchor POINTs keyed by candidate_id.
+The feature table carries `cross_section_type=RAS_STYLE`, reference family,
+content-qualified local reference ID, Reach-local scope, metre distance and
+anchor coordinates/status. Manual bank edits that detach a section from its
+original station retain the anchor and mark `REVIEW_REQUIRED`; they do not
+silently recalibrate. Original anchor Seq remains generation evidence after
+deletions; candidate_id joins it to current mutable Seq.
+
+These are uncalibrated physical distances from the downstream centerline start,
+not Study Area `km_to_mouth`. No governed frame/base/calibration IDs are invented.
+Saved sections and layout metadata qualify the selected REM threshold as
+`bankfull_evidence_status=ASSUMED_REM_THRESHOLD`. A bankfull interpretation is
+not verified by the threshold or by the reference-family label. The owner raised
+this dependency for review before any whole-Study reference change.
+Missing, multiple or partial-skeleton channel references fail explicitly. The
+Flowline still constructs the REM and controls preparation orientation. The
+geometry/record contract is shared with the
+[FGDB reference binding](../../../FGDB/dev/schemas/cross-section-reference-binding.md).
+
+Schema 9 / polygon-centerline-v11 remains the immutable accepted Flowline-stationed
+geometry baseline and is never relabeled as RAS-style or simple. Incompatible earlier methods
 do not match the current input fingerprint. Explicit lifecycle cleanup may
 retire superseded automatic drafts after checking edits and retaining the accepted
 baseline; this is separate from immutable publication. Geometry has at least two XY
@@ -36,7 +58,8 @@ Channel segments prefer perpendicular to their local channel-centerline tangent;
 channel contact/bank-order windows, including those with mapped overbanks, may
 use joint bounded angular deconfliction before overbank construction without a
 width objective. The saved
-Flowline supplies direction with a warning if channel direction is unavailable.
+The selected station reference supplies direction with a warning if local
+channel direction is unavailable (Flowline for v11, channel centerline for v12).
 Actual channel_rotation_deg and channel_skewed are refreshed after edits.
 Channel contacts, self-crossings, orientation and coverage remain explicit.
 channel_deconfliction_status distinguishes perpendicular/resolved_rotation,
@@ -170,6 +193,92 @@ display.tif and preparation JSON/RDS under cross-section-preparation/<hash> reta
 exact inputs/recipe/output hashes. Water levels and layout controls do not
 invalidate the REM. Flowline Points queues preparation; Cross Sections reuses it
 or prepares a missing Reach. These are local assets, not governed REM editions.
+
+Expanded channel-reference preparation is separate from schema 10. Its
+`FGSTUDIO_CHANNEL_REFERENCE_INPUTS_1` key binds the exact expanded REM hash/key,
+Study/Event paths and hashes through the REM manifest, complete context Flowline,
+owned construction interval, channel threshold, boundary spacing, smoothing and
+backend version. XS/floodplain controls are absent. Immutable
+Study-scoped `channel-references/<hash>/reference.gpkg` holds `reference`,
+`raw_reference`, `channel`, `source_channel`, `components`, `owned_flowline` and
+`context_flowline`. `result.rds`/`provenance.json` retain the input fingerprint,
+output hash and diagnostics; the portable JSON uses WKT geometry and explicit CRS.
+PENDING records the writing worker PID and hides incomplete writes. Live workers
+are protected; an abandoned preparation is retained under an incomplete-cache
+name before regeneration. Reopen verifies the expanded REM, Study/Event
+bytes and GeoPackage hash. These are local review assets, not FGDB alignments.
+
+Supported channel-reference method v3 binds unique owned-endpoint component
+membership and complete native reference span. `construction_endpoints` and
+`guide_outside_channel` layers retain the difference between channel and smoothed
+REM/direction guide; metre diagnostics quantify excursions. The owner authorized
+this candidate for example review, not frame acceptance. The Study review cache
+retains guide evidence and provides a longest-excursion display focus. The existing
+legacy REM key representation is preserved so unrelated JSON portability work
+does not invalidate already computed generated previews.
+
+Topology method `canonical-interior-shortest-attachment-v2` binds explicit
+`review_equal_cost` in the Study request and portable manifest. The default rejects
+distinct equal-cost complete seam routes. Explicit review mode retains every tied
+alternative, its length and geometry ID, and flags one reproducible displayed
+candidate selected by geometry-hash order. This ordering declares no scientific
+preference or acceptance. The Study RDS preserves the alternatives, shared
+channel and source boundary for map comparison; the policy is not an FGDB frame
+publication rule. Other geometric ambiguity and missing evidence still fail.
+
+Generated previews are outside schema 10 under Study-local
+`cross-section-candidates/<hash>`. A complete RDS result and checksum manifest
+bind exact upstream inputs, REM bytes, construction line, all layout settings and
+software versions. Only complete directories are published; invalid checksums fail
+explicitly. Backend sample identities are reassigned consistently for each unsaved
+session. Independent `cross-section-regions/regions-<hash>.rds` artifacts exclude
+XS spacing/direction controls but retain exact REM/line/software and region settings.
+These internal computation caches neither replace portable draft GeoPackages nor
+retain unsaved manual edits. Explicit matching drafts always take precedence.
+
+Study support/topology reviews are outside schema 10 under
+`channel-study-references/<hash>`, with file-backed coverage rasters, a complete
+RDS result, checksum manifest and JSON status/profile metadata. Their identity
+includes exact saved inputs, Stream/Reach settings, declared parentage, proposed
+support distances and software. A profile inspection does not alter Event settings.
+The topology candidate retains original and reconciled geometry, Reach seam cuts,
+Stream junctions, nonduplicated owned lengths and newly derived physical-metre
+offsets. It supplies no accepted frame identifiers or changes to existing stations.
+Review schema `FGSTUDIO_STUDY_REFERENCE_REVIEW_2` adds retained-reference cell
+counts and final Reach ownership. Supported REM recipes include
+`support_diagnostics_version=1`, hashing `calculation/neighborhood.tif` and
+`calculation/trend.tif` alongside analytical/display REMs. Legacy REM keys and
+schema-10 draft semantics are unchanged. Geometry from the final Stream reference
+is partitioned into physical-metre Reach intervals after junction reconciliation;
+pre-junction seam cuts remain separate derivation evidence.
+They also supply resolved canonical controls for final projection.
+`channel_reference_review_cases()` reads the retained original/reconciled seam
+and tributary operation objects for a read-only before/after viewer. Display
+clipping and extent changes neither revise this cache nor save a disposition.
+The local schema and its request identity are unchanged by that viewer.
+`reach_ownership` retains `source_boundaries` (construction), `control_boundaries`
+(pre-junction channel cuts) and `boundaries` (final cuts). The existing
+`projection_distance_m` remains construction-to-final-cut distance; additive
+`control_projection_distance_m` measures canonical-control-to-final-cut distance.
+No earlier Flowline measures supply the new physical intervals.
+
+Supported source-only preparation uses `FGSTUDIO_REFERENCE_SOURCE_INPUTS_1` and
+`channel-source-points/<hash>/source-points.gpkg`, independent of an owned Flowline Points
+edition. Exact Hydro/Flowline hashes, Event/context identity, per-Stream finite
+dependency diagnostics and parentage bind its support/exclusion layers. The Study
+review retains successful preparation paths/geometry and per-Reach failure rows;
+component-selection conditions carry source channel, owned Flowline and uncovered
+linework for review. Failed reviews reopen unchanged unless explicit retry is
+requested. Retry retains the preceding failed report and unchanged coverage; it
+does not bypass scientific guards or alter draft settings.
+
+Reach reference connections are transient session candidates outside schema 10.
+They do not change the draft's Reach-local stationing or add fabricated frame IDs.
+Channel reference identity excludes floodplain and XS spacing, while the complete
+draft input/settings lineage retains both. New worker results assign session
+candidate identities consistently to sections, boundary anchors and reference
+positions. Channel levels and preparation settings invalidate incident connection
+candidates; floodplain-only and XS spacing changes preserve unchanged references.
 
 Governed cross-section/Survey Event/Dataset Edition identity, accepted calibrated
 stationing, legacy-profile export and enterprise transfer remain unfinished.

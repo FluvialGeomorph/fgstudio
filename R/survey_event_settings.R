@@ -1,3 +1,15 @@
+survey_event_processing_context <- function(current,group,selection) {
+  if(is.null(current) || is.null(group))return(NULL)
+  x<-current;g<-group
+  list(key=x$key,path=x$path,selection=selection,group_id=g$settings$group_id,group_path=g$path,
+    event_label=paste0(g$settings$year,if(!is.na(g$settings$month))sprintf("-%02d",g$settings$month) else " (month unknown)"),
+    vertical_reference=x$vertical_reference,
+    processing_support=if(is.null(g$settings$reference_context_m))NULL else
+      list(reference_context_m=g$settings$reference_context_m,source_margin_m=g$settings$source_margin_m,event_revision=basename(g$path)),
+    streams=x$stream_inventory[x$stream_inventory$stream_id%in%g$streams$stream_id,,drop=FALSE],
+    reaches=x$reach_inventory[x$reach_inventory$stream_id%in%g$streams$stream_id,,drop=FALSE])
+}
+
 survey_event_settings_ui <- function(id) {
   ns <- shiny::NS(id)
   shiny::tagList(
@@ -93,11 +105,7 @@ survey_event_settings_server <- function(id,current,store,selection_path,selecti
       id <- selected_group();if(is.null(id)) return(NULL)
       x <- current(); g <- saved()$groups[[id]]
       if(is.null(x) || is.null(g)) return(NULL)
-      list(key=x$key,path=x$path,selection=selection_path(),group_id=g$settings$group_id,group_path=g$path,
-        event_label=paste0(g$settings$year,if(!is.na(g$settings$month)) sprintf("-%02d",g$settings$month) else " (month unknown)"),
-        vertical_reference=x$vertical_reference,
-        streams=x$stream_inventory[x$stream_inventory$stream_id %in% g$streams$stream_id,,drop=FALSE],
-        reaches=x$reach_inventory[x$reach_inventory$stream_id %in% g$streams$stream_id,,drop=FALSE])
+      survey_event_processing_context(x,g,selection_path())
     })
     masks <- event_masks_server("masks",preflight_context,store,
       pending=function() isTRUE(editing()) || selection_pending())
@@ -196,6 +204,14 @@ survey_event_settings_server <- function(id,current,store,selection_path,selecti
             selected=if(!is.null(g)) {if(is.na(g$settings$month)) "" else as.character(g$settings$month)} else if(!is.na(month)) as.character(as.integer(substr(month,6,7))) else ""),
           shiny::numericInput(ns("cell_size"),paste("Output cell size (",x$analysis_crs$unit,")"),
             value=if(is.null(g)) NA else g$settings$cell_size,min=0)),
+        shiny::tags$details(shiny::tags$summary("Processing overlap"),
+          shiny::checkboxInput(ns("processing_support"),"Use separate processing-support masks",
+            value=is.null(g) || !is.null(g$settings$reference_context_m)),
+          shiny::numericInput(ns("reference_context_m"),"Reference context beyond boundaries (m)",
+            value=if(is.null(g$settings$reference_context_m)) 400 else g$settings$reference_context_m,min=0),
+          shiny::numericInput(ns("source_margin_m"),"Additional source context (m)",
+            value=if(is.null(g$settings$source_margin_m)) 200 else g$settings$source_margin_m,min=0),
+          shiny::p(class="small","These are starting values from the Spencer trials, not a universal sufficient overlap. Source context must also cover interpolation, smoothing and complete Hydro cutlines. Ownership boundaries stay unchanged. Existing clipped products are retained; this creates new processing editions.")),
         shiny::checkboxGroupInput(ns("events"),"Link existing Reach Events (optional)",
           choices=stats::setNames(as.character(e$survey_event_id),if(is.null(e)) character() else
             paste(x$reach_inventory$reach_name[match(e$reach_id,x$reach_inventory$reach_id)],
@@ -227,7 +243,9 @@ survey_event_settings_server <- function(id,current,store,selection_path,selecti
           year=input$year,month=if(is.null(input$month) || !nzchar(input$month)) NA_integer_ else as.integer(input$month),
           cell_size=input$cell_size,rationale=if(is.null(edit_id)) "" else saved()$groups[[edit_id]]$settings$rationale,
           event_ids=if(is.null(input$events)) character() else input$events,group_id=edit_id,
-          expected_path=expected$context,expected_selection=expected$selection,expected_groups=expected$groups)
+          expected_path=expected$context,expected_selection=expected$selection,expected_groups=expected$groups,
+          reference_context_m=if(isTRUE(input$processing_support)) input$reference_context_m else NULL,
+          source_margin_m=if(isTRUE(input$processing_support)) input$source_margin_m else NULL)
         selected <- if(!is.null(edit_id)) edit_id else setdiff(names(next_saved$groups),names(saved()$groups))[1]
         saved(next_saved);active_group(selected);editing(FALSE); shiny::removeModal(session=session)
         shiny::updateSelectInput(session,"group",selected=selected)
@@ -242,6 +260,8 @@ survey_event_settings_server <- function(id,current,store,selection_path,selecti
       groups <- groups[selected_group()]
       do.call(rbind,lapply(groups,function(g) data.frame(Year=g$settings$year,Month=g$settings$month,
         Cell_size=g$settings$cell_size,Unit=g$settings$unit,Collections=nrow(g$members),Streams=nrow(g$streams),
+        Processing_context=if(is.null(g$settings$reference_context_m)) "Legacy ownership masks" else
+          paste0(g$settings$reference_context_m," m reference + ",g$settings$source_margin_m," m source"),
         Reach_events=nrow(g$event_links),Review=if(is.null(current()$analysis_crs) ||
           !identical(g$settings$wkt,current()$analysis_crs$wkt) ||
           !identical(g$settings$selection_revision,basename(selection_path()))) "Changed setup: review required" else "Saved")))

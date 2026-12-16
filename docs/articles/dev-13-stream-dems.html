@@ -30,7 +30,13 @@
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto">
 <li class="nav-item"><a class="nav-link" href="../articles/fgstudio.html">Project overview</a></li>
-<li class="nav-item"><a class="nav-link" href="../articles/guide-study-workflow.html">Analyst guide</a></li>
+<li class="nav-item dropdown">
+  <button class="nav-link dropdown-toggle" type="button" id="dropdown-analyst-guides" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Analyst guides</button>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-analyst-guides">
+<li><a class="dropdown-item" href="../articles/guide-study-workflow.html">Working with a Study Area</a></li>
+    <li><a class="dropdown-item" href="../articles/guide-connected-centerlines.html">Connected centerlines - method and review</a></li>
+  </ul>
+</li>
 <li class="active nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
@@ -110,6 +116,17 @@ their explanation. Pause stops unfinished work while retaining completed
 results; Resume retries unfinished Streams. Waiting and Ready are
 internal queue states. The analyst guide describes the controls; this
 chapter describes their execution.</p>
+<p>Events with processing overlap select their separate
+<strong>source</strong> mask in <code>terrain_dem_request()</code>. Its
+hash, mask edition, reference/ownership association and profile enter
+the recipe and saved trial, so a clipped historical DEM cannot satisfy
+the new request. Source-file discovery can search beyond the Stream and
+includes saved applicable Event source domains. The owned Stream polygon
+remains unchanged. After the file-backed mosaic/mask/unit-conversion
+worker finishes, native summaries record requested and available source
+cells; incomplete terrain coverage remains explicit and the completion
+message directs users to Collections. NoData is retained. A complete
+source grid still does not qualify a reference.</p>
 </div>
 <div class="section level2">
 <h2 id="transformation-planning">Transformation planning<a class="anchor" aria-label="anchor" href="#transformation-planning"></a>
