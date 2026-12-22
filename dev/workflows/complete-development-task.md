@@ -73,3 +73,9 @@ cosmetic change for the requested feature. If a checkpoint is needed, record the
 outcome, completed evidence, exact blocker and next integrated action. Distinguish
 deferred work from the selected next task so a later session does not resume a
 sequence of increasingly narrow probes by default.
+
+## Cross-repository completion and human review
+
+Use the [local project role](../architecture/fg-project-role.md) before shared-boundary work. Select standard R/ecosystem facilities first and justify any custom layer against a demonstrated required gap. Follow [specification consistency](maintain-specification-consistency.md) during the loop: reconcile owners, affected consumers and remaining implementation/evidence gaps. Keep historical approval separate from current verification.
+
+Refresh affected specification-book output with the native build/check commands in `spec-book/README.md`, using the local package-site/developer-only policy. Retain existing package, licensed GIS, manual and deployment verification gates; a scaffold or book check does not replace them. Preserve unrelated edits. No commit, push or publication is implied.

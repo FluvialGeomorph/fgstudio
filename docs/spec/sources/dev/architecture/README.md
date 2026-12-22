@@ -9,3 +9,5 @@ not automatic acceptance of intended behavior.
 
 - [Application design](design.md): modules, local storage and future FGDB boundary.
 - [Storage documentation](storage.md): FGDB objects, function responsibilities and local physical representations.
+
+For the project boundary, start with [FG participation and local role](fg-project-role.md). For the human specification reader and native build/check commands, see `spec-book/README.md`.

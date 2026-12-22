@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Always launch the analyst preview in a fresh R process, never a test session. – fgstudio specification</title>
+<title>FluvialGeomorph project role and participation – fgstudio specification</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -26,48 +26,13 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-/* CSS for syntax highlighting */
-html { -webkit-text-size-adjust: 100%; }
-pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
-pre > code.sourceCode > span:empty { height: 1.2em; }
-.sourceCode { overflow: visible; }
-code.sourceCode > span { color: inherit; text-decoration: inherit; }
-div.sourceCode { margin: 1em 0; }
-pre.sourceCode { margin: 0; }
-@media screen {
-div.sourceCode { overflow: auto; }
-}
-@media print {
-pre > code.sourceCode { white-space: pre-wrap; }
-pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
-}
-pre.numberSource code
-  { counter-reset: source-line 0; }
-pre.numberSource code > span
-  { position: relative; left: -4em; counter-increment: source-line; }
-pre.numberSource code > span > a:first-child::before
-  { content: counter(source-line);
-    position: relative; left: -1em; text-align: right; vertical-align: baseline;
-    border: none; display: inline-block;
-    -webkit-touch-callout: none; -webkit-user-select: none;
-    -khtml-user-select: none; -moz-user-select: none;
-    -ms-user-select: none; user-select: none;
-    padding: 0 4px; width: 4em;
-  }
-pre.numberSource { margin-left: 3em;  padding-left: 4px; }
-div.sourceCode
-  {   }
-@media screen {
-pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
-}
 </style>
 
 
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
 <script src="site_libs/quarto-nav/headroom.min.js"></script>
-<link href="./artifact-dev-scripts-readme-md-8a962f64929a.html" rel="next">
-<link href="./artifact-dev-scripts-run-dev-r-83dc6d8d4a6f.html" rel="prev">
+<link href="./artifact-dev-architecture-reviewed-call-bridges-json-855a371158c3.html" rel="next">
+<link href="./artifact-dev-architecture-call-network-json-e50e1cc6eb11.html" rel="prev">
 <script src="site_libs/clipboard/clipboard.min.js"></script>
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -109,7 +74,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item">Reference</li><li class="breadcrumb-item"><a href="./part-reference.html">Templates &amp; tools</a></li><li class="breadcrumb-item"><a href="./artifact-dev-performance-cross-sections-md-aa13d1d287e5.html">Project documents</a></li><li class="breadcrumb-item"><a href="./artifact-dev-scripts-run-dev-ps1-dc8d04d0684f.html">Always launch the analyst preview in a fresh R process, never a test session.</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item">Specification</li><li class="breadcrumb-item"><a href="./part-architecture.html">Architecture &amp; contracts</a></li><li class="breadcrumb-item"><a href="./artifact-dev-architecture-design-md-fb707c67aa50.html">Project documents</a></li><li class="breadcrumb-item"><a href="./artifact-dev-architecture-fg-project-role-md-815647d1b24e.html">FluvialGeomorph project role and participation</a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
@@ -156,10 +121,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false">
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
  <span class="menu-text" id="quarto-sidebar-section-2-label">Specification</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false">
@@ -336,10 +301,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </li>
           <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false">
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true">
  <span class="menu-text" id="quarto-sidebar-section-6-label">Architecture &amp; contracts</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth2 ">  
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth2 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./part-architecture.html" class="sidebar-item-text sidebar-link">
@@ -348,10 +313,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="false">
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-7" aria-controls="quarto-sidebar-section-7" aria-expanded="true">
  <span class="menu-text" id="quarto-sidebar-section-7-label">Project documents</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth3 ">  
+      <ul id="quarto-sidebar-section-7" aria-labelledby="quarto-sidebar-section-7-label" class="collapse list-unstyled sidebar-section depth3 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./artifact-dev-architecture-design-md-fb707c67aa50.html" class="sidebar-item-text sidebar-link">
@@ -374,6 +339,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <div class="sidebar-item-container"> 
   <a href="./artifact-dev-architecture-call-network-json-e50e1cc6eb11.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">call-network</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-architecture-fg-project-role-md-815647d1b24e.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">FluvialGeomorph project role and participation</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -578,6 +549,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <ul id="quarto-sidebar-section-14" aria-labelledby="quarto-sidebar-section-14-label" class="collapse list-unstyled sidebar-section depth3 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-governance-context-adoption-md-fbb4551c636f.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Local context adoption</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./artifact-dev-governance-documentation-review-2026-09-18-md-266667b33513.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Local hierarchy verification evidence</span></a>
   </div>
@@ -597,7 +574,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./artifact-dev-governance-navigation-pilot-2026-09-19-md-f2958be7ad99.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Agent navigation pilot <u+2014> 2026-09-19</u+2014></span></a>
+ <span class="menu-text">Agent navigation pilot — 2026-09-19</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -652,12 +629,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./artifact-dev-workflows-readme-md-2d675b8734f3.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">workflows artifact conventions</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
   <a href="./artifact-dev-workflows-complete-development-task-md-7ca505f3f194.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Complete a development task</span></a>
   </div>
@@ -666,6 +637,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <div class="sidebar-item-container"> 
   <a href="./artifact-dev-workflows-r-package-development-md-335aaa6bd4bb.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">R package development</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-workflows-readme-md-2d675b8734f3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">workflows artifact conventions</span></a>
   </div>
 </li>
       </ul>
@@ -702,10 +679,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-17" aria-controls="quarto-sidebar-section-17" aria-expanded="true">
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-17" aria-controls="quarto-sidebar-section-17" aria-expanded="false">
  <span class="menu-text" id="quarto-sidebar-section-17-label">Reference</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-17" aria-labelledby="quarto-sidebar-section-17-label" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-17" aria-labelledby="quarto-sidebar-section-17-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-18" aria-controls="quarto-sidebar-section-18" aria-expanded="false">
@@ -736,6 +713,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="menu-text">Closed terrain checkpoint</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-checkpoints-current-resume-connected-reference-md-4bab467a2afb.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Accepted checkpoint: connected-reference implementation</span></a>
+  </div>
+</li>
       </ul>
   </li>
           <li class="sidebar-item sidebar-item-section">
@@ -760,40 +743,26 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <ul id="quarto-sidebar-section-21" aria-labelledby="quarto-sidebar-section-21-label" class="collapse list-unstyled sidebar-section depth3 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./artifact-dev-checkpoints-readme-md-15edbe0b5757.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">checkpoints artifact conventions</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
   <a href="./artifact-dev-checkpoints-archive-readme-md-e71897fa1783.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">archive artifact conventions</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-checkpoints-readme-md-15edbe0b5757.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">checkpoints artifact conventions</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
       </ul>
   </li>
           <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-22" aria-controls="quarto-sidebar-section-22" aria-expanded="false">
- <span class="menu-text" id="quarto-sidebar-section-22-label">Other documents</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+ <span class="menu-text" id="quarto-sidebar-section-22-label">Templates &amp; tools</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-22" aria-labelledby="quarto-sidebar-section-22-label" class="collapse list-unstyled sidebar-section depth3 ">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./artifact-dev-checkpoints-current-resume-connected-reference-md-4bab467a2afb.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Accepted checkpoint: connected-reference implementation</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-      </ul>
-  </li>
-          <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-23" aria-controls="quarto-sidebar-section-23" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-23-label">Templates &amp; tools</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
-      </div>
-      <ul id="quarto-sidebar-section-23" aria-labelledby="quarto-sidebar-section-23-label" class="collapse list-unstyled sidebar-section depth2 show">  
+      <ul id="quarto-sidebar-section-22" aria-labelledby="quarto-sidebar-section-22-label" class="collapse list-unstyled sidebar-section depth2 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./part-reference.html" class="sidebar-item-text sidebar-link">
@@ -802,10 +771,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-24" aria-controls="quarto-sidebar-section-24" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-24-label">Project documents</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-23" aria-controls="quarto-sidebar-section-23" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-23-label">Project documents</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-24" aria-labelledby="quarto-sidebar-section-24-label" class="collapse list-unstyled sidebar-section depth3 show">  
+      <ul id="quarto-sidebar-section-23" aria-labelledby="quarto-sidebar-section-23-label" class="collapse list-unstyled sidebar-section depth3 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./artifact-dev-performance-cross-sections-md-aa13d1d287e5.html" class="sidebar-item-text sidebar-link">
@@ -820,6 +789,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./artifact-dev-scripts-audit-reference-support-r-ed60321e23ae.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Developer source: audit-reference-support.R</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./artifact-dev-scripts-build-code-map-r-e731cec6011f.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Developer source: build-code-map.R</span></a>
   </div>
@@ -828,12 +803,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <div class="sidebar-item-container"> 
   <a href="./artifact-dev-scripts-build-docs-r-159a198f3a05.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Developer source: build-docs.R</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./artifact-dev-scripts-build-docs-ps1-ebffdc864b5f.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Local build only. Does not publish GitHub Pages or change the analyst runtime.</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -870,12 +839,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <div class="sidebar-item-container"> 
   <a href="./artifact-dev-scripts-check-drainage-services-live-r-a5dc67414175.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Developer source: check-drainage-services-live.R</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./artifact-dev-scripts-check-package-ps1-37379fa12360.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Run from fgstudio. Direct R invocation avoids this workstation’s processx pipe issue.</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -950,20 +913,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="menu-text">Developer source: run-dev.R</span></a>
   </div>
 </li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./artifact-dev-scripts-run-dev-ps1-dc8d04d0684f.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">Always launch the analyst preview in a fresh R process, never a test session.</span></a>
-  </div>
-</li>
       </ul>
   </li>
           <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-25" aria-controls="quarto-sidebar-section-25" aria-expanded="false">
- <span class="menu-text" id="quarto-sidebar-section-25-label">Mixed documents</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-24" aria-controls="quarto-sidebar-section-24" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-24-label">Mixed documents</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-25" aria-labelledby="quarto-sidebar-section-25-label" class="collapse list-unstyled sidebar-section depth3 ">  
+      <ul id="quarto-sidebar-section-24" aria-labelledby="quarto-sidebar-section-24-label" class="collapse list-unstyled sidebar-section depth3 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./artifact-dev-scripts-readme-md-8a962f64929a.html" class="sidebar-item-text sidebar-link">
@@ -974,10 +931,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </li>
           <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-26" aria-controls="quarto-sidebar-section-26" aria-expanded="false">
- <span class="menu-text" id="quarto-sidebar-section-26-label">Framework</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-25" aria-controls="quarto-sidebar-section-25" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-25-label">Framework</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-26" aria-labelledby="quarto-sidebar-section-26-label" class="collapse list-unstyled sidebar-section depth3 ">  
+      <ul id="quarto-sidebar-section-25" aria-labelledby="quarto-sidebar-section-25-label" class="collapse list-unstyled sidebar-section depth3 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./artifact-dev-checkpoints-template-md-ce7760ab80c5.html" class="sidebar-item-text sidebar-link">
@@ -988,20 +945,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <div class="sidebar-item-container"> 
   <a href="./artifact-dev-decisions-template-md-6fa85850446a.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">ADR-NNNN: Title</span></a>
-  </div>
-</li>
-      </ul>
-  </li>
-          <li class="sidebar-item sidebar-item-section">
-      <div class="sidebar-item-container"> 
-            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-27" aria-controls="quarto-sidebar-section-27" aria-expanded="false">
- <span class="menu-text" id="quarto-sidebar-section-27-label">Other documents</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
-      </div>
-      <ul id="quarto-sidebar-section-27" aria-labelledby="quarto-sidebar-section-27-label" class="collapse list-unstyled sidebar-section depth3 ">  
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="./artifact-dev-scripts-audit-reference-support-r-ed60321e23ae.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Developer source: audit-reference-support.R</span></a>
   </div>
 </li>
       </ul>
@@ -1027,9 +970,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item">Reference</li><li class="breadcrumb-item"><a href="./part-reference.html">Templates &amp; tools</a></li><li class="breadcrumb-item"><a href="./artifact-dev-performance-cross-sections-md-aa13d1d287e5.html">Project documents</a></li><li class="breadcrumb-item"><a href="./artifact-dev-scripts-run-dev-ps1-dc8d04d0684f.html">Always launch the analyst preview in a fresh R process, never a test session.</a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item">Specification</li><li class="breadcrumb-item"><a href="./part-architecture.html">Architecture &amp; contracts</a></li><li class="breadcrumb-item"><a href="./artifact-dev-architecture-design-md-fb707c67aa50.html">Project documents</a></li><li class="breadcrumb-item"><a href="./artifact-dev-architecture-fg-project-role-md-815647d1b24e.html">FluvialGeomorph project role and participation</a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title">Always launch the analyst preview in a fresh R process, never a test session.</h1>
+<h1 class="title">FluvialGeomorph project role and participation</h1>
 </div>
 
 
@@ -1057,30 +1000,56 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div class="callout-body-container callout-body">
 <p><strong>Reading group (declared):</strong> Project documents. This organizes reading; it does not establish origin or acceptance. <strong>Declared reading role:</strong> Consult the source’s explicit status; inclusion implies no acceptance or conformance</p>
-<p>This document is read within the templates &amp; tools part. The source below is reproduced in full; its explicit status and authority remain decisive. Source displayed as reference text; not executed.</p>
-<p><strong>Source:</strong> <a href="sources/dev/scripts/run-dev.ps1">dev/scripts/run-dev.ps1</a></p>
+<p>This document is read within the architecture &amp; contracts part. The source below is reproduced in full; its explicit status and authority remain decisive.</p>
+<p><strong>Source:</strong> <a href="sources/dev/architecture/fg-project-role.md">dev/architecture/fg-project-role.md</a></p>
 <p>Source provenance unclassified; not recorded as seeded. All source remains project-owned. Provenance does not establish acceptance, implementation, or overwrite permission.</p>
 <details class="spec-book-details">
 <summary>
 Source details
 </summary>
-<p>Base commit: 98b5ace2b315df099faf7e95701c7c22afcc5a94. Working-tree change: no.</p>
-<p>Source SHA-256: <code>6e392f3195de60c55b2d251ea7932bbf80347467e65b5b730c3a022815319a11</code>.</p>
+<p><a href="catalogue.html#build-provenance">Build provenance</a> records the build revision and rendering context.</p>
+<p>Working-tree change: yes.</p>
+<p>Source SHA-256: <code>56d9b00e46439f6c753e652f684f54467bcde46fa1316611d8ba11af034052ec</code>.</p>
 <p>Current baseline comparison: unassessed. Recorded disposition: unclassified.</p>
 </details>
 </div>
 </div>
-<div class="spec-source-reference">
-<div class="spec-source-label">
+<div class="spec-source">
+<div class="spec-source-label spec-source-boundary">
 <p>Source content</p>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode ps1 code-with-copy"><code class="sourceCode powershell"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Always launch the analyst preview in a fresh R process, never a test session.</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="va">$taskR</span> <span class="op">=</span> <span class="fu">Join-Path</span> <span class="op">(</span><span class="fu">Get-ItemProperty</span> <span class="st">'HKCU:\SOFTWARE\R-core\R'</span><span class="op">).</span><span class="fu">InstallPath</span> <span class="st">'bin\Rscript.exe'</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">Push-Location</span> <span class="op">(</span><span class="fu">Resolve-Path</span> <span class="op">(</span><span class="fu">Join-Path</span> <span class="va">$PSScriptRoot</span> <span class="st">'../..'</span><span class="op">)).</span><span class="fu">Path</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="cf">try</span> <span class="op">{</span></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  <span class="op">&amp;</span> <span class="va">$taskR</span> <span class="op">--</span>vanilla dev<span class="op">/</span>scripts<span class="op">/</span>run-dev<span class="op">.</span><span class="fu">R</span></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span><span class="va">$LASTEXITCODE</span> <span class="op">-ne</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span> <span class="cf">throw</span> <span class="st">'FG Studio stopped with an error.'</span> <span class="op">}</span></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="op">}</span> <span class="cf">finally</span> <span class="op">{</span> <span class="fu">Pop-Location</span> <span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="fluvialgeomorph-project-role-and-participation" class="level2">
+<h2 class="anchored" data-anchor-id="fluvialgeomorph-project-role-and-participation">FluvialGeomorph project role and participation</h2>
+<section id="fgstudio-responsibility" class="level3">
+<h3 class="anchored" data-anchor-id="fgstudio-responsibility">fgstudio responsibility</h3>
+<p>Independent local-first Shiny proving workflow for open-source fluvgeo replacements; own interaction and application storage integration.</p>
+<p>Start with the local purpose/current plan in <code>dev/goals/project-plan.md</code>, then its owning accepted requirements. Preserve explicit implementation and verification gaps.</p>
+</section>
+<section id="organization-and-shared-contract-routes" class="level3">
+<h3 class="anchored" data-anchor-id="organization-and-shared-contract-routes">Organization and shared-contract routes</h3>
+<ul>
+<li><a href="external-references.html#external-artifact-dev-architecture-fg-project-role-md-815647d1b24e-1" title="External relationship; source is unassessed and not required to build this book">System overview</a>, <a href="external-references.html#external-artifact-dev-architecture-fg-project-role-md-815647d1b24e-2" title="External relationship; source is unassessed and not required to build this book">capability owners</a> and <a href="external-references.html#external-artifact-dev-architecture-fg-project-role-md-815647d1b24e-3" title="External relationship; source is unassessed and not required to build this book">dependency map</a>.</li>
+<li><a href="external-references.html#external-artifact-dev-architecture-fg-project-role-md-815647d1b24e-4" title="External relationship; source is unassessed and not required to build this book">Authority</a> and <a href="external-references.html#external-artifact-dev-architecture-fg-project-role-md-815647d1b24e-5" title="External relationship; source is unassessed and not required to build this book">cross-repository procedure</a>: shared scope does not transfer member release/deployment authority.</li>
+<li><a href="external-references.html#external-artifact-dev-architecture-fg-project-role-md-815647d1b24e-6" title="External relationship; source is unassessed and not required to build this book">Project-wide participation</a>: native framework adoption, standard-tool preference and specification-book placement.</li>
+<li><a href="external-references.html#external-artifact-dev-architecture-fg-project-role-md-815647d1b24e-7" title="External relationship; source is unassessed and not required to build this book">Stepwise migration</a>: preserve production ArcGIS/ohwm2 while FG Studio proves reusable replacements.</li>
+<li><a href="external-references.html#external-artifact-dev-architecture-fg-project-role-md-815647d1b24e-8" title="External relationship; source is unassessed and not required to build this book">Analyst package distribution</a>: Windows binaries and conditional source fallback are an adoption contract; Linux Shiny deployment remains unchanged.</li>
+</ul>
+<p>Workspace-relative links support local review. Without the sibling checkout, consult the canonical https://github.com/FluvialGeomorph/FG-architecture repository at the corresponding maintained path. Repository instructions are independently scoped; these routes make the shared context explicit.</p>
+</section>
+<section id="work-and-verification-boundaries" class="level3">
+<h3 class="anchored" data-anchor-id="work-and-verification-boundaries">Work and verification boundaries</h3>
+<p>Apply the linked project-wide participation agreement for standard-tool preference, conditional cross-repository review, legacy compatibility and iterative FGDB alignment. Use <code>dev/workflows/maintain-specification-consistency.md</code> during work and before completion. Shared requirements stay with that owner; this summary does not create a second contract.</p>
+</section>
+<section id="specification-book-boundary" class="level3">
+<h3 class="anchored" data-anchor-id="specification-book-boundary">Specification-book boundary</h3>
+<p>The native spec-book is part of this package’s standard pkgdown output at <code>docs/spec/</code>. Keep the Specification navbar item and package-site return link consistent. Build pkgdown before the book when its site changes; building locally does not authorize publication.</p>
+<p>The build procedure is in <code>spec-book/README.md</code>. Markdown remains authoritative; a fresh book does not establish scientific correctness, runtime conformance or approval. Framework tools are development tools, not analyst/application runtime prerequisites.</p>
+</section>
+<section id="supported-software-and-security-maintenance" class="level3">
+<h3 class="anchored" data-anchor-id="supported-software-and-security-maintenance">Supported software and security maintenance</h3>
+<p>Follow <a href="external-references.html#external-artifact-dev-architecture-fg-project-role-md-815647d1b24e-9" title="External relationship; source is unassessed and not required to build this book">community-supported R series, verification and hardening evaluation</a>. Follow published R-community security support information at series level and account for rollout lag; the latest patch is not an automatic prerequisite. Record exact patches in ordinary test evidence and let R manage package constraints/dependencies. Framework/book checks alone do not qualify an application runtime. Reuse existing normal workflows; no new custom test runner, CI service or automatic production update is implied.</p>
+</section>
+</section>
 </div>
 
 
@@ -1588,13 +1557,13 @@ Source details
   </script>
 <nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
-      <a href="./artifact-dev-scripts-run-dev-r-83dc6d8d4a6f.html" class="pagination-link" aria-label="Developer source: run-dev.R">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Developer source: run-dev.R</span>
+      <a href="./artifact-dev-architecture-call-network-json-e50e1cc6eb11.html" class="pagination-link" aria-label="call-network">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">call-network</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./artifact-dev-scripts-readme-md-8a962f64929a.html" class="pagination-link" aria-label="scripts artifact conventions">
-        <span class="nav-page-text">scripts artifact conventions</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./artifact-dev-architecture-reviewed-call-bridges-json-855a371158c3.html" class="pagination-link" aria-label="reviewed-call-bridges">
+        <span class="nav-page-text">reviewed-call-bridges</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

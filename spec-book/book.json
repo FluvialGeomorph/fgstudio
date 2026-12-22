@@ -68,7 +68,11 @@
   },
   "path_parts": [],
   "path_roles": [],
-  "exclude": [],
+  "exclude": {
+    "dev/scripts/build-docs.ps1": "Non-narrative data/binary/configuration asset, not a standalone specification chapter; retained at its repository path and attached only when explicitly referenced.",
+    "dev/scripts/check-package.ps1": "Non-narrative data/binary/configuration asset, not a standalone specification chapter; retained at its repository path and attached only when explicitly referenced.",
+    "dev/scripts/run-dev.ps1": "Non-narrative data/binary/configuration asset, not a standalone specification chapter; retained at its repository path and attached only when explicitly referenced."
+  },
   "external_references": {},
   "navigation": {
     "specification_parts": [
@@ -184,7 +188,11 @@
       "dev/scripts/run-dev.ps1": "project",
       "dev/workflows/developer-documentation.md": "project",
       "dev/workflows/legacy-derived-feature-compatibility.md": "project",
-      "dev/workflows/r-spatial.md": "project"
+      "dev/workflows/r-spatial.md": "project",
+      "dev/architecture/fg-project-role.md": "project",
+      "dev/checkpoints/current/resume-connected-reference.md": "project",
+      "dev/scripts/audit-reference-support.R": "project",
+      "dev/governance/context-adoption.md": "project"
     }
   },
   "package_site": {

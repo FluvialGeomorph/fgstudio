@@ -7,3 +7,4 @@ dev/check-output/
 .RData
 .Renviron
 pkgdown/index.md
+/spec-book/.quarto/

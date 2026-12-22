@@ -1,7 +1,9 @@
 # Project plan
 
-Current position (2026-11-20): method-v11 cross-section tooling is an accepted,
-sufficiently performant "80% solution" and good for now. Further geometric
+Current position reviewed 2026-12-22: the connected-reference implementation and
+reviewer were accepted on 2026-12-16 and remain parked; scientific frame
+acceptance is separate. The earlier method-v11 tooling was accepted as a
+sufficiently performant "80% solution". Further geometric
 optimization is parked. The owner/team resolved the
 [XS 268 stay-or-go gate](#near-term-decision-gate-the-xs-268-issue), before
 further feature expansion: RAS-style sections use bankfull centerline referencing

@@ -27,3 +27,7 @@ for review in the still-developing FGDB specification. Keep unresolved bindings
 explicit; neither a draft enterprise schema nor an app convenience is complete
 design authority. Do not resume parked experiments or broaden scientific work
 without the owner-approved scope identified in the plan.
+
+## Ecosystem participation
+
+Before shared-boundary work, read `dev/goals/project-plan.md` and the [local project role](../architecture/fg-project-role.md). Reuse accepted purpose and requirements; framework adoption does not replace them or authorize new scientific behavior.

@@ -40,3 +40,11 @@ local changes, unknown origin and mixed documents remain explicit. Website mode
 provides the nested navigation and previous/next links without custom JavaScript.
 All source remains project-owned; labels do not establish acceptance or authorize
 replacement. Existing presentation assets require reviewed adoption.
+
+## FluvialGeomorph placement and maintenance
+
+This book belongs in the standard pkgdown output at `docs/spec/`. Build the package site before a book build when its source/configuration changed; retain the Specification navbar link and the native return link to `docs/index.html`.
+
+The local policy route is `dev/architecture/fg-project-role.md`; shared requirements are in FG-architecture's project-context-participation feature. Use reproducibleai 2026.12.11.9000 or a compatible later version. Setup preserves existing project assets; builds stage with owner-code execution disabled. Review content and native freshness checks before any separately authorized publication.
+
+Curate `navigation.path_groups` when adding a document. Groups describe reading purpose, not origin or acceptance. Explicit exclusions account for non-narrative binary/data assets; they do not delete evidence or remove the maintained findings. Standard native provenance/freshness checks remain enabled.
